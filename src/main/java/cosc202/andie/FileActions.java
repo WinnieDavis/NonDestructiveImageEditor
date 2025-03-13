@@ -1,5 +1,9 @@
 package cosc202.andie;
 
+import java.awt.Color;
+import static java.awt.Color.WHITE;
+import static java.awt.Color.white;
+import java.awt.Font;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -52,8 +56,14 @@ public class FileActions {
      */
     public JMenu createMenu() {
         JMenu fileMenu = new JMenu("File");
+        Font customFont = new Font("Arial", Font.PLAIN, 14);
+        fileMenu.setForeground(Color.WHITE); // text col
+        fileMenu.setFont(customFont);
 
-        for (Action action : actions) {
+        fileMenu.setFont(customFont);
+
+        for (Action action : actions) { // Create a menu item from the action
+            // Create a menu item from the action
             fileMenu.add(new JMenuItem(action));
         }
 

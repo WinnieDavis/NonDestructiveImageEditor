@@ -1,6 +1,8 @@
 package cosc202.andie;
 
 import java.awt.*;
+import static java.awt.Color.black;
+import static java.awt.Color.white;
 import javax.swing.*;
 import javax.imageio.*;
 
@@ -53,18 +55,25 @@ public class Andie {
         // Set up the main GUI frame
         JFrame frame = new JFrame("ANDIE");
 
-        Image image = ImageIO.read(Andie.class.getClassLoader().getResource("icon.png"));
-        frame.setIconImage(image);
+        Image image = ImageIO.read(Andie.class.getClassLoader().getResource("icon.png")); // for icon
+        frame.setIconImage(image); // puts icon in the jframe
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // The main content area is an ImagePanel
-        ImagePanel imagePanel = new ImagePanel();
-        ImageAction.setTarget(imagePanel);
-        JScrollPane scrollPane = new JScrollPane(imagePanel);
-        frame.add(scrollPane, BorderLayout.CENTER);
+        ImagePanel imagePanel = new ImagePanel(); //creates and image panel
+        imagePanel.setBackground(new Color(65,65,65));
+        ImageAction.setTarget(imagePanel);  // target?
+        JScrollPane scrollPane = new JScrollPane(imagePanel); //creates a new scroll pane
+        frame.add(scrollPane, BorderLayout.CENTER); //adds the scroll pane to the frame
+        
 
         // Add in menus for various types of action the user may perform.
+    
         JMenuBar menuBar = new JMenuBar();
+        menuBar.setForeground(white);
+        menuBar.setBackground(new Color(38, 38, 38));
+        //menuBar.setForeground(white);
+        //menuBar.setOpaque(true);//need this
 
         // File menus are pretty standard, so things that usually go in File menus go here.
         FileActions fileActions = new FileActions();
@@ -85,10 +94,16 @@ public class Andie {
         // Actions that affect the representation of colour in the image
         ColourActions colourActions = new ColourActions();
         menuBar.add(colourActions.createMenu());
+        
+
 
         frame.setJMenuBar(menuBar);
         frame.pack();
+        frame.setExtendedState(frame.MAXIMIZED_BOTH);
         frame.setVisible(true);
+        frame.setBackground(new Color(65,65,65));
+        
+        
     }
 
     /**
