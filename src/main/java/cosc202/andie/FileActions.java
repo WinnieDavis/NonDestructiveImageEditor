@@ -258,5 +258,17 @@ public class FileActions {
         }
 
     }
+    /**
+     * <p>
+     * Action to export an image to current file location 
+     * </p>
+     * 
+     * @see EditableImage#export(String)
+     */
+    
+    public class FileExportAction extends ImageAction {
+        
+    
+    }
 
 }
