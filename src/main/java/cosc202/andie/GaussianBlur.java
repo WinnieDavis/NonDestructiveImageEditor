@@ -6,7 +6,7 @@ package cosc202.andie;
 import java.util.*;
 import java.awt.image.*;
 
-
+ 
 /**
  *
  * @author winnie
@@ -15,7 +15,7 @@ public class GaussianBlur implements ImageOperation, java.io.Serializable{
     private int radius;
     private int kernalSize;
     private float [] data;
-            
+             
     
     GaussianBlur(int radius) {
         this.data = new float [kernalSize * kernalSize];

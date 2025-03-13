@@ -17,7 +17,7 @@ import javax.imageio.*;
  * be undone. THis is what is meant by "A Non-Destructive Image Editor" - you
  * can always undo back to the original image.
  * </p>
- *
+ * 
  * <p>
  * Internally the EditableImage has two {@link BufferedImage}s - the original
  * image and the result of applying the current set of operations to it. The

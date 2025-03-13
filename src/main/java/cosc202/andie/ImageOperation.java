@@ -6,13 +6,13 @@ import java.awt.image.BufferedImage;
  * <p>
  * Interface for operations to be applied to images.
  * </p>
- *
+ * 
  * <p>
  * Classes implementing ImageOperation represent operations that can be applied
  * to images. Each operation takes an image as input and provides an updated
  * image as output.
  * </p>
- *
+ *  
  * <p>
  * A distinction should be made between an ImageOperation and an
  * {@link ImageAction}. An ImageOperation is applied to an image in order to

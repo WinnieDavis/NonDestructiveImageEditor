@@ -6,7 +6,7 @@ import java.awt.image.*;
  * <p>
  * ImageOperation to convert an image from colour to greyscale.
  * </p>
- *
+ * 
  * <p>
  * The images produced by this operation are still technically colour images, in
  * that they have red, green, and blue values, but each pixel has equal values

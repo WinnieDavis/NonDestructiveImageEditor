@@ -10,7 +10,7 @@ import java.awt.image.Kernel;
 import java.util.Arrays;
 
 /**
- *
+ * 
  * @author winnie
  * Sharpen Filter uses a 3X3 kernel to change neigbouring pixel values 
  * The kernel is then applied to the input image with convolveOp (convolution)

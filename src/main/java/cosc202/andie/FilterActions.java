@@ -8,7 +8,7 @@ import javax.swing.*;
  * <p>
  * Actions provided by the Filter menu.
  * </p>
- *
+ * 
  * <p>
  * The Filter menu contains actions that update each pixel in an image based on
  * some small local neighbourhood. This includes a mean filter (a simple blur)

@@ -11,16 +11,16 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.text.StyleConstants;
 
 /**
- * <p>
+ * <p> 
  * Actions provided by the Colour menu.
  * </p>
- *
+ *     
  * <p>
  * The Colour menu contains actions that affect the colour of each pixel
  * directly without reference to the rest of the image. This includes conversion
  * to greyscale in the sample code, but more operations will need to be added.
  * </p>
- *
+ * 
  * <p>
  * <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA
  * 4.0</a>
