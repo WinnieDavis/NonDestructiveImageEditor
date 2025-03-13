@@ -8,7 +8,7 @@ import javax.swing.*;
  * <p>
  * Actions provided by the Edit menu.
  * </p>
- *
+ *  
  * <p>
  * The Edit menu is very common across a wide range of applications. There are a
  * lot of operations that a user might expect to see here. In the sample code
