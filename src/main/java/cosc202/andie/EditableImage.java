@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import java.awt.Dimension;
 import java.util.*;
 import java.io.*;
 import java.awt.image.*;
@@ -65,6 +66,9 @@ class EditableImage {
      * The file where the operation sequence is stored.
      */
     private String opsFilename;
+    
+        /**
+
 
     /**
      * <p>
@@ -166,6 +170,7 @@ class EditableImage {
         File imageFile = new File(imageFilename);
         original = ImageIO.read(imageFile);
         current = deepCopy(original);
+
 
         try (
             FileInputStream fileIn = new FileInputStream(this.opsFilename);

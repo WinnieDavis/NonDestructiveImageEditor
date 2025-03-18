@@ -1,10 +1,19 @@
 package cosc202.andie;
+import com.formdev.flatlaf.FlatDarkLaf;
+import com.formdev.flatlaf.FlatLightLaf;
+import javax.swing.UIManager;
+
 
 import java.awt.*;
 import static java.awt.Color.black;
 import static java.awt.Color.white;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.awt.event.MouseWheelEvent;
 import javax.swing.*;
+import java.beans.*;
 import javax.imageio.*;
+import javax.swing.border.EmptyBorder;
 
 /**
  * <p>
@@ -26,7 +35,9 @@ import javax.imageio.*;
  * @version 1.0
  */
 public class Andie {
-
+   // The main content area is an ImagePanel
+        private static ImagePanel imagePanel = new ImagePanel();
+        public static JPanel putImagePanelOn = new JPanel();
     /**
      * <p>
      * Launches the main GUI for the ANDIE program.
@@ -51,27 +62,79 @@ public class Andie {
      *
      * @throws Exception if something goes wrong.
      */
-    private static void createAndShowGUI() throws Exception {
+
+    public static void createAndShowGUI() throws Exception {
         // Set up the main GUI frame
         JFrame frame = new JFrame("ANDIE");
-
+        
+         //-------------------------------------------ScrollBar Feature--------------------------------------------
+        JPanel scrollMenuPanel = new JPanel();
+        //scrollMenuPanel.setBackground(new Color(71, 71, 71));
+        JLabel testLabelMenuPanelScroll = new JLabel();
+        scrollMenuPanel.add(testLabelMenuPanelScroll);
+        scrollMenuPanel.setVisible(true);
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize(); // holds width and height
+        //scrollMenuPanel.setSize(screenSize.width, screenSize.height);
+        //scrollMenuPanel.setPreferredSize(new Dimension((screenSize.width/10), screenSize.height));
+        JScrollPane scrollplaneMain = new JScrollPane(scrollMenuPanel);
+        scrollplaneMain.setPreferredSize(new Dimension(screenSize.width/2, screenSize.height));
+        scrollMenuPanel.setLayout(new BorderLayout());
+        
+         JLabel rHSMenuTitle = new JLabel("Menu", SwingConstants.CENTER);
+            rHSMenuTitle.setFont(new Font("Arial",Font.PLAIN , 28));
+            rHSMenuTitle.setForeground(white);
+            rHSMenuTitle.setBorder(new EmptyBorder(10, 20, 10, 20));
+            scrollMenuPanel.add(rHSMenuTitle, BorderLayout.NORTH);
+        //--------------------------------------Making The image pane and adding so far-----------------------------------------
+        
+        
         Image image = ImageIO.read(Andie.class.getClassLoader().getResource("icon.png")); // for icon
         frame.setIconImage(image); // puts icon in the jframe
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // The main content area is an ImagePanel
-        ImagePanel imagePanel = new ImagePanel(); //creates and image panel
-        imagePanel.setBackground(new Color(65,65,65));
+        //ImagePanel imagePanel = new ImagePanel();
+        
+        //imagePanel.setBackground(new Color(153, 153, 153));
         ImageAction.setTarget(imagePanel);  // target?
         JScrollPane scrollPane = new JScrollPane(imagePanel); //creates a new scroll pane
-        frame.add(scrollPane, BorderLayout.CENTER); //adds the scroll pane to the frame
         
+ 
+ 
+        
+        frame.add(scrollplaneMain, BorderLayout.EAST);
+        
+        //------------Create a new jpanel to put the image panel onto----- hopefully!!----------------------
+    
+        //putImagePanelOn.setVisible(true);
+        //putImagePanelOn.setBackground(new Color (153, 153, 153));
+        //putImagePanelOn.setVisible(false);
+        putImagePanelOn.setLayout(new BorderLayout());
+        putImagePanelOn.setPreferredSize(new Dimension((screenSize.width/2), screenSize.height));
+        putImagePanelOn.setBorder(new EmptyBorder(30,60,30,60));
+        putImagePanelOn.add(scrollPane, BorderLayout.CENTER); 
+        
+        //***********************//***********************//****GOOD BUT REMOVES CONTAINER SO CENTREING FOR DRAW AND SCALE IS STILL AN ISSUE*******************//***********************
+putImagePanelOn.setBorder(BorderFactory.createEmptyBorder());
+//***********************//***********************//***********************//***********************//***********************
+        //then adds this to the frame
+        //frame.add(putImagePanelOn, BorderLayout.EAST);
+        
+        //--------------------------------------Making the Menu Resizeable-----------------------------------------
+        
+        //JSplitPane menuSplitPane = new JSplitPane(SwingConstants.VERTICAL, putImagePanelOn, scrollplaneMain);
+        JSplitPane menuSplitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, putImagePanelOn, scrollplaneMain);//must be null not put image on panel thing bc otherwise wieght dimention potioing bit wont work
+        menuSplitPane.setResizeWeight(0.9); // Allocates 10% to the menu, 90% to the image
+        //menuSplitPane.setDividerLocation(.2);
+        frame.add(menuSplitPane);
+        //------------------Make the image resize as the menu side bar is pulled out and in ---------------- 
 
         // Add in menus for various types of action the user may perform.
     
         JMenuBar menuBar = new JMenuBar();
-        menuBar.setForeground(white);
-        menuBar.setBackground(new Color(38, 38, 38));
+        //menuBar.setForeground(white);
+        //menuBar.setBackground(new Color(71, 71, 71));
+        menuBar.setBorder(new EmptyBorder(10, 20, 10, 20));
         //menuBar.setForeground(white);
         //menuBar.setOpaque(true);//need this
 
@@ -94,6 +157,12 @@ public class Andie {
         // Actions that affect the representation of colour in the image
         ColourActions colourActions = new ColourActions();
         menuBar.add(colourActions.createMenu());
+        //menuBar.setForeground(white);
+        
+        // Actions that affect the representation of colour in the image
+        DisplayPreferenceActions dispPrefAct = new DisplayPreferenceActions();
+        menuBar.add(dispPrefAct.createMenu());
+        //menuBar.setForeground(white);
         
 
 
@@ -101,9 +170,10 @@ public class Andie {
         frame.pack();
         frame.setExtendedState(frame.MAXIMIZED_BOTH);
         frame.setVisible(true);
-        frame.setBackground(new Color(65,65,65));
+        //frame.setBackground(new Color(65,65,65));
         
-        
+
+
     }
 
     /**
@@ -123,6 +193,7 @@ public class Andie {
     public static void main(String[] args) throws Exception {
         javax.swing.SwingUtilities.invokeLater(() -> {
             try {
+             UIManager.setLookAndFeel(new FlatDarkLaf());
                 createAndShowGUI();
             } catch (Exception ex) {
                 ex.printStackTrace();
@@ -130,4 +201,27 @@ public class Andie {
             }
         });
     }
+        
+
+    
+      public void mouseWheelMoved(MouseWheelEvent e){
+        int amountMoved =e.getWheelRotation();
+        if(e.isControlDown()){
+            if(amountMoved >0){
+               double currentZoom = imagePanel.getZoom();
+               imagePanel.setZoom(currentZoom + amountMoved);
+            }else if (amountMoved <0){
+               double currentZoom = imagePanel.getZoom();
+               imagePanel.setZoom(currentZoom - amountMoved);
+
+            }
+            imagePanel.invalidate();
+            imagePanel.revalidate();
+            imagePanel.repaint();
+        }
+    }
+  
+
 }
+
+

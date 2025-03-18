@@ -2,6 +2,7 @@ package cosc202.andie;
 
 import static cosc202.andie.ImageAction.target;
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.util.*;
@@ -56,6 +57,9 @@ public class ColourActions {
      */
     public JMenu createMenu() {
         JMenu fileMenu = new JMenu("Colour");
+         Font customFont = new Font("SanSerif", Font.PLAIN, 14);
+        fileMenu.setForeground(Color.WHITE); // text col
+        fileMenu.setFont(customFont);
 
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));

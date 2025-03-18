@@ -1,5 +1,7 @@
 package cosc202.andie;
 
+import java.awt.Color;
+import java.awt.Font;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -50,6 +52,9 @@ public class EditActions {
      */
     public JMenu createMenu() {
         JMenu editMenu = new JMenu("Edit");
+         Font customFont = new Font("SanSerif", Font.PLAIN, 14);
+        editMenu.setForeground(Color.WHITE); // text col
+        editMenu.setFont(customFont);
 
         for (Action action : actions) {
             editMenu.add(new JMenuItem(action));

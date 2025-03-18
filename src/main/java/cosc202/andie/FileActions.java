@@ -3,7 +3,9 @@ package cosc202.andie;
 import java.awt.Color;
 import static java.awt.Color.WHITE;
 import static java.awt.Color.white;
+import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Toolkit;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -56,11 +58,10 @@ public class FileActions {
      */
     public JMenu createMenu() {
         JMenu fileMenu = new JMenu("File");
-        Font customFont = new Font("Arial", Font.PLAIN, 14);
+        Font customFont = new Font("SanSerif", Font.PLAIN, 14);
         fileMenu.setForeground(Color.WHITE); // text col
         fileMenu.setFont(customFont);
 
-        fileMenu.setFont(customFont);
 
         for (Action action : actions) { // Create a menu item from the action
             // Create a menu item from the action
@@ -119,12 +120,17 @@ public class FileActions {
                     System.exit(1);
                 }
             }
-
-            target.repaint();
+            target.setDimensions(target.getParent().getSize());//my line i added!
             target.getParent().revalidate();
+            target.getParent().repaint();
+            target.revalidate();
+            target.repaint();
+            Andie.putImagePanelOn.setVisible(true);
+           
         }
 
     }
+    
 
     /**
      * <p>

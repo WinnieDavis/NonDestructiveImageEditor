@@ -1,5 +1,7 @@
 package cosc202.andie;
 
+import java.awt.Color;
+import java.awt.Font;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -51,6 +53,9 @@ public class FilterActions {
      */
     public JMenu createMenu() {
         JMenu fileMenu = new JMenu("Filter");
+        Font customFont = new Font("SanSerif", Font.PLAIN, 14);
+        fileMenu.setForeground(Color.WHITE); // text col
+        fileMenu.setFont(customFont);
 
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));
