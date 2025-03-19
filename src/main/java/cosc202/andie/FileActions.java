@@ -259,4 +259,10 @@ public class FileActions {
 
     }
 
+    public class FileExportAction extends ImageAction {
+
+        FileExportAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+    }
 }
