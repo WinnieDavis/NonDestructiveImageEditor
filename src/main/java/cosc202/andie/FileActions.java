@@ -264,5 +264,20 @@ public class FileActions {
         FileExportAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
         }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            JFileChooser fileChooser = new JFileChooser();
+            int result = fileChooser.showSaveDialog(target);
+
+            if (result == JFileChooser.APPROVE_OPTION) {
+                try {
+                    String exportFilePath = fileChooser.getSelectedFile().getCanonicalPath();
+                    target.getImage().saveAs(exportFilePath);
+                } catch (Exception ex) {
+                    System.exit(1);
+                }
+            }
+        }
     }
 }
