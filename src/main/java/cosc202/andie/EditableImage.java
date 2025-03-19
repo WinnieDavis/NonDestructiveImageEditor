@@ -306,5 +306,8 @@ class EditableImage {
             current = op.apply(current);
         }
     }
-
+    public void rotate(int angle) {
+        RotateOperation rotation = new RotateOperation(angle);
+        apply(rotation);
+    }
 }
