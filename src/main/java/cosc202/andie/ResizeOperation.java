@@ -1,0 +1,42 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package cosc202.andie;
+
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
+import java.io.Serializable;
+
+/**
+ *
+ * @author kimda337
+ */
+public class ResizeOperation implements ImageOperation, Serializable {
+    private double scale;
+    private static BufferedImage original = null;
+
+    public ResizeOperation(double scale) {
+        this.scale = scale;
+    }
+
+    @Override
+    public BufferedImage apply(BufferedImage input) {
+        original = input;
+ 
+        int newWidth = (int) (input.getWidth() * scale);
+        int newHeight = (int) (input.getHeight() * scale);
+
+        BufferedImage resized = new BufferedImage(newWidth, newHeight, input.getType());
+        Graphics2D g = resized.createGraphics();
+
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        g.drawImage(input, 0, 0, newWidth, newHeight, null);
+        g.dispose();
+        return resized;
+        
+        
+    }
+
+}
