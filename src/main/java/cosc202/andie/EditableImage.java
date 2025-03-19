@@ -306,5 +306,8 @@ class EditableImage {
             current = op.apply(current);
         }
     }
-
+    public void flip(boolean horizontal) {
+        FlipOperation f = new FlipOperation(horizontal);
+        apply(f);
+    }
 }

@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import static cosc202.andie.ImageAction.target;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -39,6 +40,9 @@ public class EditActions {
         actions = new ArrayList<>();
         actions.add(new UndoAction("Undo", null, "Undo", KeyEvent.VK_Z));
         actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y));
+
+        actions.add(new FlipAction("Horizontal", true));
+        actions.add(new FlipAction("Vertical", false));
     }
 
     /**
@@ -146,4 +150,20 @@ public class EditActions {
         }
     }
 
+    public class FlipAction extends ImageAction {
+
+        private boolean horizontal;
+
+        FlipAction(String name, boolean horizontal) {
+            super(name, null, name, null);
+            this.horizontal = horizontal;
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            target.getImage().apply(new FlipOperation(horizontal));
+            target.repaint();
+            target.getParent().revalidate();
+        }
+    }
 }
