@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import static cosc202.andie.ImageAction.target;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -39,6 +40,9 @@ public class EditActions {
         actions = new ArrayList<>();
         actions.add(new UndoAction("Undo", null, "Undo", KeyEvent.VK_Z));
         actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y));
+        
+        actions.add(new ResizeAction("Resize 50%", 0.5));
+        actions.add(new ResizeAction("Resize 150%", 1.5));
     }
 
     /**
@@ -145,5 +149,22 @@ public class EditActions {
             target.getParent().revalidate();
         }
     }
+    public class ResizeAction extends ImageAction {
+        private double scale;
 
+        ResizeAction(String name, double scale) {
+            super(name, null, null, null);
+            this.scale = scale;
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            //int newWidth =  *)
+            target.getImage().resize(scale);
+            target.repaint();
+            target.getParent().revalidate();
+
+        }
+
+    }
 }

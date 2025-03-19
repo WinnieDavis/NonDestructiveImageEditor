@@ -306,5 +306,9 @@ class EditableImage {
             current = op.apply(current);
         }
     }
+        public void resize(double scale) {
+       ResizeOperation resize = new ResizeOperation(scale);
+       apply(resize);
+    }
 
 }
