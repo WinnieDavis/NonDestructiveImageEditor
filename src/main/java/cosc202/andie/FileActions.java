@@ -40,6 +40,7 @@ public class FileActions {
         actions.add(new FileOpenAction("Open", null, "Open a file", KeyEvent.VK_O));
         actions.add(new FileSaveAction("Save", null, "Save the file", KeyEvent.VK_S));
         actions.add(new FileSaveAsAction("Save As", null, "Save a copy", KeyEvent.VK_A));
+        actions.add(new FileExportAction("Export", null, "Export the image", KeyEvent.VK_E));
         actions.add(new FileExitAction("Exit", null, "Exit the program", 0));
     }
 
