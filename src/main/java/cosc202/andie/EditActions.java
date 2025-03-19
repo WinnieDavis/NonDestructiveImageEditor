@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import static cosc202.andie.ImageAction.target;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -39,6 +40,10 @@ public class EditActions {
         actions = new ArrayList<>();
         actions.add(new UndoAction("Undo", null, "Undo", KeyEvent.VK_Z));
         actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y));
+        
+        actions.add(new RotateAction("Rotate 90°", 90));
+        actions.add(new RotateAction("Rotate 180°", 180));
+        actions.add(new RotateAction("Rotate 270°", 270));
     }
 
     /**
@@ -141,6 +146,22 @@ public class EditActions {
         @Override
         public void actionPerformed(ActionEvent e) {
             target.getImage().redo();
+            target.repaint();
+            target.getParent().revalidate();
+        }
+    }
+        public class RotateAction extends ImageAction {
+
+        private int angle;
+
+        RotateAction(String name, int angle) {
+            super(name, null, "Rotate " + angle + "º", null);
+            this.angle = angle;
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            target.getImage().apply(new RotateOperation(angle));
             target.repaint();
             target.getParent().revalidate();
         }
