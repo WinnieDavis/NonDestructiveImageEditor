@@ -1,18 +1,21 @@
 package cosc202.andie;
 
 import java.awt.*;
+import java.awt.event.MouseWheelEvent;
+import java.awt.event.MouseWheelListener;
+import java.awt.image.BufferedImage;
 import javax.swing.*;
 
 /**
  * <p>
  * UI display element for {@link EditableImage}s.
  * </p>
- *
+ *. 
  * <p>
  * This class extends {@link JPanel} to allow for rendering of an image, as well
  * as zooming in and out.
  * </p>
- *
+ *  . 
  * <p>
  * <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA
  * 4.0</a>
@@ -21,7 +24,7 @@ import javax.swing.*;
  * @author Steven Mills
  * @version 1.0
  */
-public class ImagePanel extends JPanel {
+public class ImagePanel extends JPanel implements MouseWheelListener {
 
     /**
      * The image to display in the ImagePanel.
@@ -54,6 +57,7 @@ public class ImagePanel extends JPanel {
     public ImagePanel() {
         image = new EditableImage();
         scale = 1.0;
+        addMouseWheelListener(this);
     }
 
     /**
@@ -84,6 +88,31 @@ public class ImagePanel extends JPanel {
         return 100 * scale;
     }
 
+    public Dimension getDimensions() {
+        int width = image.getCurrentImage().getWidth();
+        int height = image.getCurrentImage().getHeight();
+        Dimension imageDimensions = new Dimension(width, height);
+        return imageDimensions;
+    }
+
+    public void mouseWheelMoved(MouseWheelEvent e) {
+        int amountMoved = e.getWheelRotation();
+        if (e.isControlDown()  ) {
+            if (amountMoved > 0) {
+                double currentZoom = this.getZoom();
+                this.setZoomNoLimitations(currentZoom + 10);
+            } else if (amountMoved < 0) {
+                double currentZoom = this.getZoom();
+                this.setZoomNoLimitations(currentZoom - 10);
+
+            }
+            
+            this.getPreferredSize();
+            this.revalidate();
+            this.repaint();
+        }
+    }
+
     /**
      * <p>
      * Set the current zoom level as a percentage.
@@ -104,6 +133,10 @@ public class ImagePanel extends JPanel {
         if (zoomPercent > 200) {
             zoomPercent = 200;
         }
+        scale = zoomPercent / 100;
+    }
+    
+     public void setZoomNoLimitations(double zoomPercent) {
         scale = zoomPercent / 100;
     }
 
@@ -129,6 +162,36 @@ public class ImagePanel extends JPanel {
         }
     }
 
+   public void setDimensions(Dimension panelSize) {
+   
+    BufferedImage originalImage = image.getCurrentImage();
+    int imageWidth = originalImage.getWidth();
+    int imageHeight = originalImage.getHeight();
+
+    int panelWidth = panelSize.width;
+    int panelHeight = panelSize.height;
+
+    if (panelWidth <= 0 || panelHeight <= 0) return; // Avoid division by zero
+
+    // Maintain aspect ratio
+    double imgRatio = (double) imageWidth / imageHeight;
+    double panelRatio = (double) panelWidth / panelHeight;
+
+    if (imageHeight > imageWidth) {
+        // Scale by height
+        double scaleFactor = (double) panelHeight / imageHeight;
+        setZoomNoLimitations(scaleFactor * 100);
+    } else {
+        // Scale by width
+        double scaleFactor = (double) panelWidth / imageWidth;
+        setZoomNoLimitations(scaleFactor * 100);
+    }
+
+    revalidate();
+    repaint();
+}
+
+
     /**
      * <p>
      * (Re)draw the component in the GUI.
@@ -139,11 +202,20 @@ public class ImagePanel extends JPanel {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        if (image.hasImage()) {
+      
+            if (image.hasImage()) {
             Graphics2D g2 = (Graphics2D) g.create();
-            g2.scale(scale, scale);
-            g2.drawImage(image.getCurrentImage(), null, 0, 0);
-            g2.dispose();
+            int panelWidth = this.getWidth();
+            int panelHeight = this.getHeight();
+            int imgWidth = (int) (image.getCurrentImage().getWidth() * scale);
+        int imgHeight = (int) (image.getCurrentImage().getHeight() * scale);
+            //g2.translate(widthOfPanel/4, heightOfPanel/4);
+            int x = (panelWidth - imgWidth) / 2;
+        int y = (panelHeight - imgHeight) / 2;
+
+        g2.scale(scale, scale);
+         g2.drawImage(image.getCurrentImage(), null, (int)(x / scale), (int)(y / scale));
+        g2.dispose();
         }
     }
 }
