@@ -2,6 +2,7 @@ package cosc202.andie;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLightLaf;
+import static cosc202.andie.DatabaseSetup.createDatabase;
 import javax.swing.UIManager;
 
 import java.awt.*;
@@ -67,6 +68,9 @@ public class Andie {
      * @throws Exception if something goes wrong.
      */
     public static void createAndShowGUI() throws Exception {
+        //dtatabase setup
+        DatabaseSetup.createDatabase();
+        
         // Set up the main GUI frame
         JFrame frame = new JFrame("ANDIE");
 
@@ -201,6 +205,9 @@ public class Andie {
 
             }
         });
+        
+        // make mouse zoom work
+        
         scrollMenuPanel.add(fileMenuToggle);
         scrollMenuPanel.add(hiddenFileMenu);
 
@@ -219,7 +226,7 @@ public class Andie {
      *
      * <p>
      * Creates and launches the main GUI in a separate thread. As a result, this
-     * is essentially a wrapper around {@code createAndShowGUI()}.
+     * is essentially a wrapper around {@code createAndShowGUI()}. .
      * </p>
      *
      * @param args Command line arguments, not currently used
@@ -238,21 +245,21 @@ public class Andie {
         });
     }
 
-    public void mouseWheelMoved(MouseWheelEvent e) {
-        int amountMoved = e.getWheelRotation();
-        if (e.isControlDown()) {
-            if (amountMoved > 0) {
-                double currentZoom = imagePanel.getZoom();
-                imagePanel.setZoom(currentZoom + amountMoved);
-            } else if (amountMoved < 0) {
-                double currentZoom = imagePanel.getZoom();
-                imagePanel.setZoom(currentZoom - amountMoved);
-
-            }
-            imagePanel.invalidate();
-            imagePanel.revalidate();
-            imagePanel.repaint();
-        }
-    }
+//    public void mouseWheelMoved(MouseWheelEvent e) {
+//        int amountMoved = e.getWheelRotation();
+//        if (e.isControlDown()) {
+//            if (amountMoved > 0) {
+//                double currentZoom = imagePanel.getZoom();
+//                imagePanel.setZoom(currentZoom + amountMoved);
+//            } else if (amountMoved < 0) {
+//                double currentZoom = imagePanel.getZoom();
+//                imagePanel.setZoom(currentZoom - amountMoved);
+//
+//            }
+//            imagePanel.invalidate();
+//            imagePanel.revalidate();
+//            imagePanel.repaint();
+//        }
+//    }
 
 }

@@ -10,7 +10,7 @@ import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
 
-/** 
+/**
  * <p>
  * Actions provided by the File menu.
  * </p>
@@ -52,7 +52,7 @@ public class FileActions {
 
     /**
      * <p>
-     * Create a menu containing the list of File actions.
+     * Create a menu containing the list of File actions..
      * </p>
      *
      * @return The File menu UI element.
@@ -63,7 +63,6 @@ public class FileActions {
         fileMenu.setForeground(Color.WHITE); // text col
         fileMenu.setFont(customFont);
 
-
         for (Action action : actions) { // Create a menu item from the action
             // Create a menu item from the action
             fileMenu.add(new JMenuItem(action));
@@ -71,24 +70,25 @@ public class FileActions {
 
         return fileMenu;
     }
-public JPanel createPanelMenu() {
-    JPanel fileMenuPanel = new JPanel();
-    fileMenuPanel.setLayout(new BoxLayout(fileMenuPanel, BoxLayout.Y_AXIS));
 
-    JMenu fileMenu = createMenu(); // Get the existing JMenu
+    public JPanel createPanelMenu() {
+        JPanel fileMenuPanel = new JPanel();
+        fileMenuPanel.setLayout(new BoxLayout(fileMenuPanel, BoxLayout.Y_AXIS));
 
-    // Convert each JMenuItem into a JButton
-    for (int i = 0; i < fileMenu.getItemCount(); i++) {
-        JMenuItem menuItem = fileMenu.getItem(i);
-        if (menuItem != null) { // Avoid null separators
-            JButton menuButton = new JButton(menuItem.getText());
-            menuButton.addActionListener(menuItem.getActionListeners()[0]); // Copy action listener
-            fileMenuPanel.add(menuButton);
+        JMenu fileMenu = createMenu(); // Get the existing JMenu
+
+        // Convert each JMenuItem into a JButton
+        for (int i = 0; i < fileMenu.getItemCount(); i++) {
+            JMenuItem menuItem = fileMenu.getItem(i);
+            if (menuItem != null) { // Avoid null separators
+                JButton menuButton = new JButton(menuItem.getText());
+                menuButton.addActionListener(menuItem.getActionListeners()[0]); // Copy action listener
+                fileMenuPanel.add(menuButton);
+            }
         }
-    }
 
-    return fileMenuPanel; // Return the JPanel with buttons
-}
+        return fileMenuPanel; // Return the JPanel with buttons
+    }
 
     /**
      * <p>
@@ -145,11 +145,10 @@ public JPanel createPanelMenu() {
             target.revalidate();
             target.repaint();
             Andie.putImagePanelOn.setVisible(true);
-           
+
         }
 
     }
-    
 
     /**
      * <p>
@@ -292,18 +291,6 @@ public JPanel createPanelMenu() {
             System.exit(0);
         }
 
-    }
-    /**
-     * <p>
-     * Action to export an image to current file location 
-     * </p>
-     * 
-     * @see EditableImage#export(String)
-     */
-    
-    public class FileExportAction extends ImageAction {
-        
-    
     }
 
     /**

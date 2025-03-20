@@ -17,7 +17,7 @@ import javax.swing.text.StyleConstants;
  * </p>
  *     
  * <p> 
- * The Colour menu contains actions that affect the colour of each pixel
+ * The Colour menu contains actions that affect the colour of each pixel . 
  * directly without reference to the rest of the image. This includes conversion
  * to greyscale in the sample code, but more operations will need to be added.
  * </p>
