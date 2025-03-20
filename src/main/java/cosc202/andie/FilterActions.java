@@ -1,5 +1,7 @@
 package cosc202.andie;
 
+import java.awt.Color;
+import java.awt.Font;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -8,8 +10,8 @@ import javax.swing.*;
  * <p>
  * Actions provided by the Filter menu.
  * </p>
- *
- * <p>
+ *  
+ * <p> 
  * The Filter menu contains actions that update each pixel in an image based on
  * some small local neighbourhood. This includes a mean filter (a simple blur)
  * in the sample code, but more operations will need to be added.
@@ -38,6 +40,8 @@ public class FilterActions {
     public FilterActions() {
         actions = new ArrayList<>();
         actions.add(new MeanFilterAction("Mean filter", null, "Apply a mean filter", KeyEvent.VK_M));
+        actions.add(new SharpenFilterAction("Sharpen filter", null, "Apply a sharpen filter", KeyEvent.VK_S));
+        actions.add(new GaussianBlurAction("Gaussian blur", null, "Apply a Gaussian blue", KeyEvent.VK_B));
     }
 
     /**
@@ -49,6 +53,9 @@ public class FilterActions {
      */
     public JMenu createMenu() {
         JMenu fileMenu = new JMenu("Filter");
+        Font customFont = new Font("SanSerif", Font.PLAIN, 14);
+        fileMenu.setForeground(Color.WHITE); // text col
+        fileMenu.setFont(customFont);
 
         for (Action action : actions) {
             fileMenu.add(new JMenuItem(action));
@@ -117,6 +124,60 @@ public class FilterActions {
             target.repaint();
             target.getParent().revalidate();
         }
+    }
+        
+        public class GaussianBlurAction extends ImageAction{
+            
+            GaussianBlurAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+            }
+            
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+            // Determine the radius - ask the user.
+            int radius = 1;
+
+            // Pop-up dialog box to ask for the radius value.
+            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
+            JSpinner radiusSpinner = new JSpinner(radiusModel);
+            int option = JOptionPane.showOptionDialog(null, radiusSpinner, "Enter filter radius", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
+
+            // Check the return value from the dialog box.
+            if (option == JOptionPane.CANCEL_OPTION) {
+                return;
+            } else if (option == JOptionPane.OK_OPTION) {
+                radius = radiusModel.getNumber().intValue();
+            }
+
+            // Create and apply the filter
+            target.getImage().apply(new GaussianBlur(radius));
+            target.repaint();
+            target.getParent().revalidate();
+            }
+        }
+
+    
+        public class SharpenFilterAction extends ImageAction {
+
+        /**
+         */
+        SharpenFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        /**
+         *
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+
+            // Create and apply the filter
+            target.getImage().apply(new SharpenFilter());
+            target.repaint();
+            target.getParent().revalidate();
+        }
 
     }
 }
+

@@ -1,10 +1,16 @@
 package cosc202.andie;
 
+import java.awt.Color;
+import static java.awt.Color.WHITE;
+import static java.awt.Color.white;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Toolkit;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
 
-/**
+/** 
  * <p>
  * Actions provided by the File menu.
  * </p>
@@ -53,13 +59,36 @@ public class FileActions {
      */
     public JMenu createMenu() {
         JMenu fileMenu = new JMenu("File");
+        Font customFont = new Font("SanSerif", Font.PLAIN, 14);
+        fileMenu.setForeground(Color.WHITE); // text col
+        fileMenu.setFont(customFont);
 
-        for (Action action : actions) {
+
+        for (Action action : actions) { // Create a menu item from the action
+            // Create a menu item from the action
             fileMenu.add(new JMenuItem(action));
         }
 
         return fileMenu;
     }
+public JPanel createPanelMenu() {
+    JPanel fileMenuPanel = new JPanel();
+    fileMenuPanel.setLayout(new BoxLayout(fileMenuPanel, BoxLayout.Y_AXIS));
+
+    JMenu fileMenu = createMenu(); // Get the existing JMenu
+
+    // Convert each JMenuItem into a JButton
+    for (int i = 0; i < fileMenu.getItemCount(); i++) {
+        JMenuItem menuItem = fileMenu.getItem(i);
+        if (menuItem != null) { // Avoid null separators
+            JButton menuButton = new JButton(menuItem.getText());
+            menuButton.addActionListener(menuItem.getActionListeners()[0]); // Copy action listener
+            fileMenuPanel.add(menuButton);
+        }
+    }
+
+    return fileMenuPanel; // Return the JPanel with buttons
+}
 
     /**
      * <p>
@@ -110,12 +139,17 @@ public class FileActions {
                     System.exit(1);
                 }
             }
-
-            target.repaint();
+            target.setDimensions(target.getParent().getSize());//my line i added!
             target.getParent().revalidate();
+            target.getParent().repaint();
+            target.revalidate();
+            target.repaint();
+            Andie.putImagePanelOn.setVisible(true);
+           
         }
 
     }
+    
 
     /**
      * <p>
