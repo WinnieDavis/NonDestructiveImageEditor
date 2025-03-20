@@ -6,7 +6,7 @@ import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
 
-/**
+/**  .
  * <p>
  * Actions provided by the View menu.
  * </p>

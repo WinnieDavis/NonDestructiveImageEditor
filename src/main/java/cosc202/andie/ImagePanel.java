@@ -10,12 +10,12 @@ import javax.swing.*;
  * <p>
  * UI display element for {@link EditableImage}s.
  * </p>
- *
+ *. 
  * <p>
  * This class extends {@link JPanel} to allow for rendering of an image, as well
  * as zooming in and out.
  * </p>
- *
+ *  . 
  * <p>
  * <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA
  * 4.0</a>

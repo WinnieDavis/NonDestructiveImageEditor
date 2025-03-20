@@ -21,7 +21,7 @@ public class ThemeChange {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        SwingUtilities.updateComponentTreeUI(JFrame.getFrames()[0]);
+       // SwingUtilities.updateComponentTreeUI();
     }
 
     // Define createAndShowGUI() to refresh the UI

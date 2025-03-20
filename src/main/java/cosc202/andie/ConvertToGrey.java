@@ -3,7 +3,7 @@ package cosc202.andie;
 import java.awt.image.*;
 
 /**
- * <p>
+ * <p>  
  * ImageOperation to convert an image from colour to greyscale.
  * </p>
  *  
@@ -19,7 +19,7 @@ import java.awt.image.*;
  * </p>
  *
  * @author Steven Mills
- * @version 1.0
+ * @version 1.01
  */
 public class ConvertToGrey implements ImageOperation, java.io.Serializable {
 

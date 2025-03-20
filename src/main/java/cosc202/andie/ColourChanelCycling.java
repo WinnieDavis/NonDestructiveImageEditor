@@ -5,6 +5,9 @@
 package cosc202.andie;
 
 import java.awt.image.BufferedImage;
+//    private static new BufferedImage firstInput;
+//    private static boolean imageBool; //= new BufferedImage(input.getWidth(), input.getHeight(), input.getType());
+
   
 /** .
  *
@@ -25,7 +28,14 @@ public class ColourChanelCycling implements ImageOperation, java.io.Serializable
     
     @Override
     public BufferedImage apply(BufferedImage input) {
-
+//        if(imageBool == null )
+//        BufferedImage firstInput = new BufferedImage(input.getWidth(), input.getHeight(), input.getType());
+//       
+//        
+//    
+//        firstInput = new BufferedImage(input.getWidth(), input.getHeight(), input.getType());
+//        imageBool = (firstInput != null);
+        
         for (int y = 0; y < input.getHeight(); ++y) {
             for (int x = 0; x < input.getWidth(); ++x) {
                 int argb = input.getRGB(x, y);
@@ -47,6 +57,8 @@ public class ColourChanelCycling implements ImageOperation, java.io.Serializable
                    newPixel = (a << 24) | (g << 8) | (r) | (b << 16);
                 }else if(argbRequest.equals("GBR")) {  //Red to Blue Green to Red Blue to Green
                    newPixel = (a << 24) | (g << 16) |(r) | (b << 8);
+                }else if(argbRequest.equals("RGB")) {  //Red to Blue Green to Red Blue to Green
+                   newPixel = (a << 24) | (g << 8) |(r<<16) | (b);
                 }
                 
                 input.setRGB(x, y, newPixel);

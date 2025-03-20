@@ -11,7 +11,7 @@ import javax.imageio.*;
  * An image with a set of operations applied to it.
  * </p>
  *
- * <p>
+ * <p> .
  * The EditableImage represents an image with a series of operations applied to
  * it. It is fairly core to the ANDIE program, being the central data structure.
  * The operations are applied to a copy of the original image so that they can
@@ -80,7 +80,7 @@ class EditableImage {
      * stack of operations.
      * </p>
      */
-    public EditableImage() {
+    public EditableImage(){
         original = null;
         current = null;
         ops = new Stack<>();

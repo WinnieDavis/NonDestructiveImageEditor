@@ -11,7 +11,7 @@ import java.awt.image.BufferedImage;
  * Classes implementing ImageOperation represent operations that can be applied
  * to images. Each operation takes an image as input and provides an updated
  * image as output.
- * </p>
+ * </p>. 
  *  
  * <p>
  * A distinction should be made between an ImageOperation and an

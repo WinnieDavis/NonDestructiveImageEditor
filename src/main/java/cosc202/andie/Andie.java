@@ -1,12 +1,14 @@
 package cosc202.andie;
+
 import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.UIManager;
 
-
 import java.awt.*;
 import static java.awt.Color.black;
 import static java.awt.Color.white;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.event.MouseWheelEvent;
@@ -35,9 +37,11 @@ import javax.swing.border.EmptyBorder;
  * @version 1.0
  */
 public class Andie {
-   // The main content area is an ImagePanel
-        private static ImagePanel imagePanel = new ImagePanel();
-        public static JPanel putImagePanelOn = new JPanel();
+    // The main content area is an ImagePanel
+
+    private static ImagePanel imagePanel = new ImagePanel();
+    public static JPanel putImagePanelOn = new JPanel();
+
     /**
      * <p>
      * Launches the main GUI for the ANDIE program.
@@ -62,12 +66,11 @@ public class Andie {
      *
      * @throws Exception if something goes wrong.
      */
-
     public static void createAndShowGUI() throws Exception {
         // Set up the main GUI frame
         JFrame frame = new JFrame("ANDIE");
-        
-         //-------------------------------------------ScrollBar Feature--------------------------------------------
+
+        //-------------------------------------------ScrollBar Feature--------------------------------------------
         JPanel scrollMenuPanel = new JPanel();
         //scrollMenuPanel.setBackground(new Color(71, 71, 71));
         JLabel testLabelMenuPanelScroll = new JLabel();
@@ -77,51 +80,50 @@ public class Andie {
         //scrollMenuPanel.setSize(screenSize.width, screenSize.height);
         //scrollMenuPanel.setPreferredSize(new Dimension((screenSize.width/10), screenSize.height));
         JScrollPane scrollplaneMain = new JScrollPane(scrollMenuPanel);
-        scrollplaneMain.setPreferredSize(new Dimension(screenSize.width/2, screenSize.height));
-        scrollMenuPanel.setLayout(new BorderLayout());
-        
-         JLabel rHSMenuTitle = new JLabel("Menu", SwingConstants.CENTER);
-            rHSMenuTitle.setFont(new Font("Arial",Font.PLAIN , 28));
-            rHSMenuTitle.setForeground(white);
-            rHSMenuTitle.setBorder(new EmptyBorder(10, 20, 10, 20));
-            scrollMenuPanel.add(rHSMenuTitle, BorderLayout.NORTH);
-        //--------------------------------------Making The image pane and adding so far-----------------------------------------
-        
-        
+        scrollplaneMain.setPreferredSize(new Dimension(screenSize.width / 2, screenSize.height));
+        scrollMenuPanel.setLayout(new BoxLayout(scrollMenuPanel, BoxLayout.Y_AXIS)); //layout down the y axis 
+
+//        //GridBagSetup
+//        GridBagConstraints gb = new GridBagConstraints();
+//
+//        //first thing 
+//        gb.gridx = 0; //col
+//        gb.gridy = GridBagConstraints.NORTH;; //go to the next row automatatically
+//        gb.fill = GridBagConstraints.VERTICAL; // Components stretch v
+//        gb.insets = new Insets(5, 5, 5, 5); // Add spacing
+
+        JLabel rHSMenuTitle = new JLabel("Menu", SwingConstants.CENTER);
+        rHSMenuTitle.setFont(new Font("Arial", Font.PLAIN, 28));
+        rHSMenuTitle.setForeground(white);
+        rHSMenuTitle.setBorder(new EmptyBorder(10, 20, 10, 20));
+        scrollMenuPanel.add(rHSMenuTitle);
+
+//--------------------------------------Making The image pane and adding so far-----------------------------------------
         Image image = ImageIO.read(Andie.class.getClassLoader().getResource("icon.png")); // for icon
         frame.setIconImage(image); // puts icon in the jframe
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // The main content area is an ImagePanel
         //ImagePanel imagePanel = new ImagePanel();
-        
         //imagePanel.setBackground(new Color(153, 153, 153));
         ImageAction.setTarget(imagePanel);  // target?
         JScrollPane scrollPane = new JScrollPane(imagePanel); //creates a new scroll pane
-        
- 
- 
-        
+
         frame.add(scrollplaneMain, BorderLayout.EAST);
-        
+
         //------------Create a new jpanel to put the image panel onto----- hopefully!!----------------------
-    
         //putImagePanelOn.setVisible(true);
         //putImagePanelOn.setBackground(new Color (153, 153, 153));
         //putImagePanelOn.setVisible(false);
         putImagePanelOn.setLayout(new BorderLayout());
-        putImagePanelOn.setPreferredSize(new Dimension((screenSize.width/2), screenSize.height));
-        putImagePanelOn.setBorder(new EmptyBorder(30,60,30,60));
-        putImagePanelOn.add(scrollPane, BorderLayout.CENTER); 
-        
-        //***********************//***********************//****GOOD BUT REMOVES CONTAINER SO CENTREING FOR DRAW AND SCALE IS STILL AN ISSUE*******************//***********************
-putImagePanelOn.setBorder(BorderFactory.createEmptyBorder());
-//***********************//***********************//***********************//***********************//***********************
+        putImagePanelOn.setPreferredSize(new Dimension((screenSize.width / 2), screenSize.height));
+        putImagePanelOn.setBorder(new EmptyBorder(30, 60, 30, 60));
+        putImagePanelOn.add(scrollPane, BorderLayout.CENTER);
+        putImagePanelOn.setBorder(BorderFactory.createEmptyBorder());
         //then adds this to the frame
         //frame.add(putImagePanelOn, BorderLayout.EAST);
-        
+
         //--------------------------------------Making the Menu Resizeable-----------------------------------------
-        
         //JSplitPane menuSplitPane = new JSplitPane(SwingConstants.VERTICAL, putImagePanelOn, scrollplaneMain);
         JSplitPane menuSplitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, putImagePanelOn, scrollplaneMain);//must be null not put image on panel thing bc otherwise wieght dimention potioing bit wont work
         menuSplitPane.setResizeWeight(0.9); // Allocates 10% to the menu, 90% to the image
@@ -130,7 +132,6 @@ putImagePanelOn.setBorder(BorderFactory.createEmptyBorder());
         //------------------Make the image resize as the menu side bar is pulled out and in ---------------- 
 
         // Add in menus for various types of action the user may perform.
-    
         JMenuBar menuBar = new JMenuBar();
         //menuBar.setForeground(white);
         //menuBar.setBackground(new Color(71, 71, 71));
@@ -158,21 +159,56 @@ putImagePanelOn.setBorder(BorderFactory.createEmptyBorder());
         ColourActions colourActions = new ColourActions();
         menuBar.add(colourActions.createMenu());
         //menuBar.setForeground(white);
-        
-        // Actions that affect the representation of colour in the image
-        DisplayPreferenceActions dispPrefAct = new DisplayPreferenceActions();
-        menuBar.add(dispPrefAct.createMenu());
-        //menuBar.setForeground(white);
-        
 
+        // Actions that affect the representation of colour in the image
+        //DisplayPreferenceActions dispPrefAct = new DisplayPreferenceActions();
+        //menuBar.add(dispPrefAct.createMenu());
+        //menuBar.setForeground(white);
+
+        //--------------------------------Adding toggles and hidden panel to the scroll menu panel------------------------------------------------
+        JToggleButton fileMenuToggle = new JToggleButton("▶ File Menu");
+
+        JPanel hiddenFileMenu = new JPanel();
+        hiddenFileMenu.setLayout(new BoxLayout(hiddenFileMenu, BoxLayout.Y_AXIS ));
+        hiddenFileMenu.setAlignmentX(Component.LEFT_ALIGNMENT);//aligns to left
+        hiddenFileMenu.setVisible(false);
+
+        ///get file menu from file actions
+        FileActions fileActions2 = new FileActions();
+        JPanel fileMenuPanel = fileActions2.createPanelMenu();
+        fileMenuPanel.setLayout(new BoxLayout(fileMenuPanel, BoxLayout.Y_AXIS ));
+        hiddenFileMenu.add(fileMenuPanel);
+
+        // Action listener for all menu toggles :p
+        fileMenuToggle.addActionListener(new ActionListener() {
+            //ActionListener togleClickListener = new ActionListener(){
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (e.getSource() == fileMenuToggle && !hiddenFileMenu.isVisible()) {
+                    hiddenFileMenu.setVisible(true);
+                    fileMenuToggle.setText("▼ File Menu");
+                    hiddenFileMenu.revalidate();
+                    hiddenFileMenu.repaint();
+                } else if (e.getSource() == fileMenuToggle && hiddenFileMenu.isVisible()) {
+                    hiddenFileMenu.setVisible(false);
+                    fileMenuToggle.setText("▶ File Menu");
+
+                    hiddenFileMenu.revalidate();
+                    hiddenFileMenu.repaint();
+                }
+                scrollMenuPanel.revalidate(); // recalculates its layout
+                scrollMenuPanel.repaint(); // shows new
+
+            }
+        });
+        scrollMenuPanel.add(fileMenuToggle);
+        scrollMenuPanel.add(hiddenFileMenu);
 
         frame.setJMenuBar(menuBar);
         frame.pack();
         frame.setExtendedState(frame.MAXIMIZED_BOTH);
         frame.setVisible(true);
         //frame.setBackground(new Color(65,65,65));
-        
-
 
     }
 
@@ -193,7 +229,7 @@ putImagePanelOn.setBorder(BorderFactory.createEmptyBorder());
     public static void main(String[] args) throws Exception {
         javax.swing.SwingUtilities.invokeLater(() -> {
             try {
-             UIManager.setLookAndFeel(new FlatDarkLaf());
+                UIManager.setLookAndFeel(new FlatDarkLaf());
                 createAndShowGUI();
             } catch (Exception ex) {
                 ex.printStackTrace();
@@ -201,18 +237,16 @@ putImagePanelOn.setBorder(BorderFactory.createEmptyBorder());
             }
         });
     }
-        
 
-    
-      public void mouseWheelMoved(MouseWheelEvent e){
-        int amountMoved =e.getWheelRotation();
-        if(e.isControlDown()){
-            if(amountMoved >0){
-               double currentZoom = imagePanel.getZoom();
-               imagePanel.setZoom(currentZoom + amountMoved);
-            }else if (amountMoved <0){
-               double currentZoom = imagePanel.getZoom();
-               imagePanel.setZoom(currentZoom - amountMoved);
+    public void mouseWheelMoved(MouseWheelEvent e) {
+        int amountMoved = e.getWheelRotation();
+        if (e.isControlDown()) {
+            if (amountMoved > 0) {
+                double currentZoom = imagePanel.getZoom();
+                imagePanel.setZoom(currentZoom + amountMoved);
+            } else if (amountMoved < 0) {
+                double currentZoom = imagePanel.getZoom();
+                imagePanel.setZoom(currentZoom - amountMoved);
 
             }
             imagePanel.invalidate();
@@ -220,8 +254,5 @@ putImagePanelOn.setBorder(BorderFactory.createEmptyBorder());
             imagePanel.repaint();
         }
     }
-  
 
 }
-
-

@@ -110,7 +110,7 @@ public class DisplayPreferenceActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-            ;
+           
             JPanel modePicker = new JPanel();
             modePicker.setLayout(new BorderLayout());
             
@@ -144,16 +144,15 @@ public class DisplayPreferenceActions {
      public void actionPerformed(ActionEvent event) {
 
     if (event.getSource() == darkMode1) {
-        switchThemeModes("dark");
+        ThemeChange.switchThemeModes("dark");
     }else if (event.getSource() == lightMode1) {
-         switchThemeModes("light");
+         ThemeChange.switchThemeModes("light");
     } else if (event.getSource() == cancel){
        popUp.dispose();
     }
     popUp.dispose();
      }
     };
-
     //---------------------------------------------------------------
     darkMode1.addActionListener(buttonClickListener);
     lightMode1.addActionListener(buttonClickListener);
@@ -169,7 +168,7 @@ public class DisplayPreferenceActions {
             
         }
             
-            
+              //
 
 
     }

@@ -70,6 +70,24 @@ public class FileActions {
 
         return fileMenu;
     }
+public JPanel createPanelMenu() {
+    JPanel fileMenuPanel = new JPanel();
+    fileMenuPanel.setLayout(new BoxLayout(fileMenuPanel, BoxLayout.Y_AXIS));
+
+    JMenu fileMenu = createMenu(); // Get the existing JMenu
+
+    // Convert each JMenuItem into a JButton
+    for (int i = 0; i < fileMenu.getItemCount(); i++) {
+        JMenuItem menuItem = fileMenu.getItem(i);
+        if (menuItem != null) { // Avoid null separators
+            JButton menuButton = new JButton(menuItem.getText());
+            menuButton.addActionListener(menuItem.getActionListeners()[0]); // Copy action listener
+            fileMenuPanel.add(menuButton);
+        }
+    }
+
+    return fileMenuPanel; // Return the JPanel with buttons
+}
 
     /**
      * <p>
