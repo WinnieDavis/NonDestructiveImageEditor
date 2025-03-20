@@ -127,17 +127,25 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
      * @param zoomPercent The new zoom level as a percentage.
      */
     public void setZoom(double zoomPercent) {
-        if (zoomPercent < 50) {
-            zoomPercent = 50;
+        if (zoomPercent < 0) {
+            zoomPercent = 0;
         }
         if (zoomPercent > 200) {
             zoomPercent = 200;
         }
         scale = zoomPercent / 100;
+       // System.out.println(zoomPercent);
     }
     
      public void setZoomNoLimitations(double zoomPercent) {
+          if (zoomPercent < 1) {
+            zoomPercent = 1;
+        }
+          if (zoomPercent > 3000) {
+            zoomPercent = 3000;
+        }
         scale = zoomPercent / 100;
+        //System.out.println(zoomPercent);
     }
 
     /**
@@ -174,17 +182,21 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
     if (panelWidth <= 0 || panelHeight <= 0) return; // Avoid division by zero
 
     // Maintain aspect ratio
-    double imgRatio = (double) imageWidth / imageHeight;
-    double panelRatio = (double) panelWidth / panelHeight;
+   // double imgRatio = (double) imageWidth / imageHeight;
+   // double panelRatio = (double) panelWidth / panelHeight;
 
     if (imageHeight > imageWidth) {
         // Scale by height
         double scaleFactor = (double) panelHeight / imageHeight;
         setZoomNoLimitations(scaleFactor * 100);
-    } else {
+    } else if (imageWidth > imageHeight){
         // Scale by width
         double scaleFactor = (double) panelWidth / imageWidth;
         setZoomNoLimitations(scaleFactor * 100);
+    }else if (imageWidth == imageHeight){
+        double scaleFactor = (double) panelHeight / imageHeight;
+        setZoomNoLimitations(scaleFactor *100);
+        
     }
 
     revalidate();
