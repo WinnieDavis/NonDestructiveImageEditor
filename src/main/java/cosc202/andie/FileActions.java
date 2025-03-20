@@ -40,6 +40,7 @@ public class FileActions {
         actions.add(new FileOpenAction("Open", null, "Open a file", KeyEvent.VK_O));
         actions.add(new FileSaveAction("Save", null, "Save the file", KeyEvent.VK_S));
         actions.add(new FileSaveAsAction("Save As", null, "Save a copy", KeyEvent.VK_A));
+        actions.add(new FileExportAction("Export", null, "Export the image", KeyEvent.VK_E));
         actions.add(new FileExitAction("Exit", null, "Exit the program", 0));
     }
 
@@ -271,4 +272,43 @@ public class FileActions {
     
     }
 
+    /**
+     * Action class for exporting an image to a user-selected file.
+     */
+    public class FileExportAction extends ImageAction {
+
+        /**
+         * Constructor for the FileExportAction.
+         *
+         * @param name The name of the action.
+         * @param icon An icon to represent the action.
+         * @param desc A short description of the action.
+         * @param mnemonic A keyboard shortcut key for quick access.
+         */
+        FileExportAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        /**
+         * Handles the export action when triggered. Opens a file chooser to
+         * allow the user to select a save location. Saves the current image to
+         * the chosen file path.
+         *
+         * @param e The event triggering this action.
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            JFileChooser fileChooser = new JFileChooser();
+            int result = fileChooser.showSaveDialog(target);
+
+            if (result == JFileChooser.APPROVE_OPTION) {
+                try {
+                    String exportFilePath = fileChooser.getSelectedFile().getCanonicalPath();
+                    target.getImage().saveAs(exportFilePath);
+                } catch (Exception ex) {
+                    System.exit(1);
+                }
+            }
+        }
+    }
 }
