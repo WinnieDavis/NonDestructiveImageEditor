@@ -4,7 +4,7 @@ import javax.swing.*;
 
 /**
  * <p>
- * Abstract class representing actions the user might take in the interface.
+ * Abstract class representing actions the user might take in the interface. .
  * </p>
  * 
  * <p>

@@ -52,7 +52,7 @@ public class FileActions {
 
     /**
      * <p>
-     * Create a menu containing the list of File actions.
+     * Create a menu containing the list of File actions..
      * </p>
      *
      * @return The File menu UI element.
@@ -293,18 +293,7 @@ public JPanel createPanelMenu() {
         }
 
     }
-    /**
-     * <p>
-     * Action to export an image to current file location 
-     * </p>
-     * 
-     * @see EditableImage#export(String)
-     */
-    
-    public class FileExportAction extends ImageAction {
-        
-    
-    }
+
 
     /**
      * Action class for exporting an image to a user-selected file.

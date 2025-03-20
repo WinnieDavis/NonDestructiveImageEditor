@@ -8,11 +8,11 @@ import javax.swing.*;
 
 /**
  * <p>
- * UI display element for {@link EditableImage}s.
+ * UI display element for {@link EditableImage}s. .
  * </p>
  *. 
  * <p>
- * This class extends {@link JPanel} to allow for rendering of an image, as well
+ * This class extends {@link JPanel} to allow for rendering of an image, as well .
  * as zooming in and out.
  * </p>
  *  . 

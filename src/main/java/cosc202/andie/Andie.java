@@ -219,7 +219,7 @@ public class Andie {
      *
      * <p>
      * Creates and launches the main GUI in a separate thread. As a result, this
-     * is essentially a wrapper around {@code createAndShowGUI()}.
+     * is essentially a wrapper around {@code createAndShowGUI()}. .
      * </p>
      *
      * @param args Command line arguments, not currently used

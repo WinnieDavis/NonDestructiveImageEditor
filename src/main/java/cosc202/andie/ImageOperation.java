@@ -4,7 +4,7 @@ import java.awt.image.BufferedImage;
 
 /**
  * <p>
- * Interface for operations to be applied to images.
+ * Interface for operations to be applied to images. .
  * </p>
  * 
  * <p>
