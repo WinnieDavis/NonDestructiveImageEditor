@@ -1,5 +1,6 @@
-package cosc202.andie;
+package cosc202.andie;//...
 
+import java.awt.Dimension;
 import java.util.*;
 import java.io.*;
 import java.awt.image.*;
@@ -11,6 +12,7 @@ import javax.imageio.*;
  * </p>
  *
  * <p>
+ * .
  * The EditableImage represents an image with a series of operations applied to
  * it. It is fairly core to the ANDIE program, being the central data structure.
  * The operations are applied to a copy of the original image so that they can
@@ -67,6 +69,10 @@ class EditableImage {
     private String opsFilename;
 
     /**
+     *
+     *
+     * /
+     **
      * <p>
      * Create a new EditableImage.
      * </p>
@@ -168,9 +174,7 @@ class EditableImage {
         current = deepCopy(original);
 
         try (
-            FileInputStream fileIn = new FileInputStream(this.opsFilename);
-            ObjectInputStream objIn = new ObjectInputStream(fileIn);
-            ) {
+                FileInputStream fileIn = new FileInputStream(this.opsFilename); ObjectInputStream objIn = new ObjectInputStream(fileIn);) {
             // Silence the Java compiler warning about type casting.
             // Understanding the cause of the warning is way beyond
             // the scope of COSC202, but if you're interested, it has
@@ -215,9 +219,7 @@ class EditableImage {
         String extension = imageFilename.substring(1 + imageFilename.lastIndexOf(".")).toLowerCase();
         ImageIO.write(original, extension, new File(imageFilename));
         try ( // Write operations file
-            FileOutputStream fileOut = new FileOutputStream(this.opsFilename);
-            ObjectOutputStream objOut = new ObjectOutputStream(fileOut);
-            ) {
+                FileOutputStream fileOut = new FileOutputStream(this.opsFilename); ObjectOutputStream objOut = new ObjectOutputStream(fileOut);) {
             objOut.writeObject(this.ops);
         }
     }
@@ -306,6 +308,12 @@ class EditableImage {
             current = op.apply(current);
         }
     }
+
+    public void flip(boolean horizontal) {
+        FlipOperation f = new FlipOperation(horizontal);
+        apply(f);
+    }
+
     public void rotate(int angle) {
         RotateOperation rotation = new RotateOperation(angle);
         apply(rotation);

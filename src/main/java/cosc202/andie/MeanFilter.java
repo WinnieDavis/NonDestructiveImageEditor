@@ -1,4 +1,4 @@
-package cosc202.andie;
+package cosc202.andie;//...
 
 import java.awt.image.*;
 import java.util.*;
@@ -7,7 +7,7 @@ import java.util.*;
  * <p>
  * ImageOperation to apply a Mean (simple blur) filter.
  * </p>
- *
+ *. 
  * <p>
  * A Mean filter blurs an image by replacing each pixel by the average of the
  * pixels in a surrounding neighbourhood, and can be implemented by a
@@ -85,7 +85,7 @@ public class MeanFilter implements ImageOperation, java.io.Serializable {
         Arrays.fill(array, 1.0f / size);
 
         Kernel kernel = new Kernel(2 * radius + 1, 2 * radius + 1, array);
-        ConvolveOp convOp = new ConvolveOp(kernel);
+        ConvolveOp convOp = new ConvolveOp(kernel, ConvolveOp.EDGE_NO_OP, null);
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
         convOp.filter(input, output);
 
