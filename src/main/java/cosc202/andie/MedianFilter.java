@@ -1,0 +1,113 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package cosc202.andie;
+
+import java.awt.image.BufferedImage;
+import java.awt.image.ConvolveOp;
+import java.awt.image.Kernel;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+
+/**
+ *
+ * @author winnie
+ */
+public class MedianFilter implements ImageOperation, java.io.Serializable {
+
+    private int radius;
+
+    /**
+     *
+     */
+    MedianFilter(int radius) {
+        this.radius = radius;
+    }
+
+    /**
+     */
+    @SuppressWarnings("unused")
+    MedianFilter() {
+        this(1);
+    }
+
+    /**
+     * <p>
+     * Apply a Mean filter to an image.
+     * </p>
+     *
+     * <p>
+     * As with many filters, the Mean filter is implemented via convolution. The
+     * size of the convolution kernel is specified by the {@link radius}. Larger
+     * radii lead to stronger blurring.
+     * </p>
+     *
+     * @param input The image to apply the Mean filter to.
+     * @return The resulting (blurred)) image.
+     */
+    @Override
+    public BufferedImage apply(BufferedImage input) { //
+        BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
+        int affectedAreaSize = (2*radius +1)*(2* radius +1); //aka kernel
+        int[] alphaValues = new int[affectedAreaSize];
+        int[] redValues = new int[affectedAreaSize];
+        int[] greenValues = new int[affectedAreaSize];
+        int[] blueValues = new int[affectedAreaSize];
+        int arrayCount = 0;
+        int pixelCount = 0;
+
+        for (int width = 0; width < input.getWidth(); width++) { //for each pixel
+            for (int height = 0; height < input.getHeight(); height++) {
+                arrayCount = 0;
+                for (int skipWidth = -radius; skipWidth <= radius; skipWidth++) { //neighbouring values fro each pixel
+                    for (int skipHeight = -radius; skipHeight <= radius; skipHeight++) {
+
+                        int neighbouringWidthLocation = width + skipWidth;
+                        int neighbouringHeightLocation = height + skipHeight;
+                         
+
+                        //make sure that a pixlel eg.far riiight wont go outside the image 
+                        if ((neighbouringWidthLocation >= 0 && neighbouringWidthLocation < input.getWidth()) && (neighbouringHeightLocation >= 0 && neighbouringHeightLocation < input.getHeight())) {
+                            int argb = input.getRGB(neighbouringWidthLocation, neighbouringHeightLocation); //for that pixel (ajusted via the neighbouring location value)
+
+                            int a = (argb & 0xFF000000) >>> 24;
+                            int r = (argb & 0x00FF0000) >> 16;
+                            int g = (argb & 0x0000FF00) >> 8;
+                            int b = (argb & 0x000000FF);
+                            alphaValues[arrayCount] = a;
+                            redValues[arrayCount] = r;
+                            greenValues[arrayCount] = g;
+                            blueValues[arrayCount] = b;
+                            arrayCount++;
+                            //System.out.println("Up to pixel num: " + pixelCount);
+                            pixelCount++;
+                            
+                        }
+                    }
+
+                }
+                Arrays.sort(alphaValues, 0, arrayCount);
+                Arrays.sort(redValues, 0, arrayCount);
+                Arrays.sort(greenValues, 0, arrayCount);
+                Arrays.sort(blueValues, 0, arrayCount);
+
+                int medianIndex = redValues.length / 2; // eg 7/2 = 3 all will be odd!
+                int medianA = alphaValues[medianIndex];
+                int medianR = redValues[medianIndex];
+                int medianG = greenValues[medianIndex];
+                int medianB = blueValues[medianIndex];
+
+                int newPixel = (medianA << 24) | (medianR << 16) | (medianG << 8) | (medianB);
+
+
+                output.setRGB(width, height, newPixel);
+
+            }
+        }
+        System.out.println("Done median filter ajust!");
+        return output;
+    }
+
+}
