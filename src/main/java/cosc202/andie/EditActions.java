@@ -1,19 +1,21 @@
 package cosc202.andie;
 
 import static cosc202.andie.ImageAction.target;
+import java.awt.Color;
+import java.awt.*;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
 
-/**
+/** 
  * <p>
  * Actions provided by the Edit menu.
  * </p>
- *
+ *  
  * <p>
  * The Edit menu is very common across a wide range of applications. There are a
  * lot of operations that a user might expect to see here. In the sample code
- * there are Undo and Redo actions, but more may need to be added.
+ * there are Undo and Redo actions, but more may need to be added. .
  * </p>
  *
  * <p>
@@ -43,6 +45,13 @@ public class EditActions {
         
         actions.add(new ResizeAction("Resize 50%", 0.5));
         actions.add(new ResizeAction("Resize 150%", 1.5));
+
+        actions.add(new FlipAction("Horizontal", true));
+        actions.add(new FlipAction("Vertical", false));
+        
+        actions.add(new RotateAction("Rotate 90°", 90));
+        actions.add(new RotateAction("Rotate 180°", 180));
+        actions.add(new RotateAction("Rotate 270°", 270));
     }
 
     /**
@@ -54,6 +63,9 @@ public class EditActions {
      */
     public JMenu createMenu() {
         JMenu editMenu = new JMenu("Edit");
+         Font customFont = new Font("SanSerif", Font.PLAIN, 14);
+        editMenu.setForeground(Color.WHITE); // text col
+        editMenu.setFont(customFont);
 
         for (Action action : actions) {
             editMenu.add(new JMenuItem(action));
@@ -166,5 +178,39 @@ public class EditActions {
 
         }
 
+    }
+
+    public class RotateAction extends ImageAction {
+
+        private int angle;
+
+        RotateAction(String name, int angle) {
+            super(name, null, "Rotate " + angle + "º", null);
+            this.angle = angle;
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            target.getImage().apply(new RotateOperation(angle));
+            target.repaint();
+            target.getParent().revalidate();
+        }
+    }
+
+    public class FlipAction extends ImageAction {
+
+        private boolean horizontal;
+
+        FlipAction(String name, boolean horizontal) {
+            super(name, null, name, null);
+            this.horizontal = horizontal;
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            target.getImage().apply(new FlipOperation(horizontal));
+            target.repaint();
+            target.getParent().revalidate();
+        }
     }
 }
