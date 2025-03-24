@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import java.awt.Graphics2D;
 import java.awt.image.*;
 
 /**
@@ -49,6 +50,17 @@ public class ConvertToGrey implements ImageOperation, java.io.Serializable {
      */
     @Override
     public BufferedImage apply(BufferedImage input) {
+        
+        //Grey didnt work with PNG images so we need to make a new input that is TYPE ARGB
+        if (input.getType() != BufferedImage.TYPE_INT_ARGB) {
+        BufferedImage newArgbInput = new BufferedImage(input.getWidth(), input.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2d = newArgbInput.createGraphics(); // draw on newArgbInput
+        g2d.drawImage(input, 0, 0, null);// draws original image onto the new BufferedImage 
+        //starting at the top-left corner (0, 0)
+        input = newArgbInput;
+    }
+        
+   
 
         for (int y = 0; y < input.getHeight(); ++y) {
             for (int x = 0; x < input.getWidth(); ++x) {
