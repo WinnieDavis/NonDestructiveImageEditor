@@ -57,7 +57,13 @@ public class EditActions {
         editMenu.setFont(customFont);
 
         for (Action action : actions) {
-            editMenu.add(new JMenuItem(action));
+            
+            JMenuItem menuItem = new JMenuItem(action);
+            Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
+           if (key != null && key != 0) {  // Only if a valid key is set
+             menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+            }
+            editMenu.add(menuItem);
         }
 
         return editMenu;

@@ -93,7 +93,8 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
                 Arrays.sort(greenValues, 0, arrayCount);
                 Arrays.sort(blueValues, 0, arrayCount);
 
-                int medianIndex = redValues.length / 2; // eg 7/2 = 3 all will be odd!
+                // eg 7/2 = 3 all will be odd! (use arrayCount not redValues.length.. this will cause issues otherwise if by an edge 
+                int medianIndex = arrayCount / 2; 
                 int medianA = alphaValues[medianIndex];
                 int medianR = redValues[medianIndex];
                 int medianG = greenValues[medianIndex];

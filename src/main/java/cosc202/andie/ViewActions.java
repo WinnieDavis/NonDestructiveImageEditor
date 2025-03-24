@@ -39,9 +39,9 @@ public class ViewActions {
      */
     public ViewActions() {
         actions = new ArrayList<>();
-        actions.add(new ZoomInAction("Zoom In", null, "Zoom In", KeyEvent.VK_PLUS));
+        actions.add(new ZoomInAction("Zoom In", null, "Zoom In", KeyEvent.VK_PLUS)); // no VK +/- exists for KeyEvent package
         actions.add(new ZoomOutAction("Zoom Out", null, "Zoom Out", KeyEvent.VK_MINUS));
-        actions.add(new ZoomFullAction("Zoom Full", null, "Zoom Full", KeyEvent.VK_1));
+        actions.add(new ZoomFullAction("Zoom Fill Screen", null, "Zoom Full", KeyEvent.VK_1));
     }
 
     /**
@@ -58,7 +58,12 @@ public class ViewActions {
         viewMenu.setFont(customFont);
 
         for (Action action : actions) {
-            viewMenu.add(new JMenuItem(action));
+            JMenuItem menuItem = new JMenuItem(action);
+            Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
+           if (key != null && key != 0) {  // Only if a valid key is set
+             menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+            }
+            viewMenu.add(menuItem);
         }
 
         return viewMenu;
@@ -105,7 +110,7 @@ public class ViewActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-            target.setZoom(target.getZoom() + 10);
+            target.setZoomNoLimitations(target.getZoom() + 10);
             target.repaint();
             target.getParent().revalidate();
         }
@@ -153,7 +158,7 @@ public class ViewActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-            target.setZoom(target.getZoom() - 10);
+            target.setZoomNoLimitations(target.getZoom() - 10);
             target.repaint();
             target.getParent().revalidate();
         }
@@ -201,7 +206,7 @@ public class ViewActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-            target.setZoom(100);
+            target.setDimensions(target.getParent().getSize());//my line
             target.repaint();
             target.getParent().revalidate();
         }

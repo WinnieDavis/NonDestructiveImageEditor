@@ -57,9 +57,15 @@ public class FilterActions {
         Font customFont = new Font("SanSerif", Font.PLAIN, 14);
         fileMenu.setForeground(Color.WHITE); // text col
         fileMenu.setFont(customFont);
+        
 
         for (Action action : actions) {
-            fileMenu.add(new JMenuItem(action));
+            JMenuItem menuItem = new JMenuItem(action);
+            Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
+           if (key != null && key != 0) {  // Only if a valid key is set
+             menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+            }
+            fileMenu.add(menuItem);
         }
 
         return fileMenu;

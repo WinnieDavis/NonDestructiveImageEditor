@@ -171,36 +171,28 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
     }
 
    public void setDimensions(Dimension panelSize) {
-   
+  
     BufferedImage originalImage = image.getCurrentImage();
-    int imageWidth = originalImage.getWidth();
-    int imageHeight = originalImage.getHeight();
-
-    int panelWidth = panelSize.width;
-    int panelHeight = panelSize.height;
-
-    if (panelWidth <= 0 || panelHeight <= 0) return; // Avoid division by zero
-
-    // Maintain aspect ratio
-   // double imgRatio = (double) imageWidth / imageHeight;
-   // double panelRatio = (double) panelWidth / panelHeight;
-
-    if (imageHeight > imageWidth) {
-        // Scale by height
-        double scaleFactor = (double) panelHeight / imageHeight;
-        setZoomNoLimitations(scaleFactor * 100);
-    } else if (imageWidth > imageHeight){
-        // Scale by width
-        double scaleFactor = (double) panelWidth / imageWidth;
-        setZoomNoLimitations(scaleFactor * 100);
-    }else if (imageWidth == imageHeight){
-        double scaleFactor = (double) panelHeight / imageHeight;
-        setZoomNoLimitations(scaleFactor *100);
+    
+    if (originalImage != null && originalImage.getWidth() > 0 && originalImage.getHeight() > 0) {
+        int imageWidth = originalImage.getWidth();
+        int imageHeight = originalImage.getHeight();
+        int panelWidth = panelSize.width;
+        int panelHeight = panelSize.height;
         
-    }
+        double scaleWidth = (double) panelWidth / imageWidth;
+        double scaleHeight = (double) panelHeight / imageHeight;
 
-    revalidate();
-    repaint();
+        // scales by the smallest one
+        double scaleFactor = Math.min(scaleWidth, scaleHeight); 
+
+        // Convert to zoom percentage
+        setZoomNoLimitations(scaleFactor * 100);
+
+        revalidate();
+        repaint();
+    
+    }
 }
 
 
