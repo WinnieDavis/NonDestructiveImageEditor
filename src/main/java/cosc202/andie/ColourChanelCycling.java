@@ -24,21 +24,24 @@ public class ColourChanelCycling implements ImageOperation, java.io.Serializable
     public ColourChanelCycling(String argbRequest){
        this.argbRequest = argbRequest; 
     }
+    private static BufferedImage originalImage = null;
+    
 
     
     @Override
     public BufferedImage apply(BufferedImage input) {
-//        if(imageBool == null )
-//        BufferedImage firstInput = new BufferedImage(input.getWidth(), input.getHeight(), input.getType());
-//       
-//        
-//    
-//        firstInput = new BufferedImage(input.getWidth(), input.getHeight(), input.getType());
-//        imageBool = (firstInput != null);
+
+    if (originalImage == null) { // it does before we set it
+            originalImage = EditableImage.deepCopy(input); // the we set it by getting a copy of the input
+        }
         
-        for (int y = 0; y < input.getHeight(); ++y) {
-            for (int x = 0; x < input.getWidth(); ++x) {
-                int argb = input.getRGB(x, y);
+    
+         // so the image we act on is always a copy of the original
+        BufferedImage input2 = EditableImage.deepCopy(originalImage);
+        
+        for (int y = 0; y < input2.getHeight(); ++y) {
+            for (int x = 0; x < input2.getWidth(); ++x) {
+                int argb = input2.getRGB(x, y);
                 
               
                 int a = (argb & 0xFF000000) >>> 24;
@@ -61,10 +64,10 @@ public class ColourChanelCycling implements ImageOperation, java.io.Serializable
                    newPixel = (a << 24) | (g << 8) |(r<<16) | (b);
                 }
                 
-                input.setRGB(x, y, newPixel);
+                input2.setRGB(x, y, newPixel);
             }
         }
 
-        return input;
+        return input2;
     }
 }

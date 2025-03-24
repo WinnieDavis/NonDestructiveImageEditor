@@ -46,15 +46,15 @@ public class ColourActions {
     public ColourActions() {
         actions = new ArrayList<>();
         actions.add(new ConvertToGreyAction("Greyscale", null, "Convert to greyscale", KeyEvent.VK_G));
-        //actions.add(new ColourChanelCyclingAction("ColourChanelCycilng", null, "Colour Chanel Cycle", KeyEvent.VK_H));
+        //actions.add(new ColourChanelCyclingAction("ColourChanelCycilng", null, "Colour Chanel Cycle", KeyEvent.VK_D));
     
         colorActions = new ArrayList<>();
-        colorActions.add(new ColourChanelCyclingAction("RGB", null, "RGB", KeyEvent.VK_G));
-        colorActions.add(new ColourChanelCyclingAction("GBR", null, "GBR", KeyEvent.VK_H));
-        colorActions.add(new ColourChanelCyclingAction("BRG", null, "GBR", KeyEvent.VK_H));
-        colorActions.add(new ColourChanelCyclingAction("RBG", null, "RBG", KeyEvent.VK_H));
-        colorActions.add(new ColourChanelCyclingAction("GRB", null, "GRB", KeyEvent.VK_H));
-        colorActions.add(new ColourChanelCyclingAction("BGR", null, "BGR", KeyEvent.VK_H));
+        colorActions.add(new ColourChanelCyclingAction("RGB", null, "RGB", KeyEvent.VK_2));
+        colorActions.add(new ColourChanelCyclingAction("GBR", null, "GBR", KeyEvent.VK_3));
+        colorActions.add(new ColourChanelCyclingAction("BRG", null, "GBR", KeyEvent.VK_4));
+        colorActions.add(new ColourChanelCyclingAction("RBG", null, "RBG", KeyEvent.VK_5));
+        colorActions.add(new ColourChanelCyclingAction("GRB", null, "GRB", KeyEvent.VK_6));
+        colorActions.add(new ColourChanelCyclingAction("BGR", null, "BGR", KeyEvent.VK_7));
     }
 
 
@@ -72,12 +72,22 @@ public class ColourActions {
         fileMenu.setFont(customFont);
 
         for (Action action : actions) {
-            fileMenu.add(new JMenuItem(action));
+            JMenuItem menuItem = new JMenuItem(action);
+            Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
+           if (key != null && key != 0) {  // Only if a valid key is set
+             menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+            }
+            fileMenu.add(menuItem);
         }
         
         JMenu colourCycleMenu = new JMenu("Colour Chanel Cycling");
         for (Action action : colorActions) {
-            colourCycleMenu.add(new JMenuItem(action));
+            JMenuItem menuItem = new JMenuItem(action);
+            Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
+           if (key != null && key != 0) {  // Only if a valid key is set
+             menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+            }
+            colourCycleMenu.add(menuItem);
         }
         fileMenu.add(colourCycleMenu);
 
