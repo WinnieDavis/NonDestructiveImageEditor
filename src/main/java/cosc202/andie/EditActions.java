@@ -1,5 +1,6 @@
 package cosc202.andie;
 
+import static cosc202.andie.ImageAction.target;
 import java.awt.Color;
 import java.awt.*;
 import java.util.*;
@@ -41,6 +42,16 @@ public class EditActions {
         actions = new ArrayList<>();
         actions.add(new UndoAction("Undo", null, "Undo", KeyEvent.VK_Z));
         actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y));
+        
+        actions.add(new ResizeAction("Resize 50%", 0.5));
+        actions.add(new ResizeAction("Resize 150%", 1.5));
+
+        actions.add(new FlipAction("Horizontal", true));
+        actions.add(new FlipAction("Vertical", false));
+        
+        actions.add(new RotateAction("Rotate 90°", 90));
+        actions.add(new RotateAction("Rotate 180°", 180));
+        actions.add(new RotateAction("Rotate 270°", 270));
     }
 
     /**
@@ -156,5 +167,56 @@ public class EditActions {
             target.getParent().revalidate();
         }
     }
+    public class ResizeAction extends ImageAction {
+        private double scale;
 
+        ResizeAction(String name, double scale) {
+            super(name, null, null, null);
+            this.scale = scale;
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            //int newWidth =  *)
+            target.getImage().resize(scale);
+            target.repaint();
+            target.getParent().revalidate();
+
+        }
+
+    }
+
+    public class RotateAction extends ImageAction {
+
+        private int angle;
+
+        RotateAction(String name, int angle) {
+            super(name, null, "Rotate " + angle + "º", null);
+            this.angle = angle;
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            target.getImage().apply(new RotateOperation(angle));
+            target.repaint();
+            target.getParent().revalidate();
+        }
+    }
+
+    public class FlipAction extends ImageAction {
+
+        private boolean horizontal;
+
+        FlipAction(String name, boolean horizontal) {
+            super(name, null, name, null);
+            this.horizontal = horizontal;
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            target.getImage().apply(new FlipOperation(horizontal));
+            target.repaint();
+            target.getParent().revalidate();
+        }
+    }
 }

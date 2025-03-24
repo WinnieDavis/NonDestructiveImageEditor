@@ -11,14 +11,15 @@ import javax.imageio.*;
  * An image with a set of operations applied to it.
  * </p>
  *
- * <p> .
+ * <p>
+ * .
  * The EditableImage represents an image with a series of operations applied to
  * it. It is fairly core to the ANDIE program, being the central data structure.
  * The operations are applied to a copy of the original image so that they can
  * be undone. THis is what is meant by "A Non-Destructive Image Editor" - you
  * can always undo back to the original image.
  * </p>
- * 
+ *
  * <p>
  * Internally the EditableImage has two {@link BufferedImage}s - the original
  * image and the result of applying the current set of operations to it. The
@@ -66,11 +67,12 @@ class EditableImage {
      * The file where the operation sequence is stored.
      */
     private String opsFilename;
-    
-        /**
-
 
     /**
+     *
+     *
+     * /
+     **
      * <p>
      * Create a new EditableImage.
      * </p>
@@ -80,7 +82,7 @@ class EditableImage {
      * stack of operations.
      * </p>
      */
-    public EditableImage(){
+    public EditableImage() {
         original = null;
         current = null;
         ops = new Stack<>();
@@ -171,11 +173,8 @@ class EditableImage {
         original = ImageIO.read(imageFile);
         current = deepCopy(original);
 
-
         try (
-            FileInputStream fileIn = new FileInputStream(this.opsFilename);
-            ObjectInputStream objIn = new ObjectInputStream(fileIn);
-            ) {
+                FileInputStream fileIn = new FileInputStream(this.opsFilename); ObjectInputStream objIn = new ObjectInputStream(fileIn);) {
             // Silence the Java compiler warning about type casting.
             // Understanding the cause of the warning is way beyond
             // the scope of COSC202, but if you're interested, it has
@@ -220,9 +219,7 @@ class EditableImage {
         String extension = imageFilename.substring(1 + imageFilename.lastIndexOf(".")).toLowerCase();
         ImageIO.write(original, extension, new File(imageFilename));
         try ( // Write operations file
-            FileOutputStream fileOut = new FileOutputStream(this.opsFilename);
-            ObjectOutputStream objOut = new ObjectOutputStream(fileOut);
-            ) {
+                FileOutputStream fileOut = new FileOutputStream(this.opsFilename); ObjectOutputStream objOut = new ObjectOutputStream(fileOut);) {
             objOut.writeObject(this.ops);
         }
     }
@@ -311,5 +308,18 @@ class EditableImage {
             current = op.apply(current);
         }
     }
+        public void resize(double scale) {
+       ResizeOperation resize = new ResizeOperation(scale);
+       apply(resize);
+    }
 
+    public void flip(boolean horizontal) {
+        FlipOperation f = new FlipOperation(horizontal);
+        apply(f);
+    }
+
+    public void rotate(int angle) {
+        RotateOperation rotation = new RotateOperation(angle);
+        apply(rotation);
+    }
 }
