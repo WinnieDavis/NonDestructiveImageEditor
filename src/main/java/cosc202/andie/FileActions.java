@@ -134,12 +134,21 @@ public class FileActions {
             if (result == JFileChooser.APPROVE_OPTION) {
                 try {
                     String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
+
+                    // Validate file type (Make sure it's an image)
+                    if (!isValidImageFile(imageFilepath)) {
+                        JOptionPane.showMessageDialog(null, "Invalid file type. Please select an image file.",
+                                "Error", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+
                     target.getImage().open(imageFilepath);
                 } catch (Exception ex) {
                     JOptionPane.showMessageDialog(null, "Error opening file: " + ex.getMessage(),
                             "File Open Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
+
             target.setDimensions(target.getParent().getSize());//my line i added!
             target.getParent().revalidate();
             target.getParent().repaint();
