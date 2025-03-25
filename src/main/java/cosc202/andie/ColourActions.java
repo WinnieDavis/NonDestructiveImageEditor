@@ -55,6 +55,7 @@ public class ColourActions {
         colorActions.add(new ColourChanelCyclingAction("RBG", null, "RBG", KeyEvent.VK_5));
         colorActions.add(new ColourChanelCyclingAction("GRB", null, "GRB", KeyEvent.VK_6));
         colorActions.add(new ColourChanelCyclingAction("BGR", null, "BGR", KeyEvent.VK_7));
+        actions.add(new ColourInversionAction("Invert Colors", null, "Invert the colors of the image", KeyEvent.VK_I));
     }
 
 
@@ -261,5 +262,24 @@ public class ColourActions {
  
 }
  }
+public class ColourInversionAction extends ImageAction{
+    public ColourInversionAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+            super(name, icon, desc, mnemonic);
+    }
+    
+    
+    @Override
+    public void actionPerformed(ActionEvent e) {
+            // Apply the color inversion filter
+            target.getImage().apply(new Image_Inversion());
+            target.repaint();
+            target.getParent().revalidate();
+    }  
+}
+        
+        
+      
+        
+        
 }
 
