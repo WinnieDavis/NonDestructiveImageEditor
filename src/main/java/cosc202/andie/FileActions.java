@@ -146,7 +146,19 @@ public class FileActions {
             target.revalidate();
             target.repaint();
             Andie.putImagePanelOn.setVisible(true);
+        }
 
+        /**
+         * Checks if the file is a valid image format.
+         */
+        private boolean isValidImageFile(String filepath) {
+            String[] validExtensions = {".jpg", ".jpeg", ".png"};
+            for (String ext : validExtensions) {
+                if (filepath.toLowerCase().endsWith(ext)) {
+                    return true;
+                }
+            }
+            return false;
         }
 
     }
