@@ -136,7 +136,8 @@ public class FileActions {
                     String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
                     target.getImage().open(imageFilepath);
                 } catch (Exception ex) {
-                    System.exit(1);
+                    JOptionPane.showMessageDialog(null, "Error opening file: " + ex.getMessage(),
+                            "File Open Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
             target.setDimensions(target.getParent().getSize());//my line i added!
