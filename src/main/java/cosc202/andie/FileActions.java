@@ -213,7 +213,7 @@ public class FileActions {
             try {
                 target.getImage().save();
             } catch (Exception ex) {
-                System.exit(1);
+                JOptionPane.showMessageDialog(null, "Failed to save the image.");
             }
         }
 
@@ -265,7 +265,7 @@ public class FileActions {
                     String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
                     target.getImage().saveAs(imageFilepath);
                 } catch (Exception ex) {
-                    System.exit(1);
+                    JOptionPane.showMessageDialog(null, "Failed to save the image.");
                 }
             }
         }
