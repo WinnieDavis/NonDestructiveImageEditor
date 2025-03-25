@@ -22,7 +22,7 @@ public class FlipOperation implements ImageOperation {
     public BufferedImage apply(BufferedImage input) {
         int w = input.getWidth();
         int h = input.getHeight();
-        BufferedImage flippedImage = new BufferedImage(w, h, input.getType());;
+        BufferedImage flippedImage = new BufferedImage(w, h, input.getType());
         for (int x = 0; x < w; x++) {
             for (int y = 0; y < h; y++) {
                 int flippedX;
