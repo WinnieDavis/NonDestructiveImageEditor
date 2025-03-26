@@ -34,11 +34,8 @@ public class FileActions {
     /**
      * A list of actions for the File menu.
      */
-
     protected ArrayList<Action> actions;
-      private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
-     
-   
+    private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
 
     /**
      * <p>
@@ -47,17 +44,17 @@ public class FileActions {
      */
     public FileActions() {
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
-          System.out.println("Open: " + bundle.getString("Open"));
-System.out.println("Locale: " + Locale.getDefault());
+        System.out.println("Open: " + bundle.getString("Open"));
+        System.out.println("Locale: " + Locale.getDefault());
         actions = new ArrayList<>();
         actions.add(new FileOpenAction(bundle.getString("Open"), null, bundle.getString("Open a file"), KeyEvent.VK_O));
         actions.add(new FileSaveAction(bundle.getString("Save"), null, bundle.getString("Save the file"), KeyEvent.VK_S));
         actions.add(new FileSaveAsAction(bundle.getString("Save As"), null, bundle.getString("Save a copy"), KeyEvent.VK_C));
         actions.add(new FileExportAction(bundle.getString("Export"), null, bundle.getString("Export the image"), KeyEvent.VK_E));
         actions.add(new FileExitAction(bundle.getString("Exit"), null, bundle.getString("Exit the program"), KeyEvent.VK_X));
+        actions.add(new LanguageAction(bundle.getString("Language"), null, bundle.getString("Choose the Language"), KeyEvent.VK_L));
     }
- 
-        
+
     /**
      * <p>
      * Create a menu containing the list of File actions..
@@ -66,7 +63,7 @@ System.out.println("Locale: " + Locale.getDefault());
      * @return The File menu UI element.
      */
     public JMenu createMenu() {
-        JMenu fileMenu = new JMenu (bundle.getString("File"));
+        JMenu fileMenu = new JMenu(bundle.getString("File"));
         Font customFont = new Font("SanSerif", Font.PLAIN, 14);
         fileMenu.setForeground(Color.WHITE); // text col
         fileMenu.setFont(customFont);
@@ -74,8 +71,8 @@ System.out.println("Locale: " + Locale.getDefault());
         for (Action action : actions) { // Create a menu item from the action
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
-           if (key != null && key != 0) {  // Only if a valid key is set
-             menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+            if (key != null && key != 0) {  // Only if a valid key is set
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
             }
 
             // Create a menu item from the action
@@ -95,7 +92,7 @@ System.out.println("Locale: " + Locale.getDefault());
         for (int i = 0; i < fileMenu.getItemCount(); i++) {
             JMenuItem menuItem = fileMenu.getItem(i);
             if (menuItem != null) { // Avoid null separators
-                JButton menuButton = new JButton (menuItem.getText());
+                JButton menuButton = new JButton(menuItem.getText());
                 menuButton.addActionListener(menuItem.getActionListeners()[0]); // Copy action listener
                 fileMenuPanel.add(menuButton);
             }
@@ -365,10 +362,58 @@ System.out.println("Locale: " + Locale.getDefault());
                     String exportFilePath = fileChooser.getSelectedFile().getCanonicalPath();
                     target.getImage().saveAs(exportFilePath);
                 } catch (Exception ex) {
-                    JOptionPane.showMessageDialog(null,bundle.getString( "Error export file ") + ex.getMessage(),
+                    JOptionPane.showMessageDialog(null, bundle.getString("Error export file ") + ex.getMessage(),
                             bundle.getString("File Export Error"), JOptionPane.ERROR_MESSAGE);
                 }
             }
+        }
+    }
+
+    public class LanguageAction extends ImageAction {
+
+        /**
+         * Constructor for the FileExportAction.
+         *
+         * @param name The name of the action.
+         * @param icon An icon to represent the action.
+         * @param desc A short description of the action.
+         * @param mnemonic A keyboard shortcut key for quick access.
+         */
+        LanguageAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        /**
+         * Handles the export action when triggered. Opens a file chooser to
+         * allow the user to select a save location. Saves the current image to
+         * the chosen file path.
+         *
+         * @param e The event triggering this action.
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+//            JOptionPane.showConfirmDialog(null, bundle.getString("Warning: selecting a new langauge will restart the app, do you wish to continue?"),
+//                bundle.getString("Language Change"), JOptionPane.YES_OPTION, JOptionPane.WARNING_MESSAGE);
+
+            // warn that progreess will be lost do you wish to continue?
+            //if yes redraw and reset locale 
+            //if no escape
+            int result = JOptionPane.showConfirmDialog(
+                    null,
+////                    bundle.getString("Warning: selecting a new language will restart the app, are you sure you want to continue?"),
+                    bundle.getString("Language Change"),
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            if (result == JOptionPane.YES_OPTION) {
+                // Proceed to change the language and restart
+                Andie.setLocale("zh");
+                // Redraw or restart logic goes here
+            } else {
+                // Cancel or do nothing
+            }
+
         }
     }
 }
