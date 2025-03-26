@@ -32,7 +32,7 @@ public class EditActions {
      * A list of actions for the Edit menu.
      */
     protected ArrayList<Action> actions;
-
+    private ResourceBundle bundle;
     /**
      * <p>
      * Create a set of Edit menu actions.
@@ -40,18 +40,20 @@ public class EditActions {
      */
     public EditActions() {
         actions = new ArrayList<>();
-        actions.add(new UndoAction("Undo", null, "Undo", KeyEvent.VK_Z));
-        actions.add(new RedoAction("Redo", null, "Redo", KeyEvent.VK_Y));
+        Locale.setDefault(Locale.forLanguageTag("ko"));
+        bundle = ResourceBundle.getBundle("Bundle");
         
-        actions.add(new ResizeAction("Resize 50%", 0.5));
-        actions.add(new ResizeAction("Resize 150%", 1.5));
+        actions.add(new UndoAction(bundle.getString("Undo "), null, bundle.getString("Undo "), KeyEvent.VK_Z));
+        actions.add(new RedoAction(bundle.getString("Redo "), null, bundle.getString("Redo "), KeyEvent.VK_Y));
 
-        actions.add(new FlipAction("Horizontal", true));
-        actions.add(new FlipAction("Vertical", false));
-        
-        actions.add(new RotateAction("Rotate 90°", 90));
-        actions.add(new RotateAction("Rotate 180°", 180));
-        actions.add(new RotateAction("Rotate 270°", 270));
+        actions.add(new ResizeAction(bundle.getString("Resize_50% "), 0.5));
+        actions.add(new ResizeAction(bundle.getString("Resize_150% "), 1.5));
+        actions.add(new FlipAction(bundle.getString("Flip_Horizontal "), true));
+        actions.add(new FlipAction(bundle.getString("Flip_Vertical "), false));
+
+        actions.add(new RotateAction(bundle.getString("Rotate_90 "), 90));
+        actions.add(new RotateAction(bundle.getString("Rotate_180 "), 180));
+        actions.add(new RotateAction(bundle.getString("Rotate_270 "), 270));
     }
 
     /**
@@ -62,7 +64,7 @@ public class EditActions {
      * @return The edit menu UI element.
      */
     public JMenu createMenu() {
-        JMenu editMenu = new JMenu("Edit");
+        JMenu editMenu = new JMenu(bundle.getString("Edit "));
          Font customFont = new Font("SanSerif", Font.PLAIN, 14);
         editMenu.setForeground(Color.WHITE); // text col
         editMenu.setFont(customFont);
