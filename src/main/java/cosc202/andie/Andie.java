@@ -228,7 +228,8 @@ public class Andie {
      * @see #createAndShowGUI()
      */
     public static void main(String[] args) throws Exception {
-        Locale.setDefault(Locale.forLanguageTag("ko"));
+       // Locale.setDefault(Locale.forLanguageTag("ko"));
+        Locale.setDefault(Locale.forLanguageTag("zh"));
         javax.swing.SwingUtilities.invokeLater(() -> {
             try {
                 UIManager.setLookAndFeel(new FlatDarkLaf());
