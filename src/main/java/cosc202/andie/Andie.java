@@ -36,7 +36,7 @@ import javax.swing.border.EmptyBorder;
  * 4.0</a>
  * </p>
  *
- * @author Steven Mills
+ * @author GroupA 
  * @version 1.0
  */
 public class Andie {
@@ -45,7 +45,7 @@ public class Andie {
 
     private static ImagePanel imagePanel = new ImagePanel();
     //private static Locale choiceLocale = Locale.getDefault(); 
-    private static Locale choiceLocale = Locale.getDefault(); //for testing
+    private static Locale choiceLocale = Locale.getDefault(); 
     public static JPanel putImagePanelOn = new JPanel();
     private static ResourceBundle bundle = ResourceBundle.getBundle("Bundle");;
     private static JFrame frame;
@@ -92,20 +92,9 @@ public class Andie {
         scrollMenuPanel.add(testLabelMenuPanelScroll);
         scrollMenuPanel.setVisible(true);
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize(); // holds width and height
-        //scrollMenuPanel.setSize(screenSize.width, screenSize.height);
-        //scrollMenuPanel.setPreferredSize(new Dimension((screenSize.width/10), screenSize.height));
         JScrollPane scrollplaneMain = new JScrollPane(scrollMenuPanel);
         scrollplaneMain.setPreferredSize(new Dimension(screenSize.width / 2, screenSize.height));
         scrollMenuPanel.setLayout(new BoxLayout(scrollMenuPanel, BoxLayout.Y_AXIS)); //layout down the y axis 
-
-//        //GridBagSetup
-//        GridBagConstraints gb = new GridBagConstraints();
-//
-//        //first thing 
-//        gb.gridx = 0; //col
-//        gb.gridy = GridBagConstraints.NORTH;; //go to the next row automatatically
-//        gb.fill = GridBagConstraints.VERTICAL; // Components stretch v
-//        gb.insets = new Insets(5, 5, 5, 5); // Add spacing
 
         JLabel rHSMenuTitle = new JLabel(bundle.getString("Menu"), SwingConstants.CENTER);
         rHSMenuTitle.setFont(new Font("Arial", Font.PLAIN, 28));
@@ -113,46 +102,34 @@ public class Andie {
         rHSMenuTitle.setBorder(new EmptyBorder(10, 20, 10, 20));
         scrollMenuPanel.add(rHSMenuTitle);
 
-//--------------------------------------Making The image pane and adding so far-----------------------------------------
+        //Making The image pane and adding so far
         Image image = ImageIO.read(Andie.class.getClassLoader().getResource("icon.png")); // for icon
         frame.setIconImage(image); // puts icon in the jframe
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
-        // The main content area is an ImagePanel
-        //ImagePanel imagePanel = new ImagePanel();
-        //imagePanel.setBackground(new Color(153, 153, 153));
         ImageAction.setTarget(imagePanel);  // target?
         JScrollPane scrollPane = new JScrollPane(imagePanel); //creates a new scroll pane
 
         frame.add(scrollplaneMain, BorderLayout.EAST);
 
-        //------------Create a new jpanel to put the image panel onto----- hopefully!!----------------------
-        //putImagePanelOn.setVisible(true);
-        //putImagePanelOn.setBackground(new Color (153, 153, 153));
-        //putImagePanelOn.setVisible(false);
+        //Create a new jpanel to put the image panel onto
         putImagePanelOn.setLayout(new BorderLayout());
         putImagePanelOn.setPreferredSize(new Dimension((screenSize.width / 2), screenSize.height));
         putImagePanelOn.setBorder(new EmptyBorder(30, 60, 30, 60));
         putImagePanelOn.add(scrollPane, BorderLayout.CENTER);
         putImagePanelOn.setBorder(BorderFactory.createEmptyBorder());
-        //then adds this to the frame
-        //frame.add(putImagePanelOn, BorderLayout.EAST);
 
-        //--------------------------------------Making the Menu Resizeable-----------------------------------------
-        //JSplitPane menuSplitPane = new JSplitPane(SwingConstants.VERTICAL, putImagePanelOn, scrollplaneMain);
+
+        //Making the Menu Resizeable
+       
         JSplitPane menuSplitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, putImagePanelOn, scrollplaneMain);//must be null not put image on panel thing bc otherwise wieght dimention potioing bit wont work
         menuSplitPane.setResizeWeight(0.9); // Allocates 10% to the menu, 90% to the image
-        //menuSplitPane.setDividerLocation(.2);
         frame.add(menuSplitPane);
-        //------------------Make the image resize as the menu side bar is pulled out and in ---------------- 
-
+        
+        //Make the image resize as the menu side bar is pulled out and in
         // Add in menus for various types of action the user may perform.
         JMenuBar menuBar = new JMenuBar();
-        //menuBar.setForeground(white);
-        //menuBar.setBackground(new Color(71, 71, 71));
         menuBar.setBorder(new EmptyBorder(10, 20, 10, 20));
-        //menuBar.setForeground(white);
-        //menuBar.setOpaque(true);//need this
+
 
         // File menus are pretty standard, so things that usually go in File menus go here.
         FileActions fileActions = new FileActions();
@@ -175,14 +152,14 @@ public class Andie {
         menuBar.add(colourActions.createMenu());
         //menuBar.setForeground(white);
 
+        //*********KEEP THIS CODE*************
         // Actions that affect the representation of colour in the image
 //        DisplayPreferenceActions dispPrefAct = new DisplayPreferenceActions();
 //        menuBar.add(dispPrefAct.createMenu());
 //        menuBar.setForeground(white);
 
-        //--------------------------------Adding toggles and hidden panel to the scroll menu panel------------------------------------------------
+        //Adding toggles and hidden panel to the scroll menu panel
         JToggleButton fileMenuToggle = new JToggleButton("▶ " + (bundle.getString("FileMenu")));
-
         JPanel hiddenFileMenu = new JPanel();
         hiddenFileMenu.setLayout(new BoxLayout(hiddenFileMenu, BoxLayout.Y_AXIS ));
         hiddenFileMenu.setAlignmentX(Component.LEFT_ALIGNMENT);//aligns to left
@@ -196,7 +173,6 @@ public class Andie {
 
         // Action listener for all menu toggles :p
         fileMenuToggle.addActionListener(new ActionListener() {
-            //ActionListener togleClickListener = new ActionListener(){
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (e.getSource() == fileMenuToggle && !hiddenFileMenu.isVisible()) {
@@ -216,8 +192,6 @@ public class Andie {
 
             }
         });
-        
-        // make mouse zoom work
         
         scrollMenuPanel.add(fileMenuToggle);
         scrollMenuPanel.add(hiddenFileMenu);
@@ -257,25 +231,6 @@ public class Andie {
             }
         });
     }
-
-
-
-//    public void mouseWheelMoved(MouseWheelEvent e) {
-//        int amountMoved = e.getWheelRotation();
-//        if (e.isControlDown()) {
-//            if (amountMoved > 0) {
-//                double currentZoom = imagePanel.getZoom();
-//                imagePanel.setZoom(currentZoom + amountMoved);
-//            } else if (amountMoved < 0) {
-//                double currentZoom = imagePanel.getZoom();
-//                imagePanel.setZoom(currentZoom - amountMoved);
-//
-//            }
-//            imagePanel.invalidate();
-//            imagePanel.revalidate();
-//            imagePanel.repaint();
-//        }
-//    }
 
     public static void setLocale(String myLang){
         Andie.choiceLocale =  Locale.forLanguageTag(myLang);

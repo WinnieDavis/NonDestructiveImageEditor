@@ -9,17 +9,19 @@ import java.awt.image.BufferedImage;
 //    private static boolean imageBool; //= new BufferedImage(input.getWidth(), input.getHeight(), input.getType());
 
   
-/** .
- *
+
+/**
+ * The class applies color channel swapping operations to an image rearranging 
+ * the rgb channels based on a specified order
+ * 
  * @author winnie
  */
 
 public class ColourChanelCycling implements ImageOperation, java.io.Serializable {
     private String argbRequest = "";
-    /**
-     * <p>
-     * </p>
-     * @param argbRequest
+   /**
+     * makes a an operation with the specified channel swap order
+     * @param argbRequest A string of the channel order 
      */
     public ColourChanelCycling(String argbRequest){
        this.argbRequest = argbRequest; 
@@ -27,18 +29,22 @@ public class ColourChanelCycling implements ImageOperation, java.io.Serializable
     private static BufferedImage originalImage = null;
     
 
-    
+     /**
+     * applies the color channel rearrangement to the input image
+     * @param input the  BufferedImage to process
+     * @return A new rearranged image
+     */
     @Override
-    public BufferedImage apply(BufferedImage input) {
+    public BufferedImage apply(BufferedImage input2) {
 
-    if (originalImage == null) { // it does before we set it
-            originalImage = EditableImage.deepCopy(input); // the we set it by getting a copy of the input
-        }
-        
-    
-         // so the image we act on is always a copy of the original
-        BufferedImage input2 = EditableImage.deepCopy(originalImage);
-        
+//    if (originalImage == null) { // it does before we set it
+//            originalImage = EditableImage.deepCopy(input); // the we set it by getting a copy of the input
+//        }
+//        
+//    
+//         // so the image we act on is always a copy of the original
+//        BufferedImage input2 = EditableImage.deepCopy(originalImage);
+//        
         for (int y = 0; y < input2.getHeight(); ++y) {
             for (int x = 0; x < input2.getWidth(); ++x) {
                 int argb = input2.getRGB(x, y);

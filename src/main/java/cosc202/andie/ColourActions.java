@@ -27,7 +27,7 @@ import javax.swing.text.StyleConstants;
  * 4.0</a>
  * </p>
  *
- * @author Steven Mills
+ * @author Group A
  * @version 1.0
  */
 public class ColourActions {
@@ -156,61 +156,6 @@ public class ColourActions {
         @Override
         public void actionPerformed(ActionEvent e) {
   
-            
-        
-            
-            
-//            String [] selectedColourChannel = new String [1];
-//
-//            // Pop-up dialog box to ask for the radius value.
-//            //SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 10, 1);
-//            JPanel colourChanelPickerPanel = new JPanel();
-//            colourChanelPickerPanel.setLayout(new BorderLayout());
-//            
-//            JButton myBGRButton = new JButton("Swap red and blue");
-//            JButton myGRBButton = new JButton("Swap green and red");
-//            JButton myBRGButton = new JButton("Swap blue and green");
-//            JButton myRBGButton = new JButton("Swap green and blue");
-//            JButton myGBRButton = new JButton("Swap All");
-//
-//            
-//            JButton cancel = new JButton("Cancel");
-//            JLabel selectColour = new JLabel("Please pick your Colour", SwingConstants.CENTER);
-//            selectColour.setFont(new Font("Arial",Font.PLAIN , 16));
-//            selectColour.setBorder(new EmptyBorder(10, 20, 10, 20));
-//            
-//            //Just for RGB buttons #1
-//            JPanel colourPanelCenter1 = new JPanel();
-//            colourPanelCenter1.setLayout(new BorderLayout());
-//            colourPanelCenter1.add(myBGRButton, BorderLayout.WEST);
-//            colourPanelCenter1.add(myGRBButton, BorderLayout.CENTER);
-//            colourPanelCenter1.add(myBRGButton, BorderLayout.EAST);
-//            
-//            //Just for RGB buttons #2
-//            JPanel colourPanelCenter2 = new JPanel();
-//            colourPanelCenter2.setLayout(new FlowLayout());
-//            colourPanelCenter2.add(myRBGButton);
-//            colourPanelCenter2.add(myGBRButton);
-//            
-//            //Add the prev two into a combined pannel
-//            JPanel combinedcolourPanelCenter1and2 = new JPanel();
-//            combinedcolourPanelCenter1and2.setLayout(new BorderLayout());
-//            combinedcolourPanelCenter1and2.add(colourPanelCenter1, BorderLayout.NORTH);
-//            combinedcolourPanelCenter1and2.add(colourPanelCenter2, BorderLayout.SOUTH);
-//            
-//            //adding all to main panel
-//            colourChanelPickerPanel.add(combinedcolourPanelCenter1and2, BorderLayout.CENTER);
-//            colourChanelPickerPanel.add(cancel, BorderLayout.SOUTH);
-//            colourChanelPickerPanel.add(selectColour, BorderLayout.NORTH);
-//            
-//            JDialog popUp = new JDialog();
-//
-//                    
-//    ActionListener buttonClickListener = new ActionListener(){     
-//    //------------------------------        
-//    @Override
-//     public void actionPerformed(ActionEvent event) {
-//
     if (name.equals("BGR")) {
         target.getImage().apply(new ColourChanelCycling("BGR"));
         target.repaint();
@@ -238,29 +183,7 @@ public class ColourActions {
      target.getParent().revalidate();
 
     } 
-//    popUp.dispose();
-//
-//    }
-//     //---------------------------------------------------------------
-//    };
-//            //---------------------------------------------------------------
-//    myBGRButton.addActionListener(buttonClickListener);
-//    myGRBButton.addActionListener(buttonClickListener);
-//    myBRGButton.addActionListener(buttonClickListener);
-//     myRBGButton.addActionListener(buttonClickListener);
-//    myGBRButton.addActionListener(buttonClickListener);
-//    cancel.addActionListener(buttonClickListener);
-//
-// 
-//    popUp.setModal(true);
-//    popUp.getContentPane().add(colourChanelPickerPanel);
-//    popUp.pack();
-//    popUp.setLocationRelativeTo(null); // Center the dialog
-//    popUp.setVisible(true);
 
-
-
-//---------------------------------------------------------------
  
 }
  }
@@ -278,10 +201,6 @@ public class ColourInversionAction extends ImageAction{
             target.getParent().revalidate();
     }  
 }
-        
-        
-      
-        
-        
+     
 }
 

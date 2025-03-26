@@ -7,28 +7,37 @@ import java.util.*;
 import java.awt.image.*;
 
  
+
 /**
- *
- * @author winnie
- */
+ * The GaussianBlur class smooths images by averaging pixels using a Gaussian kernel
+ * This class implements the imageOperation interface and can be serialized
+ * @author Winnie
+ * */
 public class GaussianBlur implements ImageOperation, java.io.Serializable{
     private int radius;
     private int kernalSize;
     private float [] data;
              
-    
+
     GaussianBlur(int radius) {
         this.data = new float [kernalSize * kernalSize];
         this.kernalSize = radius*2 +1;
         this.radius = radius;
     }
-    
+     /**
+     * Default constructor for using a radius of 1.
+     */
      @SuppressWarnings("unused")
     GaussianBlur() {
         this(1);
         this.kernalSize = radius*2 +1;
     }
-
+ /**
+     * adds the Gaussian blur to the input image using a convolution operation
+     * the edges use  EDGE_NO_OP so no black borders
+     * @param input The original buffered image to be blurred
+     * @return A new buffered image containing the blurred image
+     */
     @Override
     public BufferedImage apply(BufferedImage input){
         float sigma = radius/3.0f;
