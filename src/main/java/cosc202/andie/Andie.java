@@ -9,6 +9,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
 import java.util.Locale;
+import java.util.ResourceBundle;
 import javax.imageio.*;
 import javax.swing.border.EmptyBorder;
 
@@ -36,6 +37,7 @@ public class Andie {
 
     private static ImagePanel imagePanel = new ImagePanel();
     public static JPanel putImagePanelOn = new JPanel();
+    private static ResourceBundle bundle;
 
     /**
      * <p>
@@ -64,7 +66,7 @@ public class Andie {
     public static void createAndShowGUI() throws Exception {
         //dtatabase setup
         DatabaseSetup.createDatabase();
-        
+
         // Set up the main GUI frame
         JFrame frame = new JFrame("ANDIE");
 
@@ -89,7 +91,6 @@ public class Andie {
 //        gb.gridy = GridBagConstraints.NORTH;; //go to the next row automatatically
 //        gb.fill = GridBagConstraints.VERTICAL; // Components stretch v
 //        gb.insets = new Insets(5, 5, 5, 5); // Add spacing
-
         JLabel rHSMenuTitle = new JLabel("Menu", SwingConstants.CENTER);
         rHSMenuTitle.setFont(new Font("Arial", Font.PLAIN, 28));
         rHSMenuTitle.setForeground(white);
@@ -162,19 +163,19 @@ public class Andie {
         //DisplayPreferenceActions dispPrefAct = new DisplayPreferenceActions();
         //menuBar.add(dispPrefAct.createMenu());
         //menuBar.setForeground(white);
-
+        bundle = ResourceBundle.getBundle("Bundle");
         //--------------------------------Adding toggles and hidden panel to the scroll menu panel------------------------------------------------
-        JToggleButton fileMenuToggle = new JToggleButton("▶ File Menu");
+        JToggleButton fileMenuToggle = new JToggleButton(bundle.getString("File_menu_closed "));
 
         JPanel hiddenFileMenu = new JPanel();
-        hiddenFileMenu.setLayout(new BoxLayout(hiddenFileMenu, BoxLayout.Y_AXIS ));
+        hiddenFileMenu.setLayout(new BoxLayout(hiddenFileMenu, BoxLayout.Y_AXIS));
         hiddenFileMenu.setAlignmentX(Component.LEFT_ALIGNMENT);//aligns to left
         hiddenFileMenu.setVisible(false);
 
         ///get file menu from file actions
         FileActions fileActions2 = new FileActions();
         JPanel fileMenuPanel = fileActions2.createPanelMenu();
-        fileMenuPanel.setLayout(new BoxLayout(fileMenuPanel, BoxLayout.Y_AXIS ));
+        fileMenuPanel.setLayout(new BoxLayout(fileMenuPanel, BoxLayout.Y_AXIS));
         hiddenFileMenu.add(fileMenuPanel);
 
         // Action listener for all menu toggles :p
@@ -184,12 +185,12 @@ public class Andie {
             public void actionPerformed(ActionEvent e) {
                 if (e.getSource() == fileMenuToggle && !hiddenFileMenu.isVisible()) {
                     hiddenFileMenu.setVisible(true);
-                    fileMenuToggle.setText("▼ File Menu");
+                    fileMenuToggle.setText(bundle.getString("File_menu_opened "));
                     hiddenFileMenu.revalidate();
                     hiddenFileMenu.repaint();
                 } else if (e.getSource() == fileMenuToggle && hiddenFileMenu.isVisible()) {
                     hiddenFileMenu.setVisible(false);
-                    fileMenuToggle.setText("▶ File Menu");
+                    fileMenuToggle.setText(bundle.getString("File_menu_closed "));
 
                     hiddenFileMenu.revalidate();
                     hiddenFileMenu.repaint();
@@ -199,9 +200,8 @@ public class Andie {
 
             }
         });
-        
+
         // make mouse zoom work
-        
         scrollMenuPanel.add(fileMenuToggle);
         scrollMenuPanel.add(hiddenFileMenu);
 
@@ -256,5 +256,4 @@ public class Andie {
 //            imagePanel.repaint();
 //        }
 //    }
-
 }

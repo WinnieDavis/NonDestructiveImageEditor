@@ -35,6 +35,7 @@ public class FileActions {
      * A list of actions for the File menu.
      */
     protected ArrayList<Action> actions;
+    private ResourceBundle bundle;
 
     /**
      * <p>
@@ -43,14 +44,16 @@ public class FileActions {
      */
     public FileActions() {
         actions = new ArrayList<>();
-        actions.add(new FileOpenAction("Open", null, "Open a file", KeyEvent.VK_O));
-        actions.add(new FileSaveAction("Save", null, "Save the file", KeyEvent.VK_S));
-        actions.add(new FileSaveAsAction("Save As", null, "Save a copy", KeyEvent.VK_C));
-        actions.add(new FileExportAction("Export", null, "Export the image", KeyEvent.VK_E));
-        actions.add(new FileExitAction("Exit", null, "Exit the program", KeyEvent.VK_X));
-    }
- 
+        //Locale.setDefault(Locale.forLanguageTag("zh"));
+        bundle = ResourceBundle.getBundle("Bundle");
         
+        actions.add(new FileOpenAction(bundle.getString("Open "), null, "Open a file", KeyEvent.VK_O));
+        actions.add(new FileSaveAction(bundle.getString("Save "), null, "Save the file", KeyEvent.VK_S));
+        actions.add(new FileSaveAsAction(bundle.getString("Save_as "), null, "Save a copy", KeyEvent.VK_C));
+        actions.add(new FileExportAction(bundle.getString("Export "), null, "Export the image", KeyEvent.VK_E));
+        actions.add(new FileExitAction(bundle.getString("Exit "), null, "Exit the program", KeyEvent.VK_X));
+    }
+
     /**
      * <p>
      * Create a menu containing the list of File actions..
@@ -59,7 +62,7 @@ public class FileActions {
      * @return The File menu UI element.
      */
     public JMenu createMenu() {
-        JMenu fileMenu = new JMenu("File");
+        JMenu fileMenu = new JMenu(bundle.getString("File "));
         Font customFont = new Font("SanSerif", Font.PLAIN, 14);
         fileMenu.setForeground(Color.WHITE); // text col
         fileMenu.setFont(customFont);
@@ -67,8 +70,8 @@ public class FileActions {
         for (Action action : actions) { // Create a menu item from the action
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
-           if (key != null && key != 0) {  // Only if a valid key is set
-             menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+            if (key != null && key != 0) {  // Only if a valid key is set
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
             }
 
             // Create a menu item from the action
