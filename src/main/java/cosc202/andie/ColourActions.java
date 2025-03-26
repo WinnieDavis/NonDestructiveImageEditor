@@ -12,16 +12,16 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.text.StyleConstants;
 
 /**
- * <p> 
+ * <p>
  * Actions provided by the Colour menu.
  * </p>
- *     
- * <p> 
- * The Colour menu contains actions that affect the colour of each pixel . 
+ *
+ * <p>
+ * The Colour menu contains actions that affect the colour of each pixel .
  * directly without reference to the rest of the image. This includes conversion
  * to greyscale in the sample code, but more operations will need to be added.
  * </p>
- * 
+ *
  * <p>
  * <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA
  * 4.0</a>
@@ -37,6 +37,7 @@ public class ColourActions {
      */
     protected ArrayList<Action> actions;
     protected ArrayList<Action> colorActions;
+    private ResourceBundle bundle;
 
     /**
      * <p>
@@ -45,9 +46,12 @@ public class ColourActions {
      */
     public ColourActions() {
         actions = new ArrayList<>();
-        actions.add(new ConvertToGreyAction("Greyscale", null, "Convert to greyscale", KeyEvent.VK_G));
+        //Locale.setDefault(Locale.forLanguageTag("ko"));
+        bundle = ResourceBundle.getBundle("Bundle");
+
+        actions.add(new ConvertToGreyAction(bundle.getString("Greyscale "), null, "Convert to greyscale", KeyEvent.VK_G));
         //actions.add(new ColourChanelCyclingAction("ColourChanelCycilng", null, "Colour Chanel Cycle", KeyEvent.VK_D));
-    
+
         colorActions = new ArrayList<>();
         colorActions.add(new ColourChanelCyclingAction("RGB", null, "RGB", KeyEvent.VK_2));
         colorActions.add(new ColourChanelCyclingAction("GBR", null, "GBR", KeyEvent.VK_3));
@@ -55,9 +59,8 @@ public class ColourActions {
         colorActions.add(new ColourChanelCyclingAction("RBG", null, "RBG", KeyEvent.VK_5));
         colorActions.add(new ColourChanelCyclingAction("GRB", null, "GRB", KeyEvent.VK_6));
         colorActions.add(new ColourChanelCyclingAction("BGR", null, "BGR", KeyEvent.VK_7));
-        actions.add(new ColourInversionAction("Invert Colors", null, "Invert the colors of the image", KeyEvent.VK_I));
+        actions.add(new ColourInversionAction(bundle.getString("Invert_colours "), null, "Invert the colors of the image", KeyEvent.VK_I));
     }
-
 
     /**
      * <p>
@@ -67,7 +70,7 @@ public class ColourActions {
      * @return The colour menu UI element.
      */
     public JMenu createMenu() {
-        JMenu fileMenu = new JMenu("Colour Actions");
+        JMenu fileMenu = new JMenu(bundle.getString("Colour_actions "));
         Font customFont = new Font("SanSerif", Font.PLAIN, 14);
         fileMenu.setForeground(Color.WHITE); // text col
         fileMenu.setFont(customFont);
@@ -75,18 +78,18 @@ public class ColourActions {
         for (Action action : actions) {
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
-           if (key != null && key != 0) {  // Only if a valid key is set
-             menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+            if (key != null && key != 0) {  // Only if a valid key is set
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
             }
             fileMenu.add(menuItem);
         }
-        
-        JMenu colourCycleMenu = new JMenu("Colour Chanel Cycling");
+
+        JMenu colourCycleMenu = new JMenu(bundle.getString("Colour_channel_cycling "));
         for (Action action : colorActions) {
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
-           if (key != null && key != 0) {  // Only if a valid key is set
-             menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+            if (key != null && key != 0) {  // Only if a valid key is set
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
             }
             colourCycleMenu.add(menuItem);
         }
@@ -139,8 +142,10 @@ public class ColourActions {
         }
 
     }
-        public class ColourChanelCyclingAction extends ImageAction {
-            private String name;
+
+    public class ColourChanelCyclingAction extends ImageAction {
+
+        private String name;
 
         /**
          */
@@ -148,16 +153,12 @@ public class ColourActions {
             super(name, icon, desc, mnemonic);
             this.name = name;
         }
-       
+
         /**
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-  
-            
-        
-            
-            
+
 //            String [] selectedColourChannel = new String [1];
 //
 //            // Pop-up dialog box to ask for the radius value.
@@ -209,33 +210,33 @@ public class ColourActions {
 //    @Override
 //     public void actionPerformed(ActionEvent event) {
 //
-    if (name.equals("BGR")) {
-        target.getImage().apply(new ColourChanelCycling("BGR"));
-        target.repaint();
-        target.getParent().revalidate();
+            if (name.equals("BGR")) {
+                target.getImage().apply(new ColourChanelCycling("BGR"));
+                target.repaint();
+                target.getParent().revalidate();
 
-    }else if (name.equals("GRB")) {
-        target.getImage().apply(new ColourChanelCycling("GRB"));
-        target.repaint();
-        target.getParent().revalidate();
-    } else if (name.equals("BRG")) {
-        target.getImage().apply(new ColourChanelCycling("BRG"));
-        target.repaint();
-        target.getParent().revalidate();
-    } else if (name.equals("RBG")) {
-        target.getImage().apply(new ColourChanelCycling("RBG"));
-        target.repaint();
-        target.getParent().revalidate();
-    } else if (name.equals("GBR")) {
-        target.getImage().apply(new ColourChanelCycling("GBR"));
-        target.repaint();
-        target.getParent().revalidate();
-    } else if (name.equals("RGB")) {
-     target.getImage().apply(new ColourChanelCycling("RGB"));
-     target.repaint();
-     target.getParent().revalidate();
+            } else if (name.equals("GRB")) {
+                target.getImage().apply(new ColourChanelCycling("GRB"));
+                target.repaint();
+                target.getParent().revalidate();
+            } else if (name.equals("BRG")) {
+                target.getImage().apply(new ColourChanelCycling("BRG"));
+                target.repaint();
+                target.getParent().revalidate();
+            } else if (name.equals("RBG")) {
+                target.getImage().apply(new ColourChanelCycling("RBG"));
+                target.repaint();
+                target.getParent().revalidate();
+            } else if (name.equals("GBR")) {
+                target.getImage().apply(new ColourChanelCycling("GBR"));
+                target.repaint();
+                target.getParent().revalidate();
+            } else if (name.equals("RGB")) {
+                target.getImage().apply(new ColourChanelCycling("RGB"));
+                target.repaint();
+                target.getParent().revalidate();
 
-    } 
+            }
 //    popUp.dispose();
 //
 //    }
@@ -256,30 +257,23 @@ public class ColourActions {
 //    popUp.setLocationRelativeTo(null); // Center the dialog
 //    popUp.setVisible(true);
 
-
-
 //---------------------------------------------------------------
- 
-}
- }
-public class ColourInversionAction extends ImageAction{
-    public ColourInversionAction(String name, ImageIcon icon, String desc, Integer mnemonic){
-            super(name, icon, desc, mnemonic);
+        }
     }
-    
-    
-    @Override
-    public void actionPerformed(ActionEvent e) {
+
+    public class ColourInversionAction extends ImageAction {
+
+        public ColourInversionAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
             // Apply the color inversion filter
             target.getImage().apply(new Image_Inversion());
             target.repaint();
             target.getParent().revalidate();
-    }  
-}
-        
-        
-      
-        
-        
-}
+        }
+    }
 
+}

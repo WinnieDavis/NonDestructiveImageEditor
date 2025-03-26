@@ -40,7 +40,7 @@ public class EditActions {
      */
     public EditActions() {
         actions = new ArrayList<>();
-        Locale.setDefault(Locale.forLanguageTag("ko"));
+        //Locale.setDefault(Locale.forLanguageTag("ko"));
         bundle = ResourceBundle.getBundle("Bundle");
         
         actions.add(new UndoAction(bundle.getString("Undo "), null, bundle.getString("Undo "), KeyEvent.VK_Z));

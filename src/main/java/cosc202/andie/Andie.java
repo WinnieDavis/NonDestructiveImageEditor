@@ -1,20 +1,14 @@
 package cosc202.andie;
 
 import com.formdev.flatlaf.FlatDarkLaf;
-import com.formdev.flatlaf.FlatLightLaf;
-import static cosc202.andie.DatabaseSetup.createDatabase;
 import javax.swing.UIManager;
 
 import java.awt.*;
-import static java.awt.Color.black;
 import static java.awt.Color.white;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
-import java.awt.event.MouseWheelEvent;
 import javax.swing.*;
-import java.beans.*;
+import java.util.Locale;
 import javax.imageio.*;
 import javax.swing.border.EmptyBorder;
 
@@ -234,6 +228,7 @@ public class Andie {
      * @see #createAndShowGUI()
      */
     public static void main(String[] args) throws Exception {
+        Locale.setDefault(Locale.forLanguageTag("ko"));
         javax.swing.SwingUtilities.invokeLater(() -> {
             try {
                 UIManager.setLookAndFeel(new FlatDarkLaf());

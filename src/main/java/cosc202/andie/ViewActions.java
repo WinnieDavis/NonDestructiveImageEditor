@@ -41,7 +41,7 @@ public class ViewActions {
      */
     public ViewActions() {
         actions = new ArrayList<>();
-        Locale.setDefault(Locale.forLanguageTag("ko"));
+        //Locale.setDefault(Locale.forLanguageTag("ko"));
         bundle = ResourceBundle.getBundle("Bundle");
         
         actions.add(new ZoomInAction(bundle.getString("Zoom_in "), null, "Zoom In", KeyEvent.VK_PLUS)); // no VK +/- exists for KeyEvent package

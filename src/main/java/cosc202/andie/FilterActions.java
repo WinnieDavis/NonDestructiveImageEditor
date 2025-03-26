@@ -40,7 +40,7 @@ public class FilterActions {
      */
     public FilterActions() {
         actions = new ArrayList<>();
-        Locale.setDefault(Locale.forLanguageTag("zh"));
+        //Locale.setDefault(Locale.forLanguageTag("zh"));
         bundle = ResourceBundle.getBundle("Bundle");
 
         actions.add(new MeanFilterAction(bundle.getString("Mean_filter "), null, "Apply a mean filter", KeyEvent.VK_M));
