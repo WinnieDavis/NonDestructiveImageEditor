@@ -40,13 +40,15 @@ import javax.swing.border.EmptyBorder;
  * @version 1.0
  */
 public class Andie {
+   
     // The main content area is an ImagePanel
 
     private static ImagePanel imagePanel = new ImagePanel();
     //private static Locale choiceLocale = Locale.getDefault(); 
-    private static Locale choiceLocale = Locale.forLanguageTag("zh"); //for testing
+    private static Locale choiceLocale = Locale.getDefault(); //for testing
     public static JPanel putImagePanelOn = new JPanel();
     private static ResourceBundle bundle = ResourceBundle.getBundle("Bundle");;
+    private static JFrame frame;
 
     /**
      * <p>
@@ -73,12 +75,15 @@ public class Andie {
      * @throws Exception if something goes wrong.
      */
     public static void createAndShowGUI() throws Exception {
+        if (frame != null) {
+        frame.dispose();
+    }
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
         //dtatabase setup
         DatabaseSetup.createDatabase();
         
         // Set up the main GUI frame
-        JFrame frame = new JFrame("ANDIE");
+         frame = new JFrame("ANDIE");
 
         //-------------------------------------------ScrollBar Feature--------------------------------------------
         JPanel scrollMenuPanel = new JPanel();
@@ -171,9 +176,9 @@ public class Andie {
         //menuBar.setForeground(white);
 
         // Actions that affect the representation of colour in the image
-        //DisplayPreferenceActions dispPrefAct = new DisplayPreferenceActions();
-        //menuBar.add(dispPrefAct.createMenu());
-        //menuBar.setForeground(white);
+//        DisplayPreferenceActions dispPrefAct = new DisplayPreferenceActions();
+//        menuBar.add(dispPrefAct.createMenu());
+//        menuBar.setForeground(white);
 
         //--------------------------------Adding toggles and hidden panel to the scroll menu panel------------------------------------------------
         JToggleButton fileMenuToggle = new JToggleButton("▶ " + (bundle.getString("FileMenu")));
@@ -253,6 +258,8 @@ public class Andie {
         });
     }
 
+
+
 //    public void mouseWheelMoved(MouseWheelEvent e) {
 //        int amountMoved = e.getWheelRotation();
 //        if (e.isControlDown()) {
@@ -272,7 +279,7 @@ public class Andie {
 
     public static void setLocale(String myLang){
         Andie.choiceLocale =  Locale.forLanguageTag(myLang);
-        bundle = ResourceBundle.getBundle("Bundle");
+
         
     }
     public static String getLocale(){

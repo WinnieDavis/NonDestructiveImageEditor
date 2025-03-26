@@ -16,6 +16,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
+import java.util.Locale;
+import java.util.ResourceBundle;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import static javax.swing.Action.MNEMONIC_KEY;
@@ -39,6 +41,7 @@ import javax.swing.border.EmptyBorder;
 public class DisplayPreferenceActions {
 
     protected ArrayList<Action> actions;
+    private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
 
     /**
      * <p>
@@ -46,8 +49,9 @@ public class DisplayPreferenceActions {
      * </p>
      */
     public DisplayPreferenceActions (){
+         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
         actions = new ArrayList<>();
-        actions.add(new ChangeThemeAction("Change Theme", null, "Change Theme", KeyEvent.VK_T));
+        actions.add(new ChangeThemeAction(bundle.getString("Change Theme"), null, bundle.getString("Change Theme"), KeyEvent.VK_T));
     }
 
     /**
@@ -58,7 +62,7 @@ public class DisplayPreferenceActions {
      * @return The File menu UI element.
      */
     public JMenu createMenu() {
-        JMenu fileMenu = new JMenu("Display Preferences");
+        JMenu fileMenu = new JMenu(bundle.getString("Display Preferences"));
         Font customFont = new Font("SanSerif", Font.PLAIN, 14);
         fileMenu.setForeground(Color.WHITE); // text col
         fileMenu.setFont(customFont);
@@ -114,11 +118,11 @@ public class DisplayPreferenceActions {
             JPanel modePicker = new JPanel();
             modePicker.setLayout(new BorderLayout());
             
-            JButton darkMode1 = new JButton("darkMode1");
-            JButton lightMode1 = new JButton("lightMode1");
+            JButton darkMode1 = new JButton(bundle.getString("darkMode1"));
+            JButton lightMode1 = new JButton(bundle.getString("lightMode1"));
             
-            JButton cancel = new JButton("Cancel");
-            JLabel selectColour = new JLabel("Please Select Your Preferred Theme", SwingConstants.CENTER);
+            JButton cancel = new JButton(bundle.getString("Cancel"));
+            JLabel selectColour = new JLabel(bundle.getString("Please Select Your Preferred Theme"), SwingConstants.CENTER);
             selectColour.setFont(new Font("Arial",Font.PLAIN , 16));
             selectColour.setBorder(new EmptyBorder(10, 20, 10, 20));
            

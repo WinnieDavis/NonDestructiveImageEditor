@@ -8,6 +8,8 @@ import java.awt.Font;
 import java.awt.Toolkit;
 import java.util.*;
 import java.awt.event.*;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.*;
 
 /**
@@ -363,7 +365,7 @@ public class FileActions {
                     target.getImage().saveAs(exportFilePath);
                 } catch (Exception ex) {
                     JOptionPane.showMessageDialog(null, bundle.getString("Error export file ") + ex.getMessage(),
-                            bundle.getString("File Export Error"), JOptionPane.ERROR_MESSAGE);
+                    bundle.getString("File Export Error"), JOptionPane.ERROR_MESSAGE);
                 }
             }
         }
@@ -398,22 +400,50 @@ public class FileActions {
             // warn that progreess will be lost do you wish to continue?
             //if yes redraw and reset locale 
             //if no escape
-            int result = JOptionPane.showConfirmDialog(
+            
+        String[] languages = {"English", "中文", "한국어"};
+
+        String selected = (String) JOptionPane.showInputDialog(
+                null,
+                bundle.getString("Choose the Language"),
+                bundle.getString("Language Change"),
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                languages,
+                languages[0]
+        );
+
+        if (selected != null) {
+            int confirm = JOptionPane.showConfirmDialog(
                     null,
-////                    bundle.getString("Warning: selecting a new language will restart the app, are you sure you want to continue?"),
+                    bundle.getString("Warning"),
                     bundle.getString("Language Change"),
                     JOptionPane.YES_NO_OPTION,
                     JOptionPane.WARNING_MESSAGE
             );
 
-            if (result == JOptionPane.YES_OPTION) {
-                // Proceed to change the language and restart
-                Andie.setLocale("zh");
-                // Redraw or restart logic goes here
-            } else {
-                // Cancel or do nothing
+            if (confirm == JOptionPane.YES_OPTION) {
+                switch (selected) {
+                    case "English":
+                        Andie.setLocale("en");
+                        break;
+                    case "中文":
+                        Andie.setLocale("zh");
+                        break;
+                    case "한국어":
+                        Andie.setLocale("ko");
+                        break;
+                }
+                try {
+                    Andie.createAndShowGUI();
+                } catch (Exception ex) {
+                    Logger.getLogger(FileActions.class.getName()).log(Level.SEVERE, null, ex);
+                }
             }
-
         }
     }
+
+    }
 }
+
+

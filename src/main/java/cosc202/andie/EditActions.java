@@ -41,7 +41,7 @@ public class EditActions {
     public EditActions() {
         actions = new ArrayList<>();
         ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
-        Locale.setDefault(Locale.forLanguageTag("ko"));
+        Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
         
         
         actions.add(new UndoAction(bundle.getString("Undo "), null, bundle.getString("Undo "), KeyEvent.VK_Z));
