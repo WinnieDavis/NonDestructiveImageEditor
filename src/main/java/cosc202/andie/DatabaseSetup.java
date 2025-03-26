@@ -10,7 +10,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 /**
- *
+ * Not working yet but will store info like user and their theme preferences/language etc
  * @author winnie
  * info for connecting database --> https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/Connection.html
  */

@@ -12,9 +12,13 @@ import java.util.Arrays;
 import java.util.Collections;
 
 /**
- *
- * @author winnie
- */
+     * the class makes a median filter for image processing. It is commonly used for noise reduction 
+     * 
+     * the filter replaces each pixel's value with the median value of the
+     * neighboring pixels - as defined within a square region controlled by the specified radius
+     *
+     * @author winnie
+     */
 public class MedianFilter implements ImageOperation, java.io.Serializable {
 
     private int radius;
@@ -33,24 +37,19 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
         this(1);
     }
 
-    /**
-     * <p>
-     * Apply a Mean filter to an image.
-     * </p>
-     *
-     * <p>
-     * As with many filters, the Mean filter is implemented via convolution. The
-     * size of the convolution kernel is specified by the {@link radius}. Larger
-     * radii lead to stronger blurring.
-     * </p>
-     *
-     * @param input The image to apply the Mean filter to.
-     * @return The resulting (blurred)) image.
+    
+     /**
+     * applies filter
+     * for each pixel in the image, the filter collects the surrounding pixel values
+     * in the kernel then finds the median value for each channel (A, R, G, B).
+     * result is a smooth image
+     * @param input buffered image
+     * @return a new buffered image
      */
     @Override
     public BufferedImage apply(BufferedImage input) { //
         BufferedImage output = new BufferedImage(input.getColorModel(), input.copyData(null), input.isAlphaPremultiplied(), null);
-        int affectedAreaSize = (2*radius +1)*(2* radius +1); //aka kernel
+        int affectedAreaSize = (2 * radius + 1) * (2 * radius + 1); //aka kernel
         int[] alphaValues = new int[affectedAreaSize];
         int[] redValues = new int[affectedAreaSize];
         int[] greenValues = new int[affectedAreaSize];
@@ -66,7 +65,6 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
 
                         int neighbouringWidthLocation = width + skipWidth;
                         int neighbouringHeightLocation = height + skipHeight;
-                         
 
                         //make sure that a pixlel eg.far riiight wont go outside the image 
                         if ((neighbouringWidthLocation >= 0 && neighbouringWidthLocation < input.getWidth()) && (neighbouringHeightLocation >= 0 && neighbouringHeightLocation < input.getHeight())) {
@@ -83,7 +81,7 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
                             arrayCount++;
                             //System.out.println("Up to pixel num: " + pixelCount);
                             pixelCount++;
-                            
+
                         }
                     }
 
@@ -94,14 +92,13 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
                 Arrays.sort(blueValues, 0, arrayCount);
 
                 // eg 7/2 = 3 all will be odd! (use arrayCount not redValues.length.. this will cause issues otherwise if by an edge 
-                int medianIndex = arrayCount / 2; 
+                int medianIndex = arrayCount / 2;
                 int medianA = alphaValues[medianIndex];
                 int medianR = redValues[medianIndex];
                 int medianG = greenValues[medianIndex];
                 int medianB = blueValues[medianIndex];
 
                 int newPixel = (medianA << 24) | (medianR << 16) | (medianG << 8) | (medianB);
-
 
                 output.setRGB(width, height, newPixel);
 

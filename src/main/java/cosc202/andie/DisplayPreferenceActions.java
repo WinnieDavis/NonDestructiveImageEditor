@@ -45,7 +45,7 @@ public class DisplayPreferenceActions {
 
     /**
      * <p>
-     * Create a set of File menu actions.
+     * Create DisplayPreferenceActions
      * </p>
      */
     public DisplayPreferenceActions (){
@@ -56,7 +56,7 @@ public class DisplayPreferenceActions {
 
     /**
      * <p>
-     * Create a menu containing the list of File actions.
+     * Create a menu containing the list of DisplayPreferences
      * </p>
      *
      * @return The File menu UI element.
@@ -78,7 +78,7 @@ public class DisplayPreferenceActions {
 
     /**
      * <p>
-     * Action to open an image from file.
+     * Action to change light to dark etc
      * </p>
      *
      * @see EditableImage#open(String)
