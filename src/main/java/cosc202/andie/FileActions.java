@@ -34,7 +34,11 @@ public class FileActions {
     /**
      * A list of actions for the File menu.
      */
+
     protected ArrayList<Action> actions;
+      private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
+     
+   
 
     /**
      * <p>
@@ -42,12 +46,15 @@ public class FileActions {
      * </p>
      */
     public FileActions() {
+        Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
+          System.out.println("Open: " + bundle.getString("Open"));
+System.out.println("Locale: " + Locale.getDefault());
         actions = new ArrayList<>();
-        actions.add(new FileOpenAction("Open", null, "Open a file", KeyEvent.VK_O));
-        actions.add(new FileSaveAction("Save", null, "Save the file", KeyEvent.VK_S));
-        actions.add(new FileSaveAsAction("Save As", null, "Save a copy", KeyEvent.VK_C));
-        actions.add(new FileExportAction("Export", null, "Export the image", KeyEvent.VK_E));
-        actions.add(new FileExitAction("Exit", null, "Exit the program", KeyEvent.VK_X));
+        actions.add(new FileOpenAction(bundle.getString("Open"), null, bundle.getString("Open a file"), KeyEvent.VK_O));
+        actions.add(new FileSaveAction(bundle.getString("Save"), null, bundle.getString("Save the file"), KeyEvent.VK_S));
+        actions.add(new FileSaveAsAction(bundle.getString("Save As"), null, bundle.getString("Save a copy"), KeyEvent.VK_C));
+        actions.add(new FileExportAction(bundle.getString("Export"), null, bundle.getString("Export the image"), KeyEvent.VK_E));
+        actions.add(new FileExitAction(bundle.getString("Exit"), null, bundle.getString("Exit the program"), KeyEvent.VK_X));
     }
  
         
@@ -59,7 +66,7 @@ public class FileActions {
      * @return The File menu UI element.
      */
     public JMenu createMenu() {
-        JMenu fileMenu = new JMenu("File");
+        JMenu fileMenu = new JMenu (bundle.getString("File"));
         Font customFont = new Font("SanSerif", Font.PLAIN, 14);
         fileMenu.setForeground(Color.WHITE); // text col
         fileMenu.setFont(customFont);
@@ -88,7 +95,7 @@ public class FileActions {
         for (int i = 0; i < fileMenu.getItemCount(); i++) {
             JMenuItem menuItem = fileMenu.getItem(i);
             if (menuItem != null) { // Avoid null separators
-                JButton menuButton = new JButton(menuItem.getText());
+                JButton menuButton = new JButton (menuItem.getText());
                 menuButton.addActionListener(menuItem.getActionListeners()[0]); // Copy action listener
                 fileMenuPanel.add(menuButton);
             }
@@ -144,15 +151,15 @@ public class FileActions {
 
                     // Validate file type (Make sure it's an image)
                     if (!isValidImageFile(imageFilepath)) {
-                        JOptionPane.showMessageDialog(null, "Invalid file type. Please select an image file.",
-                                "Error", JOptionPane.ERROR_MESSAGE);
+                        JOptionPane.showMessageDialog(null, bundle.getString("Invalid file type. Please select an image file."),
+                                bundle.getString("Error"), JOptionPane.ERROR_MESSAGE);
                         return;
                     }
 
                     target.getImage().open(imageFilepath);
                 } catch (Exception ex) {
-                    JOptionPane.showMessageDialog(null, "Error opening file: " + ex.getMessage(),
-                            "File Open Error", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(null, bundle.getString("Error opening file: ") + ex.getMessage(),
+                            bundle.getString("File Open Error"), JOptionPane.ERROR_MESSAGE);
                 }
             }
 
@@ -220,7 +227,7 @@ public class FileActions {
             try {
                 target.getImage().save();
             } catch (Exception ex) {
-                JOptionPane.showMessageDialog(null, "Error saving file: " + ex.getMessage(),
+                JOptionPane.showMessageDialog(null, bundle.getString("Error saving file: ") + ex.getMessage(),
                         "File Save Error", JOptionPane.ERROR_MESSAGE);
             }
         }
@@ -273,8 +280,8 @@ public class FileActions {
                     String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
                     target.getImage().saveAs(imageFilepath);
                 } catch (Exception ex) {
-                    JOptionPane.showMessageDialog(null, "Error saving file: " + ex.getMessage(),
-                            "File Save Error", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(null, bundle.getString("Error saving file: ") + ex.getMessage(),
+                            bundle.getString("File Save Error"), JOptionPane.ERROR_MESSAGE);
                 }
             }
         }
@@ -358,8 +365,8 @@ public class FileActions {
                     String exportFilePath = fileChooser.getSelectedFile().getCanonicalPath();
                     target.getImage().saveAs(exportFilePath);
                 } catch (Exception ex) {
-                    JOptionPane.showMessageDialog(null, "Error export file " + ex.getMessage(),
-                            "File Export Error", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(null,bundle.getString( "Error export file ") + ex.getMessage(),
+                            bundle.getString("File Export Error"), JOptionPane.ERROR_MESSAGE);
                 }
             }
         }

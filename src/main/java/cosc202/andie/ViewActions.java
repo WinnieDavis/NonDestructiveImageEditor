@@ -31,6 +31,7 @@ public class ViewActions {
      * A list of actions for the View menu.
      */
     protected ArrayList<Action> actions;
+      private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
 
     /**
      * <p>
@@ -38,10 +39,12 @@ public class ViewActions {
      * </p>
      */
     public ViewActions() {
+        Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
+        
         actions = new ArrayList<>();
-        actions.add(new ZoomInAction("Zoom In", null, "Zoom In", KeyEvent.VK_PLUS)); // no VK +/- exists for KeyEvent package
-        actions.add(new ZoomOutAction("Zoom Out", null, "Zoom Out", KeyEvent.VK_MINUS));
-        actions.add(new ZoomFullAction("Zoom Fill Screen", null, "Zoom Full", KeyEvent.VK_1));
+        actions.add(new ZoomInAction(bundle.getString("Zoom In"), null, bundle.getString("Zoom In"), KeyEvent.VK_PLUS)); // no VK +/- exists for KeyEvent package
+        actions.add(new ZoomOutAction(bundle.getString("Zoom Out"), null, bundle.getString("Zoom Out"), KeyEvent.VK_MINUS));
+        actions.add(new ZoomFullAction(bundle.getString("Zoom Fill Screen"), null, bundle.getString("Zoom Full"), KeyEvent.VK_1));
     }
 
     /**
@@ -52,7 +55,7 @@ public class ViewActions {
      * @return The view menu UI element.
      */
     public JMenu createMenu() {
-        JMenu viewMenu = new JMenu("View");
+        JMenu viewMenu = new JMenu(bundle.getString("View"));
          Font customFont = new Font("SanSerif", Font.PLAIN, 14);
         viewMenu.setForeground(Color.WHITE); // text col
         viewMenu.setFont(customFont);

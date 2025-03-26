@@ -31,8 +31,7 @@ public class FilterActions {
      * A list of actions for the Filter menu.
      */
     protected ArrayList<Action> actions;
-    private ResourceBundle bundle;
-
+      private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
     /**
      * <p>
      * Create a set of Filter menu actions.
@@ -40,8 +39,7 @@ public class FilterActions {
      */
     public FilterActions() {
         actions = new ArrayList<>();
-        Locale.setDefault(Locale.forLanguageTag("en"));
-        bundle = ResourceBundle.getBundle("Bundle");
+        Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
         actions.add(new MeanFilterAction(bundle.getString("Mean filter"), null, bundle.getString("Apply a mean filter"), KeyEvent.VK_M));
         actions.add(new SharpenFilterAction(bundle.getString("Sharpen filter"), null, bundle.getString("Apply a sharpen filter"), KeyEvent.VK_S));
         actions.add(new GaussianBlurAction(bundle.getString("Gaussian blur"), null, bundle.getString("Apply a Gaussian blue"), KeyEvent.VK_B));

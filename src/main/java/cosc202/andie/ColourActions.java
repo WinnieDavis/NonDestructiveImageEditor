@@ -37,6 +37,7 @@ public class ColourActions {
      */
     protected ArrayList<Action> actions;
     protected ArrayList<Action> colorActions;
+      private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
 
     /**
      * <p>
@@ -44,18 +45,19 @@ public class ColourActions {
      * </p>
      */
     public ColourActions() {
+        Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
         actions = new ArrayList<>();
-        actions.add(new ConvertToGreyAction("Greyscale", null, "Convert to greyscale", KeyEvent.VK_G));
+        actions.add(new ConvertToGreyAction(bundle.getString("Greyscale"), null, bundle.getString("Convert to greyscale"), KeyEvent.VK_G));
         //actions.add(new ColourChanelCyclingAction("ColourChanelCycilng", null, "Colour Chanel Cycle", KeyEvent.VK_D));
     
         colorActions = new ArrayList<>();
-        colorActions.add(new ColourChanelCyclingAction("RGB", null, "RGB", KeyEvent.VK_2));
-        colorActions.add(new ColourChanelCyclingAction("GBR", null, "GBR", KeyEvent.VK_3));
-        colorActions.add(new ColourChanelCyclingAction("BRG", null, "GBR", KeyEvent.VK_4));
-        colorActions.add(new ColourChanelCyclingAction("RBG", null, "RBG", KeyEvent.VK_5));
-        colorActions.add(new ColourChanelCyclingAction("GRB", null, "GRB", KeyEvent.VK_6));
-        colorActions.add(new ColourChanelCyclingAction("BGR", null, "BGR", KeyEvent.VK_7));
-        actions.add(new ColourInversionAction("Invert Colors", null, "Invert the colors of the image", KeyEvent.VK_I));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("RGB"), null, bundle.getString("RGB"), KeyEvent.VK_2));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("GBR"), null, bundle.getString("GBR"), KeyEvent.VK_3));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("BRG"), null, bundle.getString("GBR"), KeyEvent.VK_4));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("RBG"), null, bundle.getString("RBG"), KeyEvent.VK_5));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("GRB"), null, bundle.getString("GRB"), KeyEvent.VK_6));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("BGR"), null, bundle.getString("BGR"), KeyEvent.VK_7));
+        actions.add(new ColourInversionAction(bundle.getString("Invert Colors"), null, bundle.getString("Invert the colors of the image"), KeyEvent.VK_I));
     }
 
 
@@ -67,7 +69,7 @@ public class ColourActions {
      * @return The colour menu UI element.
      */
     public JMenu createMenu() {
-        JMenu fileMenu = new JMenu("Colour Actions");
+        JMenu fileMenu = new JMenu(bundle.getString("Colour Actions"));
         Font customFont = new Font("SanSerif", Font.PLAIN, 14);
         fileMenu.setForeground(Color.WHITE); // text col
         fileMenu.setFont(customFont);
@@ -81,7 +83,7 @@ public class ColourActions {
             fileMenu.add(menuItem);
         }
         
-        JMenu colourCycleMenu = new JMenu("Colour Chanel Cycling");
+        JMenu colourCycleMenu = new JMenu(bundle.getString("Colour Chanel Cycling"));
         for (Action action : colorActions) {
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above

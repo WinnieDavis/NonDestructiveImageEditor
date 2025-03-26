@@ -32,7 +32,7 @@ public class EditActions {
      * A list of actions for the Edit menu.
      */
     protected ArrayList<Action> actions;
-    private ResourceBundle bundle;
+  private ResourceBundle bundle = ResourceBundle.getBundle("Bundle"); 
     /**
      * <p>
      * Create a set of Edit menu actions.
@@ -40,8 +40,9 @@ public class EditActions {
      */
     public EditActions() {
         actions = new ArrayList<>();
+        ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
         Locale.setDefault(Locale.forLanguageTag("ko"));
-        bundle = ResourceBundle.getBundle("Bundle");
+        
         
         actions.add(new UndoAction(bundle.getString("Undo "), null, bundle.getString("Undo "), KeyEvent.VK_Z));
         actions.add(new RedoAction(bundle.getString("Redo "), null, bundle.getString("Redo "), KeyEvent.VK_Y));
@@ -64,7 +65,7 @@ public class EditActions {
      * @return The edit menu UI element.
      */
     public JMenu createMenu() {
-        JMenu editMenu = new JMenu(bundle.getString("Edit "));
+        JMenu editMenu = new JMenu(bundle.getString("Edit"));
          Font customFont = new Font("SanSerif", Font.PLAIN, 14);
         editMenu.setForeground(Color.WHITE); // text col
         editMenu.setFont(customFont);

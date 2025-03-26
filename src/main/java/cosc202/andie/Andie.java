@@ -15,6 +15,8 @@ import java.awt.event.ComponentEvent;
 import java.awt.event.MouseWheelEvent;
 import javax.swing.*;
 import java.beans.*;
+import java.util.Locale;
+import java.util.ResourceBundle;
 import javax.imageio.*;
 import javax.swing.border.EmptyBorder;
 
@@ -41,7 +43,10 @@ public class Andie {
     // The main content area is an ImagePanel
 
     private static ImagePanel imagePanel = new ImagePanel();
+    //private static Locale choiceLocale = Locale.getDefault(); 
+    private static Locale choiceLocale = Locale.forLanguageTag("zh"); //for testing
     public static JPanel putImagePanelOn = new JPanel();
+    private static ResourceBundle bundle = ResourceBundle.getBundle("Bundle");;
 
     /**
      * <p>
@@ -68,6 +73,7 @@ public class Andie {
      * @throws Exception if something goes wrong.
      */
     public static void createAndShowGUI() throws Exception {
+        Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
         //dtatabase setup
         DatabaseSetup.createDatabase();
         
@@ -96,7 +102,7 @@ public class Andie {
 //        gb.fill = GridBagConstraints.VERTICAL; // Components stretch v
 //        gb.insets = new Insets(5, 5, 5, 5); // Add spacing
 
-        JLabel rHSMenuTitle = new JLabel("Menu", SwingConstants.CENTER);
+        JLabel rHSMenuTitle = new JLabel(bundle.getString("Menu"), SwingConstants.CENTER);
         rHSMenuTitle.setFont(new Font("Arial", Font.PLAIN, 28));
         rHSMenuTitle.setForeground(white);
         rHSMenuTitle.setBorder(new EmptyBorder(10, 20, 10, 20));
@@ -170,7 +176,7 @@ public class Andie {
         //menuBar.setForeground(white);
 
         //--------------------------------Adding toggles and hidden panel to the scroll menu panel------------------------------------------------
-        JToggleButton fileMenuToggle = new JToggleButton("▶ File Menu");
+        JToggleButton fileMenuToggle = new JToggleButton("▶ " + (bundle.getString("FileMenu")));
 
         JPanel hiddenFileMenu = new JPanel();
         hiddenFileMenu.setLayout(new BoxLayout(hiddenFileMenu, BoxLayout.Y_AXIS ));
@@ -190,12 +196,12 @@ public class Andie {
             public void actionPerformed(ActionEvent e) {
                 if (e.getSource() == fileMenuToggle && !hiddenFileMenu.isVisible()) {
                     hiddenFileMenu.setVisible(true);
-                    fileMenuToggle.setText("▼ File Menu");
+                    fileMenuToggle.setText("▼ " +(bundle.getString("FileMenu")));
                     hiddenFileMenu.revalidate();
                     hiddenFileMenu.repaint();
                 } else if (e.getSource() == fileMenuToggle && hiddenFileMenu.isVisible()) {
                     hiddenFileMenu.setVisible(false);
-                    fileMenuToggle.setText("▶ File Menu");
+                    fileMenuToggle.setText("▶ " +(bundle.getString("FileMenu")));
 
                     hiddenFileMenu.revalidate();
                     hiddenFileMenu.repaint();
@@ -234,6 +240,8 @@ public class Andie {
      * @see #createAndShowGUI()
      */
     public static void main(String[] args) throws Exception {
+        
+      
         javax.swing.SwingUtilities.invokeLater(() -> {
             try {
                 UIManager.setLookAndFeel(new FlatDarkLaf());
@@ -262,4 +270,12 @@ public class Andie {
 //        }
 //    }
 
+    public static void setLocale(String myLang){
+        Andie.choiceLocale =  Locale.forLanguageTag(myLang);
+        bundle = ResourceBundle.getBundle("Bundle");
+        
+    }
+    public static String getLocale(){
+        return Andie.choiceLocale.getLanguage();
+    }
 }
