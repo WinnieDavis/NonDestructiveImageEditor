@@ -6,11 +6,12 @@ import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
 
-/**  .
+/**
+ * .
  * <p>
  * Actions provided by the View menu.
  * </p>
- * 
+ *
  * <p>
  * The View menu contains actions that affect how the image is displayed in the
  * application. These actions do not affect the contents of the image itself,
@@ -31,6 +32,7 @@ public class ViewActions {
      * A list of actions for the View menu.
      */
     protected ArrayList<Action> actions;
+    private ResourceBundle bundle;
 
     /**
      * <p>
@@ -39,9 +41,12 @@ public class ViewActions {
      */
     public ViewActions() {
         actions = new ArrayList<>();
-        actions.add(new ZoomInAction("Zoom In", null, "Zoom In", KeyEvent.VK_PLUS)); // no VK +/- exists for KeyEvent package
-        actions.add(new ZoomOutAction("Zoom Out", null, "Zoom Out", KeyEvent.VK_MINUS));
-        actions.add(new ZoomFullAction("Zoom Fill Screen", null, "Zoom Full", KeyEvent.VK_1));
+        Locale.setDefault(Locale.forLanguageTag("ko"));
+        bundle = ResourceBundle.getBundle("Bundle");
+        
+        actions.add(new ZoomInAction(bundle.getString("Zoom_in "), null, "Zoom In", KeyEvent.VK_PLUS)); // no VK +/- exists for KeyEvent package
+        actions.add(new ZoomOutAction(bundle.getString("Zoom_out "), null, "Zoom Out", KeyEvent.VK_MINUS));
+        actions.add(new ZoomFullAction(bundle.getString("Zoom_full "), null, "Zoom Full", KeyEvent.VK_1));
     }
 
     /**
@@ -52,16 +57,16 @@ public class ViewActions {
      * @return The view menu UI element.
      */
     public JMenu createMenu() {
-        JMenu viewMenu = new JMenu("View");
-         Font customFont = new Font("SanSerif", Font.PLAIN, 14);
+        JMenu viewMenu = new JMenu(bundle.getString("View "));
+        Font customFont = new Font("SanSerif", Font.PLAIN, 14);
         viewMenu.setForeground(Color.WHITE); // text col
         viewMenu.setFont(customFont);
 
         for (Action action : actions) {
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
-           if (key != null && key != 0) {  // Only if a valid key is set
-             menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+            if (key != null && key != 0) {  // Only if a valid key is set
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
             }
             viewMenu.add(menuItem);
         }
