@@ -213,7 +213,8 @@ public class FileActions {
             try {
                 target.getImage().save();
             } catch (Exception ex) {
-                JOptionPane.showMessageDialog(null, "Failed to save the image.");
+                JOptionPane.showMessageDialog(null, "Error saving file: " + ex.getMessage(),
+                        "File Save Error", JOptionPane.ERROR_MESSAGE);
             }
         }
 
@@ -265,7 +266,8 @@ public class FileActions {
                     String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
                     target.getImage().saveAs(imageFilepath);
                 } catch (Exception ex) {
-                    JOptionPane.showMessageDialog(null, "Failed to save the image.");
+                    JOptionPane.showMessageDialog(null, "Error saving file: " + ex.getMessage(),
+                            "File Save Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
         }
@@ -349,7 +351,8 @@ public class FileActions {
                     String exportFilePath = fileChooser.getSelectedFile().getCanonicalPath();
                     target.getImage().saveAs(exportFilePath);
                 } catch (Exception ex) {
-                    System.exit(1);
+                    JOptionPane.showMessageDialog(null, "Error export file " + ex.getMessage(),
+                            "File Export Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
         }
