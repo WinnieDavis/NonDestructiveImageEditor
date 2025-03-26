@@ -141,18 +141,40 @@ public class FileActions {
             if (result == JFileChooser.APPROVE_OPTION) {
                 try {
                     String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
+
+                    // Validate file type (Make sure it's an image)
+                    if (!isValidImageFile(imageFilepath)) {
+                        JOptionPane.showMessageDialog(null, "Invalid file type. Please select an image file.",
+                                "Error", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+
                     target.getImage().open(imageFilepath);
                 } catch (Exception ex) {
-                    System.exit(1);
+                    JOptionPane.showMessageDialog(null, "Error opening file: " + ex.getMessage(),
+                            "File Open Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
+
             target.setDimensions(target.getParent().getSize());//my line i added!
             target.getParent().revalidate();
             target.getParent().repaint();
             target.revalidate();
             target.repaint();
             Andie.putImagePanelOn.setVisible(true);
+        }
 
+        /**
+         * Checks if the file is a valid image format.
+         */
+        private boolean isValidImageFile(String filepath) {
+            String[] validExtensions = {".jpg", ".jpeg", ".png"};
+            for (String ext : validExtensions) {
+                if (filepath.toLowerCase().endsWith(ext)) {
+                    return true;
+                }
+            }
+            return false;
         }
 
     }
@@ -198,7 +220,8 @@ public class FileActions {
             try {
                 target.getImage().save();
             } catch (Exception ex) {
-                System.exit(1);
+                JOptionPane.showMessageDialog(null, "Error saving file: " + ex.getMessage(),
+                        "File Save Error", JOptionPane.ERROR_MESSAGE);
             }
         }
 
@@ -250,7 +273,8 @@ public class FileActions {
                     String imageFilepath = fileChooser.getSelectedFile().getCanonicalPath();
                     target.getImage().saveAs(imageFilepath);
                 } catch (Exception ex) {
-                    System.exit(1);
+                    JOptionPane.showMessageDialog(null, "Error saving file: " + ex.getMessage(),
+                            "File Save Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
         }
@@ -334,7 +358,8 @@ public class FileActions {
                     String exportFilePath = fileChooser.getSelectedFile().getCanonicalPath();
                     target.getImage().saveAs(exportFilePath);
                 } catch (Exception ex) {
-                    System.exit(1);
+                    JOptionPane.showMessageDialog(null, "Error export file " + ex.getMessage(),
+                            "File Export Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
         }
