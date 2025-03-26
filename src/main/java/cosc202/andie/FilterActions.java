@@ -10,8 +10,8 @@ import javax.swing.*;
  * <p>
  * Actions provided by the Filter menu.
  * </p>
- *  
- * <p> 
+ *
+ * <p>
  * The Filter menu contains actions that update each pixel in an image based on
  * some small local neighbourhood. This includes a mean filter (a simple blur)
  * in the sample code, but more operations will need to be added. .
@@ -31,6 +31,7 @@ public class FilterActions {
      * A list of actions for the Filter menu.
      */
     protected ArrayList<Action> actions;
+    private ResourceBundle bundle;
 
     /**
      * <p>
@@ -39,10 +40,13 @@ public class FilterActions {
      */
     public FilterActions() {
         actions = new ArrayList<>();
-        actions.add(new MeanFilterAction("Mean filter", null, "Apply a mean filter", KeyEvent.VK_M));
-        actions.add(new SharpenFilterAction("Sharpen filter", null, "Apply a sharpen filter", KeyEvent.VK_S));
-        actions.add(new GaussianBlurAction("Gaussian blur", null, "Apply a Gaussian blue", KeyEvent.VK_B));
-        actions.add(new MedianFilterAction("Median Filter", null, "Apply a Median Filter", KeyEvent.VK_F));
+        Locale.setDefault(Locale.forLanguageTag("zh"));
+        bundle = ResourceBundle.getBundle("Bundle");
+
+        actions.add(new MeanFilterAction(bundle.getString("Mean_filter "), null, "Apply a mean filter", KeyEvent.VK_M));
+        actions.add(new SharpenFilterAction(bundle.getString("Sharpen_filter "), null, "Apply a sharpen filter", KeyEvent.VK_S));
+        actions.add(new GaussianBlurAction(bundle.getString("Gaussian_blur "), null, "Apply a Gaussian blue", KeyEvent.VK_B));
+        actions.add(new MedianFilterAction(bundle.getString("Median_filter "), null, "Apply a Median Filter", KeyEvent.VK_F));
     }
 
     /**
@@ -53,17 +57,16 @@ public class FilterActions {
      * @return The filter menu UI element.
      */
     public JMenu createMenu() {
-        JMenu fileMenu = new JMenu("Filter");
+        JMenu fileMenu = new JMenu(bundle.getString("Filter "));
         Font customFont = new Font("SanSerif", Font.PLAIN, 14);
         fileMenu.setForeground(Color.WHITE); // text col
         fileMenu.setFont(customFont);
-        
 
         for (Action action : actions) {
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
-           if (key != null && key != 0) {  // Only if a valid key is set
-             menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+            if (key != null && key != 0) {  // Only if a valid key is set
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
             }
             fileMenu.add(menuItem);
         }
@@ -132,7 +135,8 @@ public class FilterActions {
             target.getParent().revalidate();
         }
     }
-      /**
+
+    /**
      * <p>
      * Action to blur an image with a mean filter.
      * </p>
@@ -193,15 +197,15 @@ public class FilterActions {
             target.getParent().revalidate();
         }
     }
-        
-        public class GaussianBlurAction extends ImageAction{
-            
-            GaussianBlurAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
+    public class GaussianBlurAction extends ImageAction {
+
+        GaussianBlurAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
-            }
-            
-            @Override
-            public void actionPerformed(ActionEvent e) {
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
 
             // Determine the radius - ask the user.
             int radius = 1;
@@ -222,11 +226,10 @@ public class FilterActions {
             target.getImage().apply(new GaussianBlur(radius));
             target.repaint();
             target.getParent().revalidate();
-            }
         }
+    }
 
-    
-        public class SharpenFilterAction extends ImageAction {
+    public class SharpenFilterAction extends ImageAction {
 
         /**
          */
@@ -248,4 +251,3 @@ public class FilterActions {
 
     }
 }
-
