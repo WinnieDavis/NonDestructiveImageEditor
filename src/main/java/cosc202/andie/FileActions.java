@@ -45,11 +45,12 @@ public class FileActions {
         actions = new ArrayList<>();
         actions.add(new FileOpenAction("Open", null, "Open a file", KeyEvent.VK_O));
         actions.add(new FileSaveAction("Save", null, "Save the file", KeyEvent.VK_S));
-        actions.add(new FileSaveAsAction("Save As", null, "Save a copy", KeyEvent.VK_A));
+        actions.add(new FileSaveAsAction("Save As", null, "Save a copy", KeyEvent.VK_C));
         actions.add(new FileExportAction("Export", null, "Export the image", KeyEvent.VK_E));
-        actions.add(new FileExitAction("Exit", null, "Exit the program", 0));
+        actions.add(new FileExitAction("Exit", null, "Exit the program", KeyEvent.VK_X));
     }
-
+ 
+        
     /**
      * <p>
      * Create a menu containing the list of File actions..
@@ -64,8 +65,14 @@ public class FileActions {
         fileMenu.setFont(customFont);
 
         for (Action action : actions) { // Create a menu item from the action
+            JMenuItem menuItem = new JMenuItem(action);
+            Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
+           if (key != null && key != 0) {  // Only if a valid key is set
+             menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+            }
+
             // Create a menu item from the action
-            fileMenu.add(new JMenuItem(action));
+            fileMenu.add(menuItem);
         }
 
         return fileMenu;
