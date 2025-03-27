@@ -25,7 +25,7 @@ public class SharpenFilter implements ImageOperation, java.io.Serializable{
     * A Buffered Image object is made called output
     * filter method is called on the convOp object with the input and output as parameters
     * @param input, this is the input image
-    * @rerturn output
+    * @return output
     */
     @Override
     public BufferedImage apply(BufferedImage input) {

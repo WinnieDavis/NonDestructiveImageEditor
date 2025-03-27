@@ -31,7 +31,7 @@ public class ColourChanelCycling implements ImageOperation, java.io.Serializable
 
      /**
      * applies the color channel rearrangement to the input image
-     * @param input the  BufferedImage to process
+     * @param input2 the  BufferedImage to process
      * @return A new rearranged image
      */
     @Override
