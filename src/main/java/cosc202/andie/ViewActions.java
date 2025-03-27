@@ -6,11 +6,12 @@ import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
 
-/**  .
+/**
+ * .
  * <p>
  * Actions provided by the View menu.
  * </p>
- * 
+ *
  * <p>
  * The View menu contains actions that affect how the image is displayed in the
  * application. These actions do not affect the contents of the image itself,
@@ -63,8 +64,8 @@ public class ViewActions {
         for (Action action : actions) {
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
-           if (key != null && key != 0) {  // Only if a valid key is set
-             menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+            if (key != null && key != 0) {  // Only if a valid key is set
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
             }
             viewMenu.add(menuItem);
         }

@@ -1,18 +1,12 @@
 package cosc202.andie;
 
 import com.formdev.flatlaf.FlatDarkLaf;
-import com.formdev.flatlaf.FlatLightLaf;
-import static cosc202.andie.DatabaseSetup.createDatabase;
 import javax.swing.UIManager;
 
 import java.awt.*;
-import static java.awt.Color.black;
 import static java.awt.Color.white;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
-import java.awt.event.MouseWheelEvent;
 import javax.swing.*;
 import java.beans.*;
 import java.util.Locale;
@@ -81,7 +75,7 @@ public class Andie {
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
         //dtatabase setup
         DatabaseSetup.createDatabase();
-        
+
         // Set up the main GUI frame
          frame = new JFrame("ANDIE");
 
@@ -144,7 +138,7 @@ public class Andie {
         menuBar.add(viewActions.createMenu());
 
         // Filters apply a per-pixel operation to the image, generally based on a local window
-        FilterActions filterActions = new FilterActions();
+ -       FilterActions filterActions = new FilterActions();
         menuBar.add(filterActions.createMenu());
 
         // Actions that affect the representation of colour in the image
@@ -161,14 +155,14 @@ public class Andie {
         //Adding toggles and hidden panel to the scroll menu panel
         JToggleButton fileMenuToggle = new JToggleButton("▶ " + (bundle.getString("FileMenu")));
         JPanel hiddenFileMenu = new JPanel();
-        hiddenFileMenu.setLayout(new BoxLayout(hiddenFileMenu, BoxLayout.Y_AXIS ));
+        hiddenFileMenu.setLayout(new BoxLayout(hiddenFileMenu, BoxLayout.Y_AXIS));
         hiddenFileMenu.setAlignmentX(Component.LEFT_ALIGNMENT);//aligns to left
         hiddenFileMenu.setVisible(false);
 
         ///get file menu from file actions
         FileActions fileActions2 = new FileActions();
         JPanel fileMenuPanel = fileActions2.createPanelMenu();
-        fileMenuPanel.setLayout(new BoxLayout(fileMenuPanel, BoxLayout.Y_AXIS ));
+        fileMenuPanel.setLayout(new BoxLayout(fileMenuPanel, BoxLayout.Y_AXIS));
         hiddenFileMenu.add(fileMenuPanel);
 
         // Action listener for all menu toggles :p

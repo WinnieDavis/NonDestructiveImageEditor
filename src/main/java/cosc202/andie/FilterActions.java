@@ -10,8 +10,8 @@ import javax.swing.*;
  * <p>
  * Actions provided by the Filter menu.
  * </p>
- *  
- * <p> 
+ *
+ * <p>
  * The Filter menu contains actions that update each pixel in an image based on
  * some small local neighbourhood. This includes a mean filter (a simple blur)
  * in the sample code, but more operations will need to be added. .
@@ -58,13 +58,12 @@ public class FilterActions {
         Font customFont = new Font("SanSerif", Font.PLAIN, 14);
         fileMenu.setForeground(Color.WHITE); // text col
         fileMenu.setFont(customFont);
-        
 
         for (Action action : actions) {
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
-           if (key != null && key != 0) {  // Only if a valid key is set
-             menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+            if (key != null && key != 0) {  // Only if a valid key is set
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
             }
             fileMenu.add(menuItem);
         }
@@ -133,7 +132,8 @@ public class FilterActions {
             target.getParent().revalidate();
         }
     }
-      /**
+
+    /**
      * <p>
      * Action to blur an image with a mean filter.
      * </p>
@@ -194,15 +194,15 @@ public class FilterActions {
             target.getParent().revalidate();
         }
     }
-        
-        public class GaussianBlurAction extends ImageAction{
-            
-            GaussianBlurAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+
+    public class GaussianBlurAction extends ImageAction {
+
+        GaussianBlurAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
-            }
-            
-            @Override
-            public void actionPerformed(ActionEvent e) {
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
 
             // Determine the radius - ask the user.
             int radius = 1;
@@ -223,11 +223,10 @@ public class FilterActions {
             target.getImage().apply(new GaussianBlur(radius));
             target.repaint();
             target.getParent().revalidate();
-            }
         }
+    }
 
-    
-        public class SharpenFilterAction extends ImageAction {
+    public class SharpenFilterAction extends ImageAction {
 
         /**
          */
@@ -249,4 +248,3 @@ public class FilterActions {
 
     }
 }
-
