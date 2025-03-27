@@ -5,6 +5,7 @@
 package cosc202.andie;
 
 import java.awt.image.BufferedImage;
+import java.io.Serializable;
 
 /**
  * A class that performs the operation of fliping an image horizontally or
@@ -12,7 +13,7 @@ import java.awt.image.BufferedImage;
  *
  * @author kimda337
  */
-public class FlipOperation implements ImageOperation {
+public class FlipOperation implements ImageOperation, Serializable  {
 
     private boolean horizontal;
 
