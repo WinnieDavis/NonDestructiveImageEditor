@@ -193,11 +193,6 @@ public class ColourInversionAction extends ImageAction{
             super(name, icon, desc, mnemonic);
     }
 
-    public class ColourInversionAction extends ImageAction {
-
-        public ColourInversionAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
-            super(name, icon, desc, mnemonic);
-        }
 
         @Override
         public void actionPerformed(ActionEvent e) {
@@ -210,4 +205,4 @@ public class ColourInversionAction extends ImageAction{
      
 }
 
-}
+
