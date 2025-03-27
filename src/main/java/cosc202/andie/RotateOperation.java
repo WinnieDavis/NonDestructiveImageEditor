@@ -7,6 +7,7 @@ package cosc202.andie;
 import java.awt.image.*;
 
 /**
+ * A class that performs the operation of rotating an image
  *
  * @author kimda337
  */
@@ -14,10 +15,23 @@ public class RotateOperation implements ImageOperation, java.io.Serializable {
 
     private int angle;
 
+    /**
+     * Creates a RotateOperation object
+     *
+     * @param angle The angle to rotate the image by (should be 90, 180, or 270
+     * degrees).
+     */
     public RotateOperation(int angle) {
         this.angle = angle;
     }
 
+    /**
+     * Rotates the given image by the specified angle (90, 180, or 270 degrees)
+     * and returns the rotated image
+     *
+     * @param input The original image to be rotated
+     * @return The rotated image
+     */
     @Override
     public BufferedImage apply(BufferedImage input) {
         int w = input.getWidth();
