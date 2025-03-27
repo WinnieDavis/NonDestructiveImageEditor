@@ -5,24 +5,39 @@
 package cosc202.andie;
 
 import java.awt.image.BufferedImage;
+import java.io.Serializable;
 
 /**
+ * A class that performs the operation of fliping an image horizontally or
+ * vertically
  *
  * @author kimda337
  */
-public class FlipOperation implements ImageOperation {
+public class FlipOperation implements ImageOperation, Serializable  {
 
     private boolean horizontal;
 
+    /**
+     * Creates a FlipOperation object
+     *
+     * @param horizontal If true, the image will be flipped horizontally if
+     * false, it will be flipped vertically
+     */
     public FlipOperation(boolean horizontal) {
         this.horizontal = horizontal;
     }
-    //hello
+
+    /**
+     * Flips the given image either horizontally or vertically
+     *
+     * @param input The original image to be flipped
+     * @return The flipped image
+     */
     @Override
     public BufferedImage apply(BufferedImage input) {
         int w = input.getWidth();
         int h = input.getHeight();
-        BufferedImage flippedImage = new BufferedImage(w, h, input.getType());
+        BufferedImage flippedImage = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
         for (int x = 0; x < w; x++) {
             for (int y = 0; y < h; y++) {
                 int flippedX;

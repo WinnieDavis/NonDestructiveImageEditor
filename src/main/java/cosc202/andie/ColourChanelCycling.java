@@ -44,7 +44,7 @@ public class ColourChanelCycling implements ImageOperation, java.io.Serializable
 //    
 //         // so the image we act on is always a copy of the original
 //        BufferedImage input2 = EditableImage.deepCopy(originalImage);
-//        
+        
         for (int y = 0; y < input2.getHeight(); ++y) {
             for (int x = 0; x < input2.getWidth(); ++x) {
                 int argb = input2.getRGB(x, y);

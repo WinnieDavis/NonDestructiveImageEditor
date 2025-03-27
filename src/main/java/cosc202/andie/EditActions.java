@@ -1,17 +1,16 @@
 package cosc202.andie;
 
 import static cosc202.andie.ImageAction.target;
-import java.awt.Color;
 import java.awt.*;
-import java.util.*;
 import java.awt.event.*;
+import java.util.*;
 import javax.swing.*;
 
-/** 
+/**
  * <p>
  * Actions provided by the Edit menu.
  * </p>
- *  
+ *
  * <p>
  * The Edit menu is very common across a wide range of applications. There are a
  * lot of operations that a user might expect to see here. In the sample code
@@ -40,7 +39,7 @@ public class EditActions {
      */
     public EditActions() {
         actions = new ArrayList<>();
-        ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
+
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
         
         
@@ -71,11 +70,11 @@ public class EditActions {
         editMenu.setFont(customFont);
 
         for (Action action : actions) {
-            
+
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
-           if (key != null && key != 0) {  // Only if a valid key is set
-             menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+            if (key != null && key != 0) {  // Only if a valid key is set
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
             }
             editMenu.add(menuItem);
         }
@@ -170,14 +169,28 @@ public class EditActions {
             target.getParent().revalidate();
         }
     }
+
+    /**
+     * Action to resize an image
+     */
     public class ResizeAction extends ImageAction {
+
         private double scale;
 
+        /**
+         * Create a new resize action
+         *
+         * @param name The name of the action
+         * @param scale The scale factor to resize the image by
+         */
         ResizeAction(String name, double scale) {
             super(name, null, null, null);
             this.scale = scale;
         }
 
+        /**
+         * Callback for when the resize action is triggered
+         */
         @Override
         public void actionPerformed(ActionEvent e) {
             //int newWidth =  *)
@@ -189,35 +202,60 @@ public class EditActions {
 
     }
 
+    /**
+     * Action to rotate an image
+     */
     public class RotateAction extends ImageAction {
 
         private int angle;
 
+        /**
+         * Create a new rotate action
+         *
+         * @param name The name of the action
+         * @param angle The angle in degrees to rotate the image by
+         */
         RotateAction(String name, int angle) {
             super(name, null, "Rotate " + angle + "º", null);
             this.angle = angle;
         }
 
+        /**
+         * Callback for when the rotate action is triggered
+         */
         @Override
         public void actionPerformed(ActionEvent e) {
-            target.getImage().apply(new RotateOperation(angle));
+            target.getImage().rotate(angle);
             target.repaint();
             target.getParent().revalidate();
         }
     }
 
+    /**
+     * Action to flip an image
+     */
     public class FlipAction extends ImageAction {
 
         private boolean horizontal;
 
+        /**
+         * Create a new flip action
+         *
+         * @param name The name of the action
+         * @param horizontal If true, the image is flipped horizontally
+         * otherwise, it is flipped vertically.
+         */
         FlipAction(String name, boolean horizontal) {
             super(name, null, name, null);
             this.horizontal = horizontal;
         }
 
+        /**
+         * Callback for when the flip action is triggered
+         */
         @Override
         public void actionPerformed(ActionEvent e) {
-            target.getImage().apply(new FlipOperation(horizontal));
+            target.getImage().flip(horizontal);
             target.repaint();
             target.getParent().revalidate();
         }

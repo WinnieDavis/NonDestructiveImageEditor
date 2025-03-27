@@ -10,21 +10,35 @@ import java.awt.image.BufferedImage;
 import java.io.Serializable;
 
 /**
+ * A class that performs the operation of resizing an image
  *
  * @author kimda337
  */
 public class ResizeOperation implements ImageOperation, Serializable {
+
     private double scale;
     private static BufferedImage original = null;
 
+    /**
+     * Creates a ResizeOperation object
+     *
+     * @param scale The scaling factor for resizing the image
+     */
     public ResizeOperation(double scale) {
         this.scale = scale;
     }
 
+     /**
+     * Resizes the given image based on the scaling factor and returns the resized image.
+     *
+     *
+     * @param input The original image to be resized
+     * @return The resized image
+     */
     @Override
     public BufferedImage apply(BufferedImage input) {
         original = input;
- 
+
         int newWidth = (int) (input.getWidth() * scale);
         int newHeight = (int) (input.getHeight() * scale);
 
@@ -35,8 +49,7 @@ public class ResizeOperation implements ImageOperation, Serializable {
         g.drawImage(input, 0, 0, newWidth, newHeight, null);
         g.dispose();
         return resized;
-        
-        
+
     }
 
 }

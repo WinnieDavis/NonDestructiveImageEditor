@@ -211,18 +211,42 @@ class EditableImage {
      *
      * @throws Exception If something goes wrong.
      */
+//    public void save() throws Exception {
+//        if (this.opsFilename == null) {
+//            this.opsFilename = this.imageFilename + ".ops";
+//        }
+//        // Write image file based on file extension
+//        String extension = imageFilename.substring(1 + imageFilename.lastIndexOf(".")).toLowerCase();
+//        ImageIO.write(original, extension, new File(imageFilename));
+//        try ( // Write operations file
+//                FileOutputStream fileOut = new FileOutputStream(this.opsFilename); ObjectOutputStream objOut = new ObjectOutputStream(fileOut);) {
+//            objOut.writeObject(this.ops);
+//        }
+//    }
+    
     public void save() throws Exception {
-        if (this.opsFilename == null) {
-            this.opsFilename = this.imageFilename + ".ops";
-        }
-        // Write image file based on file extension
-        String extension = imageFilename.substring(1 + imageFilename.lastIndexOf(".")).toLowerCase();
-        ImageIO.write(original, extension, new File(imageFilename));
-        try ( // Write operations file
-                FileOutputStream fileOut = new FileOutputStream(this.opsFilename); ObjectOutputStream objOut = new ObjectOutputStream(fileOut);) {
-            objOut.writeObject(this.ops);
+    if (this.opsFilename == null) {
+        //get rid of extension
+        int dotIndex = imageFilename.lastIndexOf(".");
+        if (dotIndex != -1) { //has to be afetr something
+            this.opsFilename = imageFilename.substring(0, dotIndex) + ".ops";
+        } else {
+            this.opsFilename = imageFilename + ".ops"; // fallback 
         }
     }
+
+    // get extension actual one from file
+    String extension = imageFilename.substring(imageFilename.lastIndexOf('.') + 1).toLowerCase();
+
+       ImageIO.write(original, extension, new File(imageFilename)); //make the old one the enw one
+
+    // save operationsa s new file file too
+    try (FileOutputStream fileOut = new FileOutputStream(this.opsFilename);
+         ObjectOutputStream objOut = new ObjectOutputStream(fileOut)) {
+        objOut.writeObject(this.ops);
+    }
+}
+
 
     /**
      * <p>
