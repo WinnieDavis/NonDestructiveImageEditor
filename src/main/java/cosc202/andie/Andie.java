@@ -138,7 +138,7 @@ public class Andie {
         menuBar.add(viewActions.createMenu());
 
         // Filters apply a per-pixel operation to the image, generally based on a local window
- -       FilterActions filterActions = new FilterActions();
+       FilterActions filterActions = new FilterActions();
         menuBar.add(filterActions.createMenu());
 
         // Actions that affect the representation of colour in the image
