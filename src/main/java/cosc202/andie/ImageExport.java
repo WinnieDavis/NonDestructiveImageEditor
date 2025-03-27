@@ -5,10 +5,13 @@
 
 package cosc202.andie;
 
+import java.awt.image.BufferedImage;
+
 /**
  *
  * @author ladg3467
  */
 public class ImageExport {
-
+    
 }
+

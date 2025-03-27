@@ -29,15 +29,15 @@ public class ColourChanelCycling implements ImageOperation, java.io.Serializable
 
     
     @Override
-    public BufferedImage apply(BufferedImage input) {
+    public BufferedImage apply(BufferedImage input2) {
 
-    if (originalImage == null) { // it does before we set it
-            originalImage = EditableImage.deepCopy(input); // the we set it by getting a copy of the input
-        }
-        
-    
-         // so the image we act on is always a copy of the original
-        BufferedImage input2 = EditableImage.deepCopy(originalImage);
+//    if (originalImage == null) { // it does before we set it
+//            originalImage = EditableImage.deepCopy(input); // the we set it by getting a copy of the input
+//        }
+//        
+//    
+//         // so the image we act on is always a copy of the original
+//        BufferedImage input2 = EditableImage.deepCopy(originalImage);
         
         for (int y = 0; y < input2.getHeight(); ++y) {
             for (int x = 0; x < input2.getWidth(); ++x) {
