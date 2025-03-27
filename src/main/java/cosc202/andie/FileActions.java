@@ -331,7 +331,7 @@ public class FileActions {
     }
 
     /**
-     * Action class for exporting an image to a user-selected file.
+     * Action to export an image to a user-selected file.
      */
     public class FileExportAction extends ImageAction {
 
