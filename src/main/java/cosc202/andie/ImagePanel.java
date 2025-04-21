@@ -1,8 +1,7 @@
 package cosc202.andie;
 
 import java.awt.*;
-import java.awt.event.MouseWheelEvent;
-import java.awt.event.MouseWheelListener;
+import java.awt.event.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
 
@@ -10,12 +9,12 @@ import javax.swing.*;
  * <p>
  * UI display element for {@link EditableImage}s. .
  * </p>
- *. 
+ * .
  * <p>
- * This class extends {@link JPanel} to allow for rendering of an image, as well .
- * as zooming in and out.
+ * This class extends {@link JPanel} to allow for rendering of an image, as well
+ * . as zooming in and out.
  * </p>
- *  . 
+ * .
  * <p>
  * <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA
  * 4.0</a>
@@ -24,7 +23,7 @@ import javax.swing.*;
  * @author Steven Mills
  * @version 1.0
  */
-public class ImagePanel extends JPanel implements MouseWheelListener {
+public class ImagePanel extends JPanel implements MouseWheelListener, MouseListener, MouseMotionListener {
 
     /**
      * The image to display in the ImagePanel.
@@ -45,6 +44,10 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
      */
     private double scale;
 
+    private Point selectionStart = null;
+    private Point selectionEnd = null;
+    private boolean selecting = false;
+
     /**
      * <p>
      * Create a new ImagePanel.
@@ -58,6 +61,8 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
         image = new EditableImage();
         scale = 1.0;
         addMouseWheelListener(this);
+        addMouseListener(this);
+        addMouseMotionListener(this);
     }
 
     /**
@@ -97,7 +102,7 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
 
     public void mouseWheelMoved(MouseWheelEvent e) {
         int amountMoved = e.getWheelRotation();
-        if (e.isControlDown()  ) {
+        if (e.isControlDown()) {
             if (amountMoved > 0) {
                 double currentZoom = this.getZoom();
                 this.setZoomNoLimitations(currentZoom + 10);
@@ -106,7 +111,7 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
                 this.setZoomNoLimitations(currentZoom - 10);
 
             }
-            
+
             this.getPreferredSize();
             this.revalidate();
             this.repaint();
@@ -134,14 +139,14 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
             zoomPercent = 200;
         }
         scale = zoomPercent / 100;
-       // System.out.println(zoomPercent);
+        // System.out.println(zoomPercent);
     }
-    
-     public void setZoomNoLimitations(double zoomPercent) {
-          if (zoomPercent < 1) {
+
+    public void setZoomNoLimitations(double zoomPercent) {
+        if (zoomPercent < 1) {
             zoomPercent = 1;
         }
-          if (zoomPercent > 3000) {
+        if (zoomPercent > 3000) {
             zoomPercent = 3000;
         }
         scale = zoomPercent / 100;
@@ -170,31 +175,113 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
         }
     }
 
-   public void setDimensions(Dimension panelSize) {
-  
-    BufferedImage originalImage = image.getCurrentImage();
-    
-    if (originalImage != null && originalImage.getWidth() > 0 && originalImage.getHeight() > 0) {
-        int imageWidth = originalImage.getWidth();
-        int imageHeight = originalImage.getHeight();
-        int panelWidth = panelSize.width;
-        int panelHeight = panelSize.height;
-        
-        double scaleWidth = (double) panelWidth / imageWidth;
-        double scaleHeight = (double) panelHeight / imageHeight;
+    public void setDimensions(Dimension panelSize) {
 
-        // scales by the smallest one
-        double scaleFactor = Math.min(scaleWidth, scaleHeight); 
+        BufferedImage originalImage = image.getCurrentImage();
 
-        // Convert to zoom percentage
-        setZoomNoLimitations(scaleFactor * 100);
+        if (originalImage != null && originalImage.getWidth() > 0 && originalImage.getHeight() > 0) {
+            int imageWidth = originalImage.getWidth();
+            int imageHeight = originalImage.getHeight();
+            int panelWidth = panelSize.width;
+            int panelHeight = panelSize.height;
 
-        revalidate();
-        repaint();
-    
+            double scaleWidth = (double) panelWidth / imageWidth;
+            double scaleHeight = (double) panelHeight / imageHeight;
+
+            // scales by the smallest one
+            double scaleFactor = Math.min(scaleWidth, scaleHeight);
+
+            // Convert to zoom percentage
+            setZoomNoLimitations(scaleFactor * 100);
+
+            revalidate();
+            repaint();
+
+        }
     }
-}
 
+    @Override
+    public void mouseClicked(MouseEvent e) {
+    }
+
+    @Override
+    public void mousePressed(MouseEvent e) {
+        if (image.hasImage()) {
+            selectionStart = e.getPoint();
+            selectionEnd = selectionStart;
+            selecting = true;
+            repaint();
+        }
+    }
+
+    @Override
+    public void mouseReleased(MouseEvent e) {
+        if (selecting) {
+            selectionEnd = e.getPoint();
+            selecting = false;
+            repaint();
+        }
+    }
+
+    @Override
+    public void mouseEntered(MouseEvent e) {
+    }
+
+    @Override
+    public void mouseExited(MouseEvent e) {
+        // if (selecting) {
+        //     cancelSelection();
+        // }
+    }
+
+    @Override
+    public void mouseDragged(MouseEvent e) {
+        if (selecting) {
+            selectionEnd = e.getPoint();
+            repaint();
+        }
+    }
+
+    @Override
+    public void mouseMoved(MouseEvent e) {
+    }
+
+    public void cancelSelection() {
+        selectionStart = null;
+        selectionEnd = null;
+        selecting = false;
+        repaint();
+    }
+
+    public Rectangle getSelectedRegion() {
+        if (selectionStart != null && selectionEnd != null) {
+            int x = Math.min(selectionStart.x, selectionEnd.x);
+            int y = Math.min(selectionStart.y, selectionEnd.y);
+            int width = Math.abs(selectionStart.x - selectionEnd.x);
+            int height = Math.abs(selectionStart.y - selectionEnd.y);
+
+            // int panelWidth = getWidth();
+            // int panelHeight = getHeight();
+            // int imgOriginalWidth = image.getCurrentImage().getWidth();
+            // int imgOriginalHeight = image.getCurrentImage().getHeight();
+            // int imgDisplayWidth = (int) Math.round(imgOriginalWidth * scale);
+            // int imgDisplayHeight = (int) Math.round(imgOriginalHeight * scale);
+            // int offsetX = (panelWidth - imgDisplayWidth) / 2;
+            // int offsetY = (panelHeight - imgDisplayHeight) / 2;
+            //
+            // int imageX = (int) Math.round((x - offsetX) / scale);
+            // int imageY = (int) Math.round((y - offsetY) / scale);
+            // int imageWidth = (int) Math.round(width / scale);
+            // int imageHeight = (int) Math.round(height / scale);
+            // imageX = Math.max(0, Math.min(imageX, imgOriginalWidth - 1));
+            // imageY = Math.max(0, Math.min(imageY, imgOriginalHeight - 1));
+            // imageWidth = Math.min(imageWidth, imgOriginalWidth - imageX);
+            // imageHeight = Math.min(imageHeight, imgOriginalHeight - imageY);
+            // return new Rectangle(imageX, imageY, imageWidth, imageHeight);
+            return new Rectangle(x, y, width, height);
+        }
+        return null;
+    }
 
     /**
      * <p>
@@ -206,20 +293,32 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-      
-            if (image.hasImage()) {
+
+        if (image.hasImage()) {
             Graphics2D g2 = (Graphics2D) g.create();
             int panelWidth = this.getWidth();
             int panelHeight = this.getHeight();
             int imgWidth = (int) (image.getCurrentImage().getWidth() * scale);
-        int imgHeight = (int) (image.getCurrentImage().getHeight() * scale);
+            int imgHeight = (int) (image.getCurrentImage().getHeight() * scale);
             //g2.translate(widthOfPanel/4, heightOfPanel/4);
             int x = (panelWidth - imgWidth) / 2;
-        int y = (panelHeight - imgHeight) / 2;
+            int y = (panelHeight - imgHeight) / 2;
 
-        g2.scale(scale, scale);
-         g2.drawImage(image.getCurrentImage(), null, (int)(x / scale), (int)(y / scale));
-        g2.dispose();
+            g2.scale(scale, scale);
+            g2.drawImage(image.getCurrentImage(), null, (int) (x / scale), (int) (y / scale));
+
+            if (selecting && selectionStart != null && selectionEnd != null) {
+                Graphics2D g2Selection = (Graphics2D) g.create();
+                g2Selection.setColor(new Color(125, 65, 205));
+                g2Selection.setStroke(new BasicStroke(2));
+                int rectX = Math.min(selectionStart.x, selectionEnd.x);
+                int rectY = Math.min(selectionStart.y, selectionEnd.y);
+                int rectWidth = Math.abs(selectionStart.x - selectionEnd.x);
+                int rectHeight = Math.abs(selectionStart.y - selectionEnd.y);
+                g2Selection.drawRect(rectX, rectY, rectWidth, rectHeight);
+                g2Selection.dispose();
+            }
+            g2.dispose();
         }
     }
 }
