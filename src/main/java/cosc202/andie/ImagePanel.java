@@ -47,6 +47,7 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
     private Point selectionStart = null;
     private Point selectionEnd = null;
     private boolean selecting = false;
+    private boolean cropOnSelection = false;
 
     /**
      * <p>
@@ -63,6 +64,13 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
         addMouseWheelListener(this);
         addMouseListener(this);
         addMouseMotionListener(this);
+
+        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_K, InputEvent.CTRL_DOWN_MASK), "cropImage");
+        getActionMap().put("cropImage", new AbstractAction() {
+            public void actionPerformed(ActionEvent e) {
+                cropToSelectedRegion();
+            }
+        });
     }
 
     /**
@@ -220,6 +228,10 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
             selectionEnd = e.getPoint();
             selecting = false;
             repaint();
+            if (cropOnSelection) {
+                cropToSelectedRegion();
+                cropOnSelection = false;
+            }
         }
     }
 
@@ -282,6 +294,46 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
         }
         return null;
     }
+
+    public void cropToSelectedRegion() {
+        if (image.hasImage()) {
+            Rectangle region = getSelectedRegion();
+            if (region != null && region.width > 0 && region.height > 0) {
+                BufferedImage current = image.getCurrentImage();
+
+                int panelWidth = this.getWidth();
+                int panelHeight = this.getHeight();
+                int imgWidth = (int) (current.getWidth() * scale);
+                int imgHeight = (int) (current.getHeight() * scale);
+                int offsetX = (panelWidth - imgWidth) / 2;
+                int offsetY = (panelHeight - imgHeight) / 2;
+
+                int imageX = (int) ((region.x - offsetX) / scale);
+                int imageY = (int) ((region.y - offsetY) / scale);
+                int imageWidth = (int) (region.width / scale);
+                int imageHeight = (int) (region.height / scale);
+
+                imageX = Math.max(0, Math.min(imageX, current.getWidth() - 1));
+                imageY = Math.max(0, Math.min(imageY, current.getHeight() - 1));
+                imageWidth = Math.min(imageWidth, current.getWidth() - imageX);
+                imageHeight = Math.min(imageHeight, current.getHeight() - imageY);
+
+                BufferedImage cropped = current.getSubimage(imageX, imageY, imageWidth, imageHeight);
+                image.apply(new CropOperation(imageX, imageY, imageWidth, imageHeight));
+                cancelSelection();
+                revalidate();
+                repaint();
+            }
+        }
+    }
+
+    public void requestCropMode() {
+        cropOnSelection = true;
+    }
+    public void cancelCropMode() {
+    cropOnSelection = false;
+}
+
 
     /**
      * <p>

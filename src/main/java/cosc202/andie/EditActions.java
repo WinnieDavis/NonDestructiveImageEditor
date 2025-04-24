@@ -31,7 +31,8 @@ public class EditActions {
      * A list of actions for the Edit menu.
      */
     protected ArrayList<Action> actions;
-  private ResourceBundle bundle = ResourceBundle.getBundle("Bundle"); 
+    private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
+
     /**
      * <p>
      * Create a set of Edit menu actions.
@@ -41,8 +42,7 @@ public class EditActions {
         actions = new ArrayList<>();
 
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
-        
-        
+
         actions.add(new UndoAction(bundle.getString("Undo "), null, bundle.getString("Undo "), KeyEvent.VK_Z));
         actions.add(new RedoAction(bundle.getString("Redo "), null, bundle.getString("Redo "), KeyEvent.VK_Y));
 
@@ -54,6 +54,8 @@ public class EditActions {
         actions.add(new RotateAction(bundle.getString("Rotate_90 "), 90));
         actions.add(new RotateAction(bundle.getString("Rotate_180 "), 180));
         actions.add(new RotateAction(bundle.getString("Rotate_270 "), 270));
+
+        actions.add(new CropAction("Crop"));
     }
 
     /**
@@ -65,7 +67,7 @@ public class EditActions {
      */
     public JMenu createMenu() {
         JMenu editMenu = new JMenu(bundle.getString("Edit"));
-         Font customFont = new Font("SanSerif", Font.PLAIN, 14);
+        Font customFont = new Font("SanSerif", Font.PLAIN, 14);
         editMenu.setForeground(Color.WHITE); // text col
         editMenu.setFont(customFont);
 
@@ -258,6 +260,34 @@ public class EditActions {
             target.getImage().flip(horizontal);
             target.repaint();
             target.getParent().revalidate();
+        }
+    }
+
+    public class CropAction extends ImageAction {
+
+        CropAction(String name) {
+            super(name, null, name, null);
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            if (ImageAction.getTarget() != null) {
+                ImagePanel panel = (ImagePanel) ImageAction.getTarget();
+
+                InputMap inputMap = panel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+                ActionMap actionMap = panel.getActionMap();
+
+                inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "cancelCropMode");
+                actionMap.put("cancelCropMode", new AbstractAction() {
+                    @Override
+                    public void actionPerformed(ActionEvent e) {
+                        panel.cancelSelection();
+                        panel.cancelCropMode();
+                    }
+                });
+
+                panel.requestCropMode();
+            }
         }
     }
 }
