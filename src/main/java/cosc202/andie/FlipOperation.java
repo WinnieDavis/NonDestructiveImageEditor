@@ -4,6 +4,7 @@
  */
 package cosc202.andie;
 
+import static cosc202.andie.Andie.imagePanel;
 import java.awt.image.BufferedImage;
 import java.io.Serializable;
 
@@ -52,7 +53,9 @@ public class FlipOperation implements ImageOperation, Serializable  {
                 flippedImage.setRGB(flippedX, flippedY, input.getRGB(x, y));
             }
         }
+     
         return flippedImage;
     }
+    
 
 }
