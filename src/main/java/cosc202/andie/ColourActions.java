@@ -57,7 +57,7 @@ public class ColourActions {
         colorActions = new ArrayList<>();
         colorActions.add(new ColourChanelCyclingAction(bundle.getString("RGB"), null, bundle.getString("RGB"), KeyEvent.VK_2));
         colorActions.add(new ColourChanelCyclingAction(bundle.getString("GBR"), null, bundle.getString("GBR"), KeyEvent.VK_3));
-        colorActions.add(new ColourChanelCyclingAction(bundle.getString("BRG"), null, bundle.getString("BRG"), KeyEvent.VK_4));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("BRG"), null, bundle.getString("BRG"), KeyEvent.VK_4));// this one change to
         colorActions.add(new ColourChanelCyclingAction(bundle.getString("RBG"), null, bundle.getString("RBG"), KeyEvent.VK_5));
         colorActions.add(new ColourChanelCyclingAction(bundle.getString("GRB"), null, bundle.getString("GRB"), KeyEvent.VK_6));
         colorActions.add(new ColourChanelCyclingAction(bundle.getString("BGR"), null, bundle.getString("BGR"), KeyEvent.VK_7));
@@ -192,7 +192,7 @@ Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
                         Andie.currentMacro.addAction(new ColourChanelCyclingMacroAction(name));
                     }  
                     break;
-                                    case "BRG":
+                                    case "GBR":// was BRG
                     target.getImage().apply(new ColourChanelCycling("BRG"));
                     target.repaint();
                     target.getParent().revalidate();
@@ -200,7 +200,7 @@ Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
                         Andie.currentMacro.addAction(new ColourChanelCyclingMacroAction(name));
                     }  
                     break;
-                case "GBR":
+                case "BRG":// was GBR
                     target.getImage().apply(new ColourChanelCycling("GBR"));
                     target.repaint();
                     target.getParent().revalidate();
