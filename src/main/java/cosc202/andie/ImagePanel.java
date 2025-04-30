@@ -32,7 +32,8 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
      * The image to display in the ImagePanel.
      */
     private EditableImage image;
-    private boolean isShowingOriginal = false;
+    public boolean isShowingOriginal = false;
+  
 
     /**
      * <p>
@@ -61,21 +62,26 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
         image = new EditableImage();
         scale = 1.0;
         addMouseWheelListener(this);
+  
         
            
 
         addMouseListener(new MouseAdapter(){
             @Override
             public void mousePressed(MouseEvent e) {
+       
                 isShowingOriginal = true;
                 System.out.println("Pressed");
                 repaint();
+                
             }
 
             @Override
             public void mouseReleased(MouseEvent e) {
+    
                 isShowingOriginal = false;
                 repaint();
+                
             }
 
 //        @Override

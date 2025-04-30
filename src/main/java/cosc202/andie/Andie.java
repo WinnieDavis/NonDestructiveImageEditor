@@ -7,6 +7,8 @@ import java.awt.*;
 import static java.awt.Color.white;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
 import java.beans.*;
@@ -61,6 +63,7 @@ public class Andie {
     public static transient JPanel presetPanelWrapper = new JPanel();
     public static transient JLabel noPresetsLabel = new JLabel("");
     public static transient MacroOrganiser presetOrganiser = new MacroOrganiser();
+    private static Boolean viewOriginal = false;
 
     public static JPanel getMiniPanel() {
         return presetPanelMiniIms;
@@ -95,15 +98,15 @@ public class Andie {
             frame.dispose();
         }
 
-       SwingUtilities.invokeAndWait(() -> {
+        SwingUtilities.invokeAndWait(() -> {
             try {
                 LoadingScreen.showLoadingScreen();
             } catch (InterruptedException ex) {
                 Logger.getLogger(Andie.class.getName()).log(Level.SEVERE, null, ex);
             }
         });
-       Thread.sleep(1000);
-        
+        Thread.sleep(1000);
+
         frame = new JFrame("ANDIE");
 
         setUpDatabase();
@@ -229,7 +232,13 @@ public class Andie {
 
         ///get file menu from file actions
         FileActions fileActions2 = new FileActions();
+        
+        // ADD extra Original view button----------------
         JPanel fileMenuPanel = fileActions2.createPanelMenu();
+
+        //---------------
+        JButton menuItem3 = new JButton("View Original");
+        fileMenuPanel.add(menuItem3);
         fileMenuPanel.setLayout(new GridLayout(0, 2, 10, 10)); // 0 rows (auto), 2 columns, 10px gap
         fileMenuPanel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
         fileMenuPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -319,6 +328,31 @@ public class Andie {
 //Adding to scrollMenuPanel
         scrollMenuPanel.removeAll();
         scrollMenuPanel.add(Box.createVerticalStrut(8));
+        
+      
+       
+        menuItem3.addMouseListener(new MouseAdapter(){
+            @Override
+            public void mousePressed(MouseEvent e) {
+       
+                imagePanel.isShowingOriginal = true;
+                System.out.println("Pressed");
+                imagePanel.repaint();
+                
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+    
+                imagePanel.isShowingOriginal = false;
+                 imagePanel.repaint();
+                
+            }
+
+        });
+          //JPanel originalViewWrap = new JPanel();
+       // originalViewWrap.add(viewOriginalPic);
+
         scrollMenuPanel.add(tooBarTitlPanel);
         scrollMenuPanel.add(Box.createVerticalStrut(2));
         scrollMenuPanel.add(presetPanelWrapper);
@@ -327,8 +361,7 @@ public class Andie {
         scrollMenuPanel.add(fileMenuSection);
 
         scrollMenuPanel.add(Box.createVerticalGlue());
-
-    }
+  }
 
     public static void refreshPresetThumbnails(JPanel presetPanelMiniIms) {
         presetPanelMiniIms.removeAll();
@@ -431,17 +464,16 @@ public class Andie {
      * @see #createAndShowGUI()
      */
     public static void main(String[] args) throws Exception {
-        
 
-       // javax.swing.SwingUtilities.invokeLater(() -> { // <---- this bit stops the invokeAndWait() command for loading panel
-            try {
-                UIManager.setLookAndFeel(new FlatDarkLaf());
-                createAndShowGUI();
-            } catch (Exception ex) {
-                ex.printStackTrace();
-                System.exit(1);
-            }
-       // });
+        // javax.swing.SwingUtilities.invokeLater(() -> { // <---- this bit stops the invokeAndWait() command for loading panel
+        try {
+            UIManager.setLookAndFeel(new FlatDarkLaf());
+            createAndShowGUI();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            System.exit(1);
+        }
+        // });
     }
 
     public static void setLocale(String myLang) {
