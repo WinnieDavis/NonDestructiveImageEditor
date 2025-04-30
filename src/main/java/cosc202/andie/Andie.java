@@ -17,6 +17,8 @@ import java.util.ArrayList;
 import java.util.Locale;
 import java.util.Map;
 import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.imageio.*;
 import javax.swing.border.EmptyBorder;
 
@@ -41,7 +43,6 @@ import javax.swing.border.EmptyBorder;
  */
 public class Andie {
 
-
     // The main content area is an ImagePanel
     public static BufferedImage previewImageForPresets = null;
 
@@ -53,13 +54,13 @@ public class Andie {
     private static Locale choiceLocale = Locale.getDefault();
     public static JPanel putImagePanelOn = new JPanel();
     private static ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
-    
+
     private static transient JFrame frame;
     private static transient JFrame loadFrame = new JFrame();
-    public static  transient JPanel presetPanelMiniIms = new JPanel(); // to refresh late
-    public static transient  JPanel presetPanelWrapper = new JPanel();
+    public static transient JPanel presetPanelMiniIms = new JPanel(); // to refresh late
+    public static transient JPanel presetPanelWrapper = new JPanel();
     public static transient JLabel noPresetsLabel = new JLabel("");
-    public static  transient MacroOrganiser presetOrganiser = new MacroOrganiser();
+    public static transient MacroOrganiser presetOrganiser = new MacroOrganiser();
 
     public static JPanel getMiniPanel() {
         return presetPanelMiniIms;
@@ -93,47 +94,28 @@ public class Andie {
         if (frame != null) {
             frame.dispose();
         }
+
+       SwingUtilities.invokeAndWait(() -> {
+            try {
+                LoadingScreen.showLoadingScreen();
+            } catch (InterruptedException ex) {
+                Logger.getLogger(Andie.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        });
+       Thread.sleep(1000);
+        
         frame = new JFrame("ANDIE");
-        //showLoadScreen("/Users/winnie/Downloads/Image.png");
-        SwingUtilities.invokeLater(LoadingScreen::showLoadingScreen);
+
         setUpDatabase();
         addIcon();
         biuldPanelForMainImage();
         biuldMenuBar();
         biuldToolBar();
 
-    }
-    
-    public static void showLoadScreen(String gifPath) {
-    JPanel loadPanel =  new JPanel();
-    Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
-    int width = (int) screen.getWidth();
-    int height = (int) screen.getHeight();
-    loadPanel.setPreferredSize(screen);
-    loadPanel.setBackground(Color.BLUE);
-    loadPanel.setLayout(new BorderLayout());
- 
- 
-    ImageIcon loadingIcon = new ImageIcon(gifPath);
-    JLabel loadingLabel = new JLabel(loadingIcon);
-    loadingLabel.setHorizontalAlignment(JLabel.CENTER);
-    loadingLabel.setVerticalAlignment(JLabel.CENTER);
-    loadPanel.add(loadingLabel, BorderLayout.CENTER);
-    
-    loadFrame.setPreferredSize(screen);
-    loadFrame.getDefaultCloseOperation();
-    loadFrame.pack();
-    loadFrame.add(loadPanel);
-    loadFrame.revalidate();
-    loadFrame.repaint();
-    loadFrame.setVisible(true);
-    
- new javax.swing.Timer(10000, e -> {
-        loadFrame.setVisible(false);
-        loadFrame.dispose();
+        frame.pack();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
 
-       loadFrame.setVisible(false);  // <- load the image, show main UI, etc.
-    }).start();
     }
 
     public static void setUpDatabase() throws SQLException {
@@ -349,93 +331,90 @@ public class Andie {
     }
 
     public static void refreshPresetThumbnails(JPanel presetPanelMiniIms) {
-    presetPanelMiniIms.removeAll();
+        presetPanelMiniIms.removeAll();
 
-    try {
+        try {
 
-        presetOrganiser.loadAllMacrosFromFolder(new File("presets"));
+            presetOrganiser.loadAllMacrosFromFolder(new File("presets"));
 
-      BufferedImage baseForPreview = EditableImage.deepCopy(imagePanel.getImage().getCurrentImage());
+            BufferedImage baseForPreview = EditableImage.deepCopy(imagePanel.getImage().getCurrentImage());
 
+            if (baseForPreview == null) {
+                System.err.println("No current image to generate presets from.");
+                JLabel msg = new JLabel("Open image to view presets");
+                msg.setForeground(Color.WHITE);
+                msg.setAlignmentX(Component.CENTER_ALIGNMENT);
+                presetPanelMiniIms.add(msg);
+                presetPanelMiniIms.revalidate();
+                presetPanelMiniIms.repaint();
+                return;
+            }
 
-        if (baseForPreview == null) {
-            System.err.println("No current image to generate presets from.");
-            JLabel msg = new JLabel("Open image to view presets");
-            msg.setForeground(Color.WHITE);
-            msg.setAlignmentX(Component.CENTER_ALIGNMENT);
-            presetPanelMiniIms.add(msg);
+            Map<String, ImageIcon> previews = presetOrganiser.makePresetPreviews(baseForPreview);
+            System.out.println("Loaded " + previews.size() + " presets.");
+
+            if (previews.isEmpty()) {
+                noPresetsLabel = new JLabel("No Presets Saved");
+                noPresetsLabel.setForeground(Color.WHITE);
+                noPresetsLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+                presetPanelMiniIms.add(noPresetsLabel);
+            } else {
+                for (Map.Entry<String, ImageIcon> entry : previews.entrySet()) {
+                    String name = entry.getKey();
+                    ImageIcon icon = entry.getValue();
+
+                    JPanel previewPanel = new JPanel();
+                    previewPanel.setLayout(new BoxLayout(previewPanel, BoxLayout.Y_AXIS));
+                    previewPanel.setOpaque(false);
+                    previewPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+
+                    JLabel iconLabel = new JLabel(icon);
+                    iconLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+                    JLabel nameLabel = new JLabel(name);
+                    nameLabel.setForeground(Color.WHITE);
+                    nameLabel.setFont(new Font("Arial", Font.PLAIN, 12));
+                    nameLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+                    nameLabel.setBorder(BorderFactory.createEmptyBorder(4, 5, 2, 5));
+
+                    iconLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+                    iconLabel.addMouseListener(new java.awt.event.MouseAdapter() {
+
+                        @Override
+                        public void mouseClicked(java.awt.event.MouseEvent evt) {
+                            for (Macro macro : presetOrganiser.getMacroList()) {
+                                if (macro.getName() != null && macro.getName().equals(name)) {
+                                    BufferedImage original = imagePanel.getImage().getCurrentImage();
+                                    BufferedImage result = macro.applyAll(original);
+
+                                    if (result != null) {
+                                        imagePanel.getImage().setCurrentImage(result);
+                                        imagePanel.repaint();
+                                        // DO NOT refresh thumbnails here
+                                    } else {
+                                        System.err.println("Macro application failed for: " + macro.getName());
+                                    }
+                                    break;
+                                }
+                            }
+                            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+                        }
+
+                    });
+
+                    previewPanel.add(iconLabel);
+                    previewPanel.add(nameLabel);
+                    presetPanelMiniIms.add(previewPanel);
+                }
+            }
+
             presetPanelMiniIms.revalidate();
             presetPanelMiniIms.repaint();
-            return;
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
         }
-        
-        
-        Map<String, ImageIcon> previews = presetOrganiser.makePresetPreviews(baseForPreview);
-        System.out.println("Loaded " + previews.size() + " presets.");
-
-        if (previews.isEmpty()) {
-            noPresetsLabel = new JLabel("No Presets Saved");
-            noPresetsLabel.setForeground(Color.WHITE);
-            noPresetsLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-            presetPanelMiniIms.add(noPresetsLabel);
-        } else {
-            for (Map.Entry<String, ImageIcon> entry : previews.entrySet()) {
-                String name = entry.getKey();
-                ImageIcon icon = entry.getValue();
-
-                JPanel previewPanel = new JPanel();
-                previewPanel.setLayout(new BoxLayout(previewPanel, BoxLayout.Y_AXIS));
-                previewPanel.setOpaque(false);
-                previewPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
-
-                JLabel iconLabel = new JLabel(icon);
-                iconLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-                JLabel nameLabel = new JLabel(name);
-                nameLabel.setForeground(Color.WHITE);
-                nameLabel.setFont(new Font("Arial", Font.PLAIN, 12));
-                nameLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-                nameLabel.setBorder(BorderFactory.createEmptyBorder(4, 5, 2, 5));
-
-                iconLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-                iconLabel.addMouseListener(new java.awt.event.MouseAdapter() {
-                    
-                    @Override
-                    public void mouseClicked(java.awt.event.MouseEvent evt) {
-                        for (Macro macro : presetOrganiser.getMacroList()) {
-                            if (macro.getName() != null && macro.getName().equals(name)) {
-                                BufferedImage original = imagePanel.getImage().getCurrentImage();
-                                BufferedImage result = macro.applyAll(original);
-
-                                if (result != null) {
-                                    imagePanel.getImage().setCurrentImage(result);
-                                    imagePanel.repaint();
-                                    // DO NOT refresh thumbnails here
-                                } else {
-                                    System.err.println("Macro application failed for: " + macro.getName());
-                                }
-                                break;
-                            }
-                        }
-                         Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
-                    }
-                   
-                });
-
-                previewPanel.add(iconLabel);
-                previewPanel.add(nameLabel);
-                presetPanelMiniIms.add(previewPanel);
-            }
-        }
-
-        presetPanelMiniIms.revalidate();
-        presetPanelMiniIms.repaint();
-
-    } catch (Exception ex) {
-        ex.printStackTrace();
     }
-}
-
 
     /**
      * <p>
@@ -452,8 +431,9 @@ public class Andie {
      * @see #createAndShowGUI()
      */
     public static void main(String[] args) throws Exception {
+        
 
-        javax.swing.SwingUtilities.invokeLater(() -> {
+       // javax.swing.SwingUtilities.invokeLater(() -> { // <---- this bit stops the invokeAndWait() command for loading panel
             try {
                 UIManager.setLookAndFeel(new FlatDarkLaf());
                 createAndShowGUI();
@@ -461,7 +441,7 @@ public class Andie {
                 ex.printStackTrace();
                 System.exit(1);
             }
-        });
+       // });
     }
 
     public static void setLocale(String myLang) {
