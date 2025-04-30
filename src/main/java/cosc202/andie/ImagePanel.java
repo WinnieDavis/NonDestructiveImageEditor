@@ -63,41 +63,6 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
         scale = 1.0;
         addMouseWheelListener(this);
   
-        
-           
-
-        addMouseListener(new MouseAdapter(){
-            @Override
-            public void mousePressed(MouseEvent e) {
-       
-                isShowingOriginal = true;
-                System.out.println("Pressed");
-                repaint();
-                
-            }
-
-            @Override
-            public void mouseReleased(MouseEvent e) {
-    
-                isShowingOriginal = false;
-                repaint();
-                
-            }
-
-//        @Override
-//    public void mouseEntered(MouseEvent e) {
-//        // Optional: activate on hover too
-//        isShowingOriginal = true;
-//        System.out.println("Pressed");
-//        repaint();
-//    }
-//
-//    @Override
-//    public void mouseExited(MouseEvent e) {
-//        isShowingOriginal = false;
-//        repaint();
-//    }
-    });
     }
 
     /**
@@ -136,6 +101,7 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
         return imageDimensions;
     }
 
+    @Override
     public void mouseWheelMoved(MouseWheelEvent e) {
         int amountMoved = e.getWheelRotation();
         if (e.isControlDown()  ) {
