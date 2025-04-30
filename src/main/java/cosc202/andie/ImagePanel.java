@@ -1,6 +1,8 @@
 package cosc202.andie;
 
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
 import java.awt.event.MouseWheelListener;
 import java.awt.image.BufferedImage;
@@ -30,6 +32,7 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
      * The image to display in the ImagePanel.
      */
     private EditableImage image;
+    private boolean isShowingOriginal = false;
 
     /**
      * <p>
@@ -58,6 +61,37 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
         image = new EditableImage();
         scale = 1.0;
         addMouseWheelListener(this);
+        
+           
+
+        addMouseListener(new MouseAdapter(){
+            @Override
+            public void mousePressed(MouseEvent e) {
+                isShowingOriginal = true;
+                System.out.println("Pressed");
+                repaint();
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+                isShowingOriginal = false;
+                repaint();
+            }
+
+//        @Override
+//    public void mouseEntered(MouseEvent e) {
+//        // Optional: activate on hover too
+//        isShowingOriginal = true;
+//        System.out.println("Pressed");
+//        repaint();
+//    }
+//
+//    @Override
+//    public void mouseExited(MouseEvent e) {
+//        isShowingOriginal = false;
+//        repaint();
+//    }
+    });
     }
 
     /**
@@ -71,6 +105,7 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
     public EditableImage getImage() {
         return image;
     }
+    
 
     /**
      * <p>
@@ -174,6 +209,7 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
   
     BufferedImage originalImage = image.getCurrentImage();
     
+    
     if (originalImage != null && originalImage.getWidth() > 0 && originalImage.getHeight() > 0) {
         int imageWidth = originalImage.getWidth();
         int imageHeight = originalImage.getHeight();
@@ -218,8 +254,19 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
         int y = (panelHeight - imgHeight) / 2;
 
         g2.scale(scale, scale);
+        if(isShowingOriginal == true){
+
+        g2.drawImage(image.getOriginalImage(), null, (int)(x / scale), (int)(y / scale));
+    }else{
          g2.drawImage(image.getCurrentImage(), null, (int)(x / scale), (int)(y / scale));
-        g2.dispose();
+     
         }
+           g2.dispose();
     }
+    }
+
+    
+    
 }
+
+

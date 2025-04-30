@@ -123,6 +123,8 @@ public class EditActions {
             target.getImage().undo();
             target.repaint();
             target.getParent().revalidate();
+             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+             
         }
     }
 
@@ -167,6 +169,7 @@ public class EditActions {
             target.getImage().redo();
             target.repaint();
             target.getParent().revalidate();
+             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
 
@@ -186,6 +189,7 @@ public class EditActions {
         ResizeAction(String name, double scale) {
             super(name, null, null, null);
             this.scale = scale;
+            
         }
 
         /**
@@ -197,6 +201,7 @@ public class EditActions {
             target.getImage().resize(scale);
             target.repaint();
             target.getParent().revalidate();
+             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
 
         }
 
@@ -218,6 +223,7 @@ public class EditActions {
         RotateAction(String name, int angle) {
             super(name, null, "Rotate " + angle + "º", null);
             this.angle = angle;
+            
         }
 
         /**
@@ -228,6 +234,7 @@ public class EditActions {
             target.getImage().rotate(angle);
             target.repaint();
             target.getParent().revalidate();
+             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
 
@@ -258,6 +265,7 @@ public class EditActions {
             target.getImage().flip(horizontal);
             target.repaint();
             target.getParent().revalidate();
+             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
 }

@@ -12,6 +12,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.*;
 
+
 /**
  * <p>
  * Actions provided by the File menu.
@@ -168,6 +169,7 @@ public class FileActions {
             target.revalidate();
             target.repaint();
             Andie.putImagePanelOn.setVisible(true);
+Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
 
         /**

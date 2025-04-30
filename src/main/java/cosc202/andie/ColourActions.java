@@ -1,12 +1,16 @@
 package cosc202.andie;
 
-import static cosc202.andie.ImageAction.target;
+import static cosc202.andie.Andie.imagePanel;
+import static cosc202.andie.Andie.presetPanelMiniIms;
+import static cosc202.andie.Andie.refreshPresetThumbnails;
+import cosc202.andie.MacroAction;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.util.*;
 import java.awt.event.*;
+import java.awt.image.BufferedImage;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.text.StyleConstants;
@@ -53,7 +57,7 @@ public class ColourActions {
         colorActions = new ArrayList<>();
         colorActions.add(new ColourChanelCyclingAction(bundle.getString("RGB"), null, bundle.getString("RGB"), KeyEvent.VK_2));
         colorActions.add(new ColourChanelCyclingAction(bundle.getString("GBR"), null, bundle.getString("GBR"), KeyEvent.VK_3));
-        colorActions.add(new ColourChanelCyclingAction(bundle.getString("BRG"), null, bundle.getString("GBR"), KeyEvent.VK_4));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("BRG"), null, bundle.getString("BRG"), KeyEvent.VK_4));
         colorActions.add(new ColourChanelCyclingAction(bundle.getString("RBG"), null, bundle.getString("RBG"), KeyEvent.VK_5));
         colorActions.add(new ColourChanelCyclingAction(bundle.getString("GRB"), null, bundle.getString("GRB"), KeyEvent.VK_6));
         colorActions.add(new ColourChanelCyclingAction(bundle.getString("BGR"), null, bundle.getString("BGR"), KeyEvent.VK_7));
@@ -95,7 +99,7 @@ public class ColourActions {
 
         return fileMenu;
     }
-
+    
     /**
      * <p>
      * Action to convert an image to greyscale.
@@ -137,11 +141,17 @@ public class ColourActions {
             target.getImage().apply(new ConvertToGrey());
             target.repaint();
             target.getParent().revalidate();//revalidate?
+            
+          if (Andie.isRecording && Andie.currentMacro != null) {
+                        Andie.currentMacro.addAction(new ConvertToGreyMacroAction());
+                    }  
+
+Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
 
     }
 
-    public class ColourChanelCyclingAction extends ImageAction {
+    public class ColourChanelCyclingAction extends ImageAction{
 
         private String name;
 
@@ -157,36 +167,61 @@ public class ColourActions {
         @Override
         public void actionPerformed(ActionEvent e) {
   
-    if (name.equals("BGR")) {
-        target.getImage().apply(new ColourChanelCycling("BGR"));
-        target.repaint();
-        target.getParent().revalidate();
+            switch (name) {
+                case "BGR":
+                    target.getImage().apply(new ColourChanelCycling("BGR"));
+                    target.repaint();
+                    target.getParent().revalidate();
+                    if (Andie.isRecording && Andie.currentMacro != null) {
+                        Andie.currentMacro.addAction(new ColourChanelCyclingMacroAction(name));
+                    }           break;
+                case "GRB":
+                    target.getImage().apply(new ColourChanelCycling("GRB"));
+                    target.repaint();
+                    target.getParent().revalidate();
+                    if (Andie.isRecording && Andie.currentMacro != null) {
+                        Andie.currentMacro.addAction(new ColourChanelCyclingMacroAction(name));
+                    }  
+                    break;
 
-            } else if (name.equals("GRB")) {
-                target.getImage().apply(new ColourChanelCycling("GRB"));
-                target.repaint();
-                target.getParent().revalidate();
-            } else if (name.equals("BRG")) {
-                target.getImage().apply(new ColourChanelCycling("BRG"));
-                target.repaint();
-                target.getParent().revalidate();
-            } else if (name.equals("RBG")) {
-                target.getImage().apply(new ColourChanelCycling("RBG"));
-                target.repaint();
-                target.getParent().revalidate();
-            } else if (name.equals("GBR")) {
-                target.getImage().apply(new ColourChanelCycling("GBR"));
-                target.repaint();
-                target.getParent().revalidate();
-            } else if (name.equals("RGB")) {
-                target.getImage().apply(new ColourChanelCycling("RGB"));
-                target.repaint();
-                target.getParent().revalidate();
+                case "RBG":
+                    target.getImage().apply(new ColourChanelCycling("RBG"));
+                    target.repaint();
+                    target.getParent().revalidate();
+                    if (Andie.isRecording && Andie.currentMacro != null) {
+                        Andie.currentMacro.addAction(new ColourChanelCyclingMacroAction(name));
+                    }  
+                    break;
+                                    case "BRG":
+                    target.getImage().apply(new ColourChanelCycling("BRG"));
+                    target.repaint();
+                    target.getParent().revalidate();
+                    if (Andie.isRecording && Andie.currentMacro != null) {
+                        Andie.currentMacro.addAction(new ColourChanelCyclingMacroAction(name));
+                    }  
+                    break;
+                case "GBR":
+                    target.getImage().apply(new ColourChanelCycling("GBR"));
+                    target.repaint();
+                    target.getParent().revalidate();
+                    if (Andie.isRecording && Andie.currentMacro != null) {
+                        Andie.currentMacro.addAction(new ColourChanelCyclingMacroAction(name));
+                    }  
+                    break;
+                case "RGB":
+                    target.getImage().apply(new ColourChanelCycling("RGB")); 
+                    target.repaint();
+                    target.getParent().revalidate();
+                    if (Andie.isRecording && Andie.currentMacro != null) {
+                        Andie.currentMacro.addAction(new ColourChanelCyclingMacroAction(name));
+                    }  
+                    break;
+                default:
+                    break;
+            }
 
-    } 
-
- 
-}
+Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+    }
  }
 public class ColourInversionAction extends ImageAction{
     public ColourInversionAction(String name, ImageIcon icon, String desc, Integer mnemonic){
@@ -200,6 +235,13 @@ public class ColourInversionAction extends ImageAction{
             target.getImage().apply(new Image_Inversion());
             target.repaint();
             target.getParent().revalidate();
+            
+            if (Andie.isRecording && Andie.currentMacro != null) {
+                Andie.currentMacro.addAction(new ColourInversionMacroAction());
+            }
+ 
+
+Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
     }  
 }
      

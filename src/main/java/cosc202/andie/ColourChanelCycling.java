@@ -59,21 +59,22 @@ public class ColourChanelCycling implements ImageOperation, java.io.Serializable
                 if(argbRequest.equals("GRB")) { // swaps Red and Green//
                     newPixel = (a << 24) | (g << 16) | (r << 8) | (b);
                 }else if(argbRequest.equals("BRG")) { // swaps Blue and Red//
-                    newPixel = (a << 24) | (g) |(r << 8) | (b << 16);
+                    newPixel = (a << 24) | (b << 16) | (r << 8) | (g);
                 }else if(argbRequest.equals("RBG")) { // swaps Blue and Green//
-                    newPixel = (a << 24)| (g) | (r << 16) | (b << 8);
+                    newPixel = (a << 24)| (r << 16) | (b << 8)| (g) ;
                 }else if(argbRequest.equals("BGR")) { // fully swaps All
-                   newPixel = (a << 24) | (g << 8) | (r) | (b << 16);
+                   newPixel = (a << 24) | (b << 16)| (g << 8) |(r) ;
                 }else if(argbRequest.equals("GBR")) {  //Red to Blue Green to Red Blue to Green
-                   newPixel = (a << 24) | (g << 16) |(r) | (b << 8);
+                   newPixel = (a << 24) | (g << 16 ) | (b << 8) |(r) ;
                 }else if(argbRequest.equals("RGB")) {  //Red to Blue Green to Red Blue to Green
-                   newPixel = (a << 24) | (g << 8) |(r<<16) | (b);
+                   newPixel = (a << 24) |(r<<16) |(g << 8) | (b);
                 }
                 
                 input2.setRGB(x, y, newPixel);
             }
         }
-
+        
         return input2;
+        
     }
 }
