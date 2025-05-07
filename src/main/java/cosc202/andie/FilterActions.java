@@ -6,7 +6,6 @@ import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
 
-
 /**
  * <p>
  * Actions provided by the Filter menu.
@@ -46,6 +45,8 @@ public class FilterActions {
         actions.add(new SharpenFilterAction(bundle.getString("Sharpen filter"), null, bundle.getString("Apply a sharpen filter"), KeyEvent.VK_S));
         actions.add(new GaussianBlurAction(bundle.getString("Gaussian blur"), null, bundle.getString("Apply a Gaussian blue"), KeyEvent.VK_B));
         actions.add(new MedianFilterAction(bundle.getString("Median Filter"), null, bundle.getString("Apply a Median Filter"), KeyEvent.VK_F));
+        actions.add(new RandomScatteringAction("Random Scattering", null, ("Apply a Random Scattering"), KeyEvent.VK_J));
+
     }
 
     /**
@@ -137,7 +138,7 @@ public class FilterActions {
                 Andie.currentMacro.addAction(new MeanFilterMacroAction_1(radius));
             }
             //Andie.allwaysOnMacro.addAction(new MeanFilterMacroAction_1(radius));
-             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
 
@@ -205,7 +206,7 @@ public class FilterActions {
                 Andie.currentMacro.addAction(new MedianFilterMacroAction(radius));
             }
             //Andie.allwaysOnMacro.addAction(new MedianFilterMacroAction(radius));
-             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
 
@@ -241,7 +242,7 @@ public class FilterActions {
                 Andie.currentMacro.addAction(new GaussianBlurMacroAction(radius));
             }
             //Andie.allwaysOnMacro.addAction(new GaussianBlurMacroAction(radius));
-             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
 
@@ -268,8 +269,37 @@ public class FilterActions {
                 Andie.currentMacro.addAction(new SharpenFilterMacroAction());
             }
             //Andie.allwaysOnMacro.addAction(new SharpenFilterMacroAction());
-             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
 
+    }
+
+    /**
+     * UI Action to apply random scattering with user-specified radius.
+     */
+    public class RandomScatteringAction extends ImageAction {
+
+        public RandomScatteringAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            try {
+                String input = JOptionPane.showInputDialog(null, "Enter scatter radius (e.g., 5):", "Random Scattering", JOptionPane.QUESTION_MESSAGE);
+                if (input != null) {
+                    int radius = Integer.parseInt(input);
+                    if (radius >= 0) {
+                        target.getImage().apply(new RandomScattering(radius));
+                        target.repaint();
+                        target.getParent().revalidate();
+                    } else {
+                        JOptionPane.showMessageDialog(null, "Radius must be non-negative.");
+                    }
+                }
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(null, "Invalid radius input.");
+            }
+        }
     }
 }
