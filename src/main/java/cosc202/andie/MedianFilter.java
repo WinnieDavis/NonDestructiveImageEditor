@@ -22,6 +22,15 @@ import java.util.Collections;
 public class MedianFilter implements ImageOperation, java.io.Serializable {
 
     private int radius;
+    private float offset;
+    
+    public MedianFilter(){
+        this.offset = 0;
+        this.radius = 0;
+    }
+    public MedianFilter(float offset) {
+     this.offset = offset;
+    }
 
     /**
      *
@@ -30,13 +39,7 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
         this.radius = radius;
     }
 
-    /**
-     */
-    @SuppressWarnings("unused")
-    MedianFilter() {
-        this(1);
-    }
-
+   
     
      /**
      * applies filter
@@ -65,7 +68,9 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
 
                         int neighbouringWidthLocation = width + skipWidth;
                         int neighbouringHeightLocation = height + skipHeight;
-
+                        
+                        
+                        //Extend Already implemented 
                         //make sure that a pixlel eg.far riiight wont go outside the image 
                         if ((neighbouringWidthLocation >= 0 && neighbouringWidthLocation < input.getWidth()) && (neighbouringHeightLocation >= 0 && neighbouringHeightLocation < input.getHeight())) {
                             int argb = input.getRGB(neighbouringWidthLocation, neighbouringHeightLocation); //for that pixel (ajusted via the neighbouring location value)
@@ -97,8 +102,13 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
                 int medianR = redValues[medianIndex];
                 int medianG = greenValues[medianIndex];
                 int medianB = blueValues[medianIndex];
+                
+                int goodA =  Math.max(0, Math.min(255, (int) (medianA + offset)));
+                int goodR =  Math.max(0, Math.min(255, (int) (medianR + offset)));
+                int goodG =  Math.max(0, Math.min(255, (int) (medianG + offset)));
+                int goodB =  Math.max(0, Math.min(255, (int) (medianB + offset)));
 
-                int newPixel = (medianA << 24) | (medianR << 16) | (medianG << 8) | (medianB);
+                int newPixel = (goodA << 24) | (goodR << 16) | (goodG << 8) | (goodB);
 
                 output.setRGB(width, height, newPixel);
 
