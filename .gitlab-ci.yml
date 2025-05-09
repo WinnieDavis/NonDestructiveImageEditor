@@ -60,7 +60,7 @@ pages:  # publish Javadoc website
     #javadoc -d docs $(find src/main -name '*.java') - line not working with dradle dependancy!
     - mkdir public
     - echo 'test' > public/test.txt
-    - mv docs public/
+    - mv build/docs/javadoc public/docs
     - ls -R public | head
     - echo 'first ten public/ files listed'
   artifacts:
