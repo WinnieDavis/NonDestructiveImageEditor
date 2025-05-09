@@ -12,6 +12,7 @@ import java.awt.event.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.*;
+import static javax.swing.Action.SHORT_DESCRIPTION;
 
 /**
  * <p>
@@ -41,7 +42,7 @@ public class FileActions {
     protected ArrayList<Action> actions;
     private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
     private String [] iconArray = {"/Icons/open.png", "/Icons/save.png", "/Icons/copy.png", "/Icons/export.png", "/Icons/cross.png", "/Icons/lang.png"};
-
+    private String [] descArray = {"Open file", "Save file", "Save a copy", "Export the image", "Exit the program", "Choose the Language"};
 
     /**
      * <p>
@@ -115,7 +116,7 @@ public class FileActions {
                     System.err.println("Cannot add icon for button: " + menuItem.getText());
                 }
                 menuButton.setText("");
-
+                menuButton.setToolTipText(descArray[i]);
                 fileMenuPanel.add(menuButton);
             }
         }
