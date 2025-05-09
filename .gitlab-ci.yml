@@ -55,7 +55,8 @@ pages:  # publish Javadoc website
   stage: build
   script:
     - set +o pipefail
-    - javadoc -d docs $(find src/main -name '*.java')
+    - ./gradlew javadoc
+    #javadoc -d docs $(find src/main -name '*.java') - line not working with dradle dependancy!
     - mkdir public
     - echo 'test' > public/test.txt
     - mv docs public/
