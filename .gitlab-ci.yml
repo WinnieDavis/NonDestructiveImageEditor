@@ -54,7 +54,7 @@ pages:  # publish Javadoc website
   image: gradle:8-jdk17-alpine
   stage: build
   script:
-    #- set +o pipefail
+    - set +o pipefail
     - chmod +x ./gradlew 
     - ./gradlew javadoc
     #javadoc -d docs $(find src/main -name '*.java') - line not working with dradle dependancy!
