@@ -45,8 +45,10 @@ public class PresetActions {
     public PresetActions() {
         actions = new ArrayList<>();
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
-        actions.add(new ApplyMacroAction("Load Preset", null, "Loads a preset", KeyEvent.VK_M));
-        actions.add(new SaveMacroAction("Save current As Preset", null, "Saves the current edits as a preset", KeyEvent.VK_M, Andie.currentMacro));
+        actions.add(new ApplyMacroAction("Load Preset", null, "Loads a preset", KeyEvent.VK_L));
+        actions.add(new RecordMacroAction("Record Macro", null, "records a applied edits", KeyEvent.VK_U));
+        actions.add(new StopRecordMacroAction("End Macro Recording", null, "ends macro recording and saves", KeyEvent.VK_N));
+        //actions.add(new SaveMacroAction("Save current As Preset", null, "Saves the current edits as a preset", KeyEvent.VK_M, Andie.currentMacro));
 
     }
 
@@ -71,18 +73,114 @@ public class PresetActions {
             }
             fileMenu.add(menuItem);
         }
+        return fileMenu;
+    }
 
-        //----------start record button----------
-        JMenuItem startRecording = new JMenuItem("Start Recording");
-        startRecording.addActionListener(e -> {
+     public class ApplyMacroAction extends ImageAction {
+
+        ApplyMacroAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            JFileChooser chooser = new JFileChooser(new File("presets/"));
+            chooser.setDialogTitle("Load Preset");
+            chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Macro Presets (*.ops)", "ops"));
+
+            int result = chooser.showOpenDialog(null);
+            if (result == JFileChooser.APPROVE_OPTION) {
+                File chosenFile = chooser.getSelectedFile();
+                String name = chosenFile.getName();
+
+                File presetFile = new File("presets", name); // Force loading from presets folder
+                Macro loadedMacro = Macro.loadFromFile(presetFile);
+
+                if (loadedMacro != null) {
+                    BufferedImage image = target.getImage().getCurrentImage();
+                    BufferedImage resultImage = loadedMacro.applyAll(image);
+                    target.getImage().setCurrentImage(resultImage);
+
+                    target.repaint();
+                    target.getParent().revalidate();
+                } else {
+                    JOptionPane.showMessageDialog(null, "Failed to load macro.");
+                }
+            }
+        }
+    }
+
+
+    public class SaveMacroAction extends ImageAction {
+
+        private Macro macroToSave;
+
+        SaveMacroAction(String name, ImageIcon icon, String desc, Integer mnemonic, Macro macroToSave) {
+            super(name, icon, desc, mnemonic);
+            this.macroToSave = macroToSave;
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            if (macroToSave == null) {
+                JOptionPane.showMessageDialog(null,
+                        "There is no recorded macro to save.\nPlease record some edits first.",
+                        "Nothing to Save",
+                        JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            JFileChooser chooser = new JFileChooser(new File("presets/"));
+            chooser.setDialogTitle("Save Preset");
+            chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Macro Presets (*.ops)", "ops"));
+
+            int result = chooser.showSaveDialog(null);
+
+            if (result == JFileChooser.APPROVE_OPTION) {
+                String name = chooser.getSelectedFile().getName();
+
+                if (!name.toLowerCase().endsWith(".ops")) {
+                    name += ".ops";
+                }
+
+                File presetFile = new File("presets/", name);
+
+                // Get current image from target
+                BufferedImage currentImage = target.getImage().getCurrentImage();
+
+                macroToSave.saveToFile(presetFile);
+
+                JOptionPane.showMessageDialog(null, "Macro saved successfully!");
+                Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+            }
+        }
+    }
+
+    public class RecordMacroAction extends ImageAction {
+
+
+        RecordMacroAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+
             Andie.currentMacro = new Macro();   // Start a new macro
             Andie.isRecording = true;
             JOptionPane.showMessageDialog(null, "Macro recording started.");
-        });
 
-        //------------stop record button---------------
-        JMenuItem stopRecording = new JMenuItem("Stop and Save Macro");
-        stopRecording.addActionListener(e -> {
+        }
+    }
+    
+      public class StopRecordMacroAction extends ImageAction {
+
+
+        StopRecordMacroAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
             
             if (Andie.isRecording == false) {
                 JOptionPane.showMessageDialog(null, "Warning, you have not started recording yet", "Macro Save Error", JOptionPane.WARNING_MESSAGE);
@@ -117,89 +215,10 @@ public class PresetActions {
               Andie.isRecording = false;   
             }
              Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
-        });
-        fileMenu.add(startRecording);
-        fileMenu.add(stopRecording);
 
-        return fileMenu;
-    }
 
-    public class ApplyMacroAction extends ImageAction {
-
-        ApplyMacroAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
-            super(name, icon, desc, mnemonic);
-        }
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            JFileChooser chooser = new JFileChooser(new File("presets/"));
-            chooser.setDialogTitle("Load Preset");
-            chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Macro Presets (*.ops)", "ops"));
-
-            int result = chooser.showOpenDialog(null);
-            if (result == JFileChooser.APPROVE_OPTION) {
-                File chosenFile = chooser.getSelectedFile();
-                String name = chosenFile.getName();
-
-                File presetFile = new File("presets", name); // Force loading from presets folder
-                Macro loadedMacro = Macro.loadFromFile(presetFile);
-
-                if (loadedMacro != null) {
-                    BufferedImage image = target.getImage().getCurrentImage();
-                    BufferedImage resultImage = loadedMacro.applyAll(image);
-                    target.getImage().setCurrentImage(resultImage);
-
-                    target.repaint();
-                    target.getParent().revalidate();
-                } else {
-                    JOptionPane.showMessageDialog(null, "Failed to load macro.");
-                }
-            }
         }
     }
 
-    public class SaveMacroAction extends ImageAction {
 
-        private Macro macroToSave;
-
-        SaveMacroAction(String name, ImageIcon icon, String desc, Integer mnemonic, Macro macroToSave) {
-            super(name, icon, desc, mnemonic);
-            this.macroToSave = macroToSave;
-        }
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            if (macroToSave == null) {
-                JOptionPane.showMessageDialog(null,
-                        "There is no recorded macro to save.\nPlease record some edits first.",
-                        "Nothing to Save",
-                        JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-            JFileChooser chooser = new JFileChooser(new File("presets/"));
-            chooser.setDialogTitle("Save Preset");
-            chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Macro Presets (*.ops)", "ops"));
-
-            int result = chooser.showSaveDialog(null);
-
-            if (result == JFileChooser.APPROVE_OPTION) {
-                String name = chooser.getSelectedFile().getName();
-
-                if (!name.toLowerCase().endsWith(".ops")) {
-                    name += ".ops";
-                }
-
-                File presetFile = new File("presets", name);
-
-        // Get current image from target
-        BufferedImage currentImage = target.getImage().getCurrentImage();
-       
-
-        macroToSave.saveToFile(presetFile);
-
-        JOptionPane.showMessageDialog(null, "Macro saved successfully!");
-        Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
-            }
-        }
-    }
 }
