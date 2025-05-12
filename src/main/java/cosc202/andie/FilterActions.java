@@ -2,6 +2,7 @@ package cosc202.andie;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.GridLayout;
 import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
@@ -46,6 +47,7 @@ public class FilterActions {
         actions.add(new SharpenFilterAction(bundle.getString("Sharpen filter"), null, bundle.getString("Apply a sharpen filter"), KeyEvent.VK_S));
         actions.add(new GaussianBlurAction(bundle.getString("Gaussian blur"), null, bundle.getString("Apply a Gaussian blue"), KeyEvent.VK_G));
         actions.add(new MedianFilterAction(bundle.getString("Median Filter"), null, bundle.getString("Apply a Median Filter"), KeyEvent.VK_E));
+        actions.add(new BlockAveragingAction(bundle.getString("Block Average"), null, bundle.getString("Apply a Block Average"), KeyEvent.VK_B));
     }
 
     /**
@@ -272,4 +274,60 @@ public class FilterActions {
         }
 
     }
+    
+    public class BlockAveragingAction extends ImageAction {
+
+    /**
+     * Construct a new BlockAveragingAction.
+     * 
+     * @param name The name of the action (e.g. from a ResourceBundle).
+     * @param icon An optional icon for the action.
+     * @param desc A short description of the action.
+     * @param mnemonic A mnemonic key to associate with the action.
+     */
+    BlockAveragingAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+        super(name, icon, desc, mnemonic);
+    }
+
+    /**
+     * Perform the block averaging operation by prompting the user for block size.
+     * 
+     * @param e The triggering event.
+     */
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        JPanel panel = new JPanel(new GridLayout(2, 2));
+        JTextField widthField = new JTextField("5");
+        JTextField heightField = new JTextField("5");
+
+        panel.add(new JLabel("Block Width:"));
+        panel.add(widthField);
+        panel.add(new JLabel("Block Height:"));
+        panel.add(heightField);
+
+        int result = JOptionPane.showConfirmDialog(null, panel,
+                "Enter block size", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+
+        if (result == JOptionPane.OK_OPTION) {
+            try {
+                int width = Integer.parseInt(widthField.getText());
+                int height = Integer.parseInt(heightField.getText());
+
+                if (width > 0 && height > 0) {
+                    BlockAverage op = new BlockAverage(width, height);
+                    target.getImage().apply(op);
+                    target.repaint();
+                    target.getParent().revalidate();
+                } else {
+                    JOptionPane.showMessageDialog(null, "Block size must be greater than 0.");
+                }
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(null, "Please enter valid integers for width and height.");
+            }
+        }
+    }
+
 }
+}
+
+
