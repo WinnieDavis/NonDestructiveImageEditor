@@ -6,7 +6,6 @@ import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
 
-
 /**
  * <p>
  * Actions provided by the Filter menu.
@@ -32,6 +31,8 @@ public class FilterActions {
      * A list of actions for the Filter menu.
      */
     protected ArrayList<Action> actions;
+    protected ArrayList<Action> sorbelFilters;
+    protected ArrayList<Action> embossDirectional;
     private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
 
     /**
@@ -46,6 +47,21 @@ public class FilterActions {
         actions.add(new SharpenFilterAction(bundle.getString("Sharpen filter"), null, bundle.getString("Apply a sharpen filter"), KeyEvent.VK_S));
         actions.add(new GaussianBlurAction(bundle.getString("Gaussian blur"), null, bundle.getString("Apply a Gaussian blue"), KeyEvent.VK_G));
         actions.add(new MedianFilterAction(bundle.getString("Median Filter"), null, bundle.getString("Apply a Median Filter"), KeyEvent.VK_E));
+
+        sorbelFilters = new ArrayList<>();
+        sorbelFilters.add(new SobelFilterAction("Horizontal Sobel", null, "Apply horizontal sobel filter", KeyEvent.VK_H, "Horizontal"));
+        sorbelFilters.add(new SobelFilterAction("Vertical Sobel", null, "Apply a vertial sobel filter", KeyEvent.VK_V, "Vertical"));
+
+        embossDirectional = new ArrayList<>();
+        embossDirectional.add(new EmbossDirectionFilterAction("Left to Right", null, "Embosses left to right", KeyEvent.VK_L, "LeftToRight"));
+        embossDirectional.add(new EmbossDirectionFilterAction("Right to Left", null, "Embosses right to left", KeyEvent.VK_R, "RightToLeft"));
+        embossDirectional.add(new EmbossDirectionFilterAction("Top to Bottom", null, "Embosses top to bottom", KeyEvent.VK_T, "TopToBottom"));
+        embossDirectional.add(new EmbossDirectionFilterAction("Bottom to Top", null, "Embosses bottom to top", KeyEvent.VK_B, "BottomToTop"));
+        embossDirectional.add(new EmbossDirectionFilterAction("Top-Left", null, "Embosses diagonally from top-left", KeyEvent.VK_1, "TopLeft"));
+        embossDirectional.add(new EmbossDirectionFilterAction("Top-Right", null, "Embosses diagonally from top-right", KeyEvent.VK_2, "TopRight"));
+        embossDirectional.add(new EmbossDirectionFilterAction("Bottom-Left", null, "Embosses diagonally from bottom-left", KeyEvent.VK_3, "BottomLeft"));
+        embossDirectional.add(new EmbossDirectionFilterAction("Bottom-Right", null, "Embosses diagonally from bottom-right", KeyEvent.VK_4, "BottomRight"));
+
     }
 
     /**
@@ -69,6 +85,27 @@ public class FilterActions {
             }
             fileMenu.add(menuItem);
         }
+        JMenu sorbelFiltersMenu = new JMenu(("Sobel Filters"));
+        for (Action action : sorbelFilters) {
+            JMenuItem menuItem = new JMenuItem(action);
+            Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
+            if (key != null && key != 0) {  // Only if a valid key is set
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.SHIFT_DOWN_MASK));//
+            }
+            sorbelFiltersMenu.add(menuItem);
+        }
+        fileMenu.add(sorbelFiltersMenu);
+        
+         JMenu EmbossFiltersMenu = new JMenu(("Directional Emboss Filters"));
+        for (Action action : embossDirectional) {
+            JMenuItem menuItem = new JMenuItem(action);
+            Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
+            if (key != null && key != 0) {  // Only if a valid key is set
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.SHIFT_DOWN_MASK));//
+            }
+            EmbossFiltersMenu.add(menuItem);
+        }
+        fileMenu.add(EmbossFiltersMenu);
 
         return fileMenu;
     }
@@ -137,7 +174,7 @@ public class FilterActions {
                 Andie.currentMacro.addAction(new MeanFilterMacroAction_1(radius));
             }
             //Andie.allwaysOnMacro.addAction(new MeanFilterMacroAction_1(radius));
-             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
 
@@ -205,7 +242,7 @@ public class FilterActions {
                 Andie.currentMacro.addAction(new MedianFilterMacroAction(radius));
             }
             //Andie.allwaysOnMacro.addAction(new MedianFilterMacroAction(radius));
-             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
 
@@ -241,7 +278,7 @@ public class FilterActions {
                 Andie.currentMacro.addAction(new GaussianBlurMacroAction(radius));
             }
             //Andie.allwaysOnMacro.addAction(new GaussianBlurMacroAction(radius));
-             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
 
@@ -268,7 +305,67 @@ public class FilterActions {
                 Andie.currentMacro.addAction(new SharpenFilterMacroAction());
             }
             //Andie.allwaysOnMacro.addAction(new SharpenFilterMacroAction());
-             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+        }
+
+    }
+
+    public class SobelFilterAction extends ImageAction {
+
+        private String type;
+
+        /**
+         */
+        SobelFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic, String type) {
+            super(name, icon, desc, mnemonic);
+            this.type = type;
+        }
+
+        /**
+         *
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+
+            target.getImage().apply(new SobelFilter(type));
+            target.repaint();
+            target.getParent().revalidate();
+
+            if (Andie.isRecording && Andie.currentMacro != null) {
+                Andie.currentMacro.addAction(new SobelFilterMacroAction(type));
+            }
+            //Andie.allwaysOnMacro.addAction(new SharpenFilterMacroAction());
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+        }
+
+    }
+
+    public class EmbossDirectionFilterAction extends ImageAction {
+
+        private String type;
+
+        /**
+         */
+        EmbossDirectionFilterAction(String name, ImageIcon icon, String desc, Integer mnemonic, String type) {
+            super(name, icon, desc, mnemonic);
+            this.type = type;
+        }
+
+        /**
+         *
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+
+            target.getImage().apply(new EmbossDirectionFilters(type));
+            target.repaint();
+            target.getParent().revalidate();
+
+            if (Andie.isRecording && Andie.currentMacro != null) {
+                Andie.currentMacro.addAction(new SobelFilterMacroAction(type));
+            }
+            //Andie.allwaysOnMacro.addAction(new SharpenFilterMacroAction());
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
 
     }
