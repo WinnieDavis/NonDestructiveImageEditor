@@ -56,6 +56,10 @@ public class EditActions {
         actions.add(new RotateAction(bundle.getString("Rotate_270 "), 270));
 
         actions.add(new CropAction("Crop"));
+        
+        actions.add(new DrawAction("Draw Rectangle", "rectangle"));
+        actions.add(new DrawAction("Draw Oval", "oval"));
+        actions.add(new DrawAction("Draw Line", "line"));
     }
 
     /**
@@ -268,7 +272,7 @@ public class EditActions {
         CropAction(String name) {
             super(name, null, name, null);
         }
-
+               
         @Override
         public void actionPerformed(ActionEvent e) {
             if (ImageAction.getTarget() != null) {
@@ -290,4 +294,36 @@ public class EditActions {
             }
         }
     }
+    
+public class DrawAction extends ImageAction {
+    private String shape;
+
+    DrawAction(String name, String shape) {
+        super(name, null, name, null);
+        this.shape = shape;
+    }
+
+        @Override
+    public void actionPerformed(ActionEvent e) {
+        ImagePanel panel = (ImagePanel) ImageAction.getTarget();
+
+        Color chosen = JColorChooser.showDialog(null, "Choose colour", Color.RED);
+        if (chosen == null) return; 
+
+        InputMap im = panel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+        ActionMap am = panel.getActionMap();
+        im.put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "cancelDrawMode");
+        am.put("cancelDrawMode", new AbstractAction() {
+            public void actionPerformed(ActionEvent e) {
+                panel.cancelSelection();
+                panel.cancelDrawMode();
+            }
+        });
+
+        panel.requestDrawMode(shape, chosen);
+    }
 }
+}
+
+
+           

@@ -4,6 +4,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
+import cosc202.andie.DrawOperations.*;
 
 /**
  * <p>
@@ -48,6 +49,7 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
     private Point selectionEnd = null;
     private boolean selecting = false;
     private boolean cropOnSelection = false;
+    private Color drawColor = Color.RED;
 
     /**
      * <p>
@@ -216,7 +218,7 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
     public void mousePressed(MouseEvent e) {
         if (image.hasImage()) {
             selectionStart = e.getPoint();
-            selectionEnd = selectionStart;
+            selectionEnd = e.getPoint();
             selecting = true;
             repaint();
         }
@@ -233,6 +235,37 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
                 cropOnSelection = false;
             }
         }
+        if (drawOnSelection && selectionStart != null && selectionEnd != null) {
+            Point start = imagePoint(selectionStart);
+            Point end = imagePoint(selectionEnd);
+
+            switch (drawShape) {
+                case "rectangle": {
+                    int x = Math.min(start.x, end.x);
+                    int y = Math.min(start.y, end.y);
+                    int w = Math.abs(start.x - end.x);
+                    int h = Math.abs(start.y - end.y);
+                    image.apply(new DrawRectangleOperation(new Rectangle(x, y, w, h), drawColor));
+                    break;
+                }
+                case "oval": {
+                    int x = Math.min(start.x, end.x);
+                    int y = Math.min(start.y, end.y);
+                    int w = Math.abs(start.x - end.x);
+                    int h = Math.abs(start.y - end.y);
+                    image.apply(new DrawOvalOperation(new Rectangle(x, y, w, h), drawColor));
+                    break;
+                }
+                case "line": {
+                    image.apply(new DrawLineOperation(start, end, drawColor));
+                    break;
+                }
+            }
+            cancelSelection();
+            cancelDrawMode();
+            repaint();
+        }
+
     }
 
     @Override
@@ -330,10 +363,49 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
     public void requestCropMode() {
         cropOnSelection = true;
     }
-    public void cancelCropMode() {
-    cropOnSelection = false;
-}
 
+    public void cancelCropMode() {
+        cropOnSelection = false;
+    }
+
+//    public enum DrawMode{
+//    NONE, RECTANGLE, OVAL, LINE
+//    }
+//    private DrawMode drawMode = DrawMode.NONE;
+//    public void requestDrawMode(DrawMode mode){
+//    this.drawMode = mode;
+//    }
+    private boolean drawOnSelection = false;
+    private String drawShape = null;
+
+    public void requestDrawMode(String shape, Color color) {
+        drawOnSelection = true;
+        drawShape = shape;
+        drawColor = color;
+    }
+
+    public void cancelDrawMode() {
+        drawOnSelection = false;
+        drawShape = null;
+    }
+
+    private int imageX(int screenX) {
+        int panelWidth = getWidth();
+        int imgWidth = (int) (image.getCurrentImage().getWidth() * scale);
+        int offsetX = (panelWidth - imgWidth) / 2;
+        return (int) ((screenX - offsetX) / scale);
+    }
+
+    private int imageY(int screenY) {
+        int panelHeight = getHeight();
+        int imgHeight = (int) (image.getCurrentImage().getHeight() * scale);
+        int offsetY = (panelHeight - imgHeight) / 2;
+        return (int) ((screenY - offsetY) / scale);
+    }
+
+    private Point imagePoint(Point screen) {
+        return new Point(imageX(screen.x), imageY(screen.y));
+    }
 
     /**
      * <p>
@@ -361,14 +433,29 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
 
             if (selecting && selectionStart != null && selectionEnd != null) {
                 Graphics2D g2Selection = (Graphics2D) g.create();
-                g2Selection.setColor(new Color(125, 65, 205));
-                g2Selection.setStroke(new BasicStroke(2));
-                int rectX = Math.min(selectionStart.x, selectionEnd.x);
-                int rectY = Math.min(selectionStart.y, selectionEnd.y);
-                int rectWidth = Math.abs(selectionStart.x - selectionEnd.x);
-                int rectHeight = Math.abs(selectionStart.y - selectionEnd.y);
-                g2Selection.drawRect(rectX, rectY, rectWidth, rectHeight);
-                g2Selection.dispose();
+                g2Selection.setColor(Color.BLACK);
+                g2Selection.setStroke(new BasicStroke(1));
+
+                if ("line".equalsIgnoreCase(drawShape)) {
+                    g2Selection.drawLine(
+                            selectionStart.x,
+                            selectionStart.y,
+                            selectionEnd.x,
+                            selectionEnd.y
+                    );
+                } else if ("oval".equalsIgnoreCase(drawShape)) {
+                    int ovalX = Math.min(selectionStart.x, selectionEnd.x);
+                    int ovalY = Math.min(selectionStart.y, selectionEnd.y);
+                    int ovalWidth = Math.abs(selectionStart.x - selectionEnd.x);
+                    int ovalHeight = Math.abs(selectionStart.y - selectionEnd.y);
+                    g2Selection.drawOval(ovalX, ovalY, ovalWidth, ovalHeight);
+                } else {
+                    int rectX = Math.min(selectionStart.x, selectionEnd.x);
+                    int rectY = Math.min(selectionStart.y, selectionEnd.y);
+                    int rectWidth = Math.abs(selectionStart.x - selectionEnd.x);
+                    int rectHeight = Math.abs(selectionStart.y - selectionEnd.y);
+                    g2Selection.drawRect(rectX, rectY, rectWidth, rectHeight);
+                }
             }
             g2.dispose();
         }
