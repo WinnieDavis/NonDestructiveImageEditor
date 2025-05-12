@@ -145,11 +145,20 @@ class EditableImage {
      * @return A deep copy of the input.
      */
     public static BufferedImage deepCopy(BufferedImage bi) {
+     if (bi == null) return null;
         ColorModel cm = bi.getColorModel();
         boolean isAlphaPremultiplied = cm.isAlphaPremultiplied();
         WritableRaster raster = bi.copyData(bi.getRaster().createCompatibleWritableRaster());
         return new BufferedImage(cm, raster, isAlphaPremultiplied, null);
     }
+    
+    public BufferedImage getOriginalImage() {
+    return deepCopy(original);
+}
+
+    
+   
+
 
     /**
      * <p>
@@ -346,4 +355,8 @@ class EditableImage {
         RotateOperation rotation = new RotateOperation(angle);
         apply(rotation);
     }
+
+    public void setCurrentImage(BufferedImage image) {
+    this.current = image;
+}
 }

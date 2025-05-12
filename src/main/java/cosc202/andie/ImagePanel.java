@@ -30,6 +30,8 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
      * The image to display in the ImagePanel.
      */
     private EditableImage image;
+    public boolean isShowingOriginal = false;
+  
 
     /**
      * <p>
@@ -86,6 +88,7 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
     public EditableImage getImage() {
         return image;
     }
+    
 
     /**
      * <p>
@@ -110,6 +113,7 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
         return imageDimensions;
     }
 
+    @Override
     public void mouseWheelMoved(MouseWheelEvent e) {
         int amountMoved = e.getWheelRotation();
         if (e.isControlDown()) {
@@ -185,18 +189,19 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
         }
     }
 
-    public void setDimensions(Dimension panelSize) {
-
-        BufferedImage originalImage = image.getCurrentImage();
-
-        if (originalImage != null && originalImage.getWidth() > 0 && originalImage.getHeight() > 0) {
-            int imageWidth = originalImage.getWidth();
-            int imageHeight = originalImage.getHeight();
-            int panelWidth = panelSize.width;
-            int panelHeight = panelSize.height;
-
-            double scaleWidth = (double) panelWidth / imageWidth;
-            double scaleHeight = (double) panelHeight / imageHeight;
+   public void setDimensions(Dimension panelSize) {
+  
+    BufferedImage originalImage = image.getCurrentImage();
+    
+    
+    if (originalImage != null && originalImage.getWidth() > 0 && originalImage.getHeight() > 0) {
+        int imageWidth = originalImage.getWidth();
+        int imageHeight = originalImage.getHeight();
+        int panelWidth = panelSize.width;
+        int panelHeight = panelSize.height;
+        
+        double scaleWidth = (double) panelWidth / imageWidth;
+        double scaleHeight = (double) panelHeight / imageHeight;
 
             // scales by the smallest one
             double scaleFactor = Math.min(scaleWidth, scaleHeight);
@@ -209,6 +214,7 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
 
         }
     }
+   
 
     @Override
     public void mouseClicked(MouseEvent e) {
@@ -460,4 +466,4 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
             g2.dispose();
         }
     }
-}
+    }

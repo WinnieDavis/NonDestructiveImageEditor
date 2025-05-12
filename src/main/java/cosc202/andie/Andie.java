@@ -7,10 +7,20 @@ import java.awt.*;
 import static java.awt.Color.white;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.image.BufferedImage;
 import javax.swing.*;
 import java.beans.*;
+import java.io.File;
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Locale;
+import java.util.Map;
 import java.util.ResourceBundle;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.imageio.*;
 import javax.swing.border.EmptyBorder;
 
@@ -30,19 +40,34 @@ import javax.swing.border.EmptyBorder;
  * 4.0</a>
  * </p>
  *
- * @author GroupA 
+ * @author GroupA
  * @version 1.0
  */
 public class Andie {
-   
-    // The main content area is an ImagePanel
 
-    private static ImagePanel imagePanel = new ImagePanel();
+    // The main content area is an ImagePanel
+    public static BufferedImage previewImageForPresets = null;
+
+    public static boolean isRecording = false;
+    public static Macro currentMacro = null;
+    //public static Macro allwaysOnMacro = new Macro();
+    public static ImagePanel imagePanel = new ImagePanel();
     //private static Locale choiceLocale = Locale.getDefault(); 
-    private static Locale choiceLocale = Locale.getDefault(); 
+    private static Locale choiceLocale = Locale.getDefault();
     public static JPanel putImagePanelOn = new JPanel();
-    private static ResourceBundle bundle = ResourceBundle.getBundle("Bundle");;
-    private static JFrame frame;
+    private static ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
+
+    private static transient JFrame frame;
+    private static transient JFrame loadFrame = new JFrame();
+    public static transient JPanel presetPanelMiniIms = new JPanel(); // to refresh late
+    public static transient JPanel presetPanelWrapper = new JPanel();
+    public static transient JLabel noPresetsLabel = new JLabel("");
+    public static transient MacroOrganiser presetOrganiser = new MacroOrganiser();
+    private static Boolean viewOriginal = false;
+
+    public static JPanel getMiniPanel() {
+        return presetPanelMiniIms;
+    }
 
     /**
      * <p>
@@ -70,60 +95,67 @@ public class Andie {
      */
     public static void createAndShowGUI() throws Exception {
         if (frame != null) {
-        frame.dispose();
+            frame.dispose();
+        }
+
+        SwingUtilities.invokeAndWait(() -> {
+            try {
+                LoadingScreen.showLoadingScreen();
+            } catch (InterruptedException ex) {
+                Logger.getLogger(Andie.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        });
+        Thread.sleep(1000);
+
+        frame = new JFrame("ANDIE");
+
+        setUpDatabase();
+        addIcon();
+        biuldPanelForMainImage();
+        biuldMenuBar();
+        biuldToolBar();
+
+        frame.pack();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+
+        File presetDir = new File("presets");
+        if (!presetDir.exists()) {
+            presetDir.mkdirs();
+        }
+
     }
+
+    public static void setUpDatabase() throws SQLException {
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
         //dtatabase setup
         DatabaseSetup.createDatabase();
 
-        // Set up the main GUI frame
-         frame = new JFrame("ANDIE");
+    }
 
-        //-------------------------------------------ScrollBar Feature--------------------------------------------
-        JPanel scrollMenuPanel = new JPanel();
-        //scrollMenuPanel.setBackground(new Color(71, 71, 71));
-        JLabel testLabelMenuPanelScroll = new JLabel();
-        scrollMenuPanel.add(testLabelMenuPanelScroll);
-        scrollMenuPanel.setVisible(true);
-        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize(); // holds width and height
-        JScrollPane scrollplaneMain = new JScrollPane(scrollMenuPanel);
-        scrollplaneMain.setPreferredSize(new Dimension(screenSize.width / 2, screenSize.height));
-        scrollMenuPanel.setLayout(new BoxLayout(scrollMenuPanel, BoxLayout.Y_AXIS)); //layout down the y axis 
-
-        JLabel rHSMenuTitle = new JLabel(bundle.getString("Menu"), SwingConstants.CENTER);
-        rHSMenuTitle.setFont(new Font("Arial", Font.PLAIN, 28));
-        rHSMenuTitle.setForeground(white);
-        rHSMenuTitle.setBorder(new EmptyBorder(10, 20, 10, 20));
-        scrollMenuPanel.add(rHSMenuTitle);
-
-        //Making The image pane and adding so far
+    public static void addIcon() throws IOException {
         Image image = ImageIO.read(Andie.class.getClassLoader().getResource("icon.png")); // for icon
         frame.setIconImage(image); // puts icon in the jframe
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ImageAction.setTarget(imagePanel);  // target?
-        JScrollPane scrollPane = new JScrollPane(imagePanel); //creates a new scroll pane
+    }
 
-        frame.add(scrollplaneMain, BorderLayout.EAST);
-
+    public static void biuldPanelForMainImage() {
         //Create a new jpanel to put the image panel onto
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize(); // holds width and height
         putImagePanelOn.setLayout(new BorderLayout());
         putImagePanelOn.setPreferredSize(new Dimension((screenSize.width / 2), screenSize.height));
         putImagePanelOn.setBorder(new EmptyBorder(30, 60, 30, 60));
+        JScrollPane scrollPane = new JScrollPane(imagePanel); //creates a new scroll pane
         putImagePanelOn.add(scrollPane, BorderLayout.CENTER);
         putImagePanelOn.setBorder(BorderFactory.createEmptyBorder());
+    }
 
-
-        //Making the Menu Resizeable
-       
-        JSplitPane menuSplitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, putImagePanelOn, scrollplaneMain);//must be null not put image on panel thing bc otherwise wieght dimention potioing bit wont work
-        menuSplitPane.setResizeWeight(0.9); // Allocates 10% to the menu, 90% to the image
-        frame.add(menuSplitPane);
-        
-        //Make the image resize as the menu side bar is pulled out and in
+    public static void biuldMenuBar() {
+//Make the image resize as the menu side bar is pulled out and in
         // Add in menus for various types of action the user may perform.
         JMenuBar menuBar = new JMenuBar();
         menuBar.setBorder(new EmptyBorder(10, 20, 10, 20));
-
 
         // File menus are pretty standard, so things that usually go in File menus go here.
         FileActions fileActions = new FileActions();
@@ -138,7 +170,7 @@ public class Andie {
         menuBar.add(viewActions.createMenu());
 
         // Filters apply a per-pixel operation to the image, generally based on a local window
-       FilterActions filterActions = new FilterActions();
+        FilterActions filterActions = new FilterActions();
         menuBar.add(filterActions.createMenu());
 
         // Actions that affect the representation of colour in the image
@@ -146,37 +178,124 @@ public class Andie {
         menuBar.add(colourActions.createMenu());
         //menuBar.setForeground(white);
 
-        //*********KEEP THIS CODE*************
-        // Actions that affect the representation of colour in the image
-//        DisplayPreferenceActions dispPrefAct = new DisplayPreferenceActions();
-//        menuBar.add(dispPrefAct.createMenu());
-//        menuBar.setForeground(white);
+        // Actions that involve presets
+        PresetActions presetActions = new PresetActions();
+        menuBar.add(presetActions.createMenu());
 
-        //Adding toggles and hidden panel to the scroll menu panel
-        JToggleButton fileMenuToggle = new JToggleButton("▶ " + (bundle.getString("FileMenu")));
+        frame.setJMenuBar(menuBar);
+        frame.pack();
+        frame.setExtendedState(frame.MAXIMIZED_BOTH);
+        frame.setVisible(true);
+    }
+
+    public static void biuldToolBar() {
+        //-------------------------------------------ScrollBar Feature--------------------------------------------
+        JPanel scrollMenuPanel = new JPanel();
+        //scrollMenuPanel.setBackground(new Color(71, 71, 71));
+        scrollMenuPanel.setVisible(true);
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize(); // holds width and height
+        JScrollPane scrollplaneMain = new JScrollPane(scrollMenuPanel);
+        scrollplaneMain.setPreferredSize(new Dimension(screenSize.width / 2, screenSize.height));
+        scrollMenuPanel.setLayout(new BoxLayout(scrollMenuPanel, BoxLayout.Y_AXIS)); //layout down the y axis 
+        
+      
+        
+        JLabel rHSMenuTitle = new JLabel("ToolBar", SwingConstants.CENTER);
+        rHSMenuTitle.setBorder(new EmptyBorder(2, 10, 4, 10));
+        rHSMenuTitle.setFont(new Font("Arial", Font.BOLD, 26));
+        rHSMenuTitle.setForeground(Color.WHITE);
+        rHSMenuTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        JPanel tooBarTitlPanel = new JPanel();
+        tooBarTitlPanel.setLayout(new BoxLayout(tooBarTitlPanel, BoxLayout.Y_AXIS));
+        tooBarTitlPanel.setOpaque(false);
+
+        rHSMenuTitle.setAlignmentX(Component.CENTER_ALIGNMENT); // center within BoxLayout
+        tooBarTitlPanel.add(rHSMenuTitle);
+
+        scrollMenuPanel.setBackground(new Color(50, 50, 50));
+        scrollMenuPanel.setLayout(new BoxLayout(scrollMenuPanel, BoxLayout.Y_AXIS));
+        scrollMenuPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        scrollMenuPanel.setAlignmentY(Component.TOP_ALIGNMENT);
+
+        frame.add(scrollplaneMain, BorderLayout.EAST);
+        //Making the Menu Resizeable
+        JSplitPane menuSplitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, putImagePanelOn, scrollplaneMain);//must be null not put image on panel thing bc otherwise wieght dimention potioing bit wont work
+        menuSplitPane.setResizeWeight(0.9); // Allocates 10% to the menu, 90% to the image
+        frame.add(menuSplitPane);
+
+         // JPanel quickActionsPanel = new JPanel();
+        JToggleButton quickActionsPanelTitle = new JToggleButton("▶ " + ("Quick Actions"));
+        quickActionsPanelTitle.setBorder(new EmptyBorder(10, 20, 10, 20));
+        quickActionsPanelTitle.setFont(new Font("Arial", Font.BOLD, 20));
+        quickActionsPanelTitle.setForeground(Color.WHITE);
+        
+   
         JPanel hiddenFileMenu = new JPanel();
         hiddenFileMenu.setLayout(new BoxLayout(hiddenFileMenu, BoxLayout.Y_AXIS));
         hiddenFileMenu.setAlignmentX(Component.LEFT_ALIGNMENT);//aligns to left
         hiddenFileMenu.setVisible(false);
+        //hiddenFileMenu.setOpaque(false);
+        hiddenFileMenu.setBackground(new Color (50,50,50));
+
+        quickActionsPanelTitle.setBackground(new Color(70, 70, 70));
+        quickActionsPanelTitle.setForeground(Color.WHITE);
+        //quickActionsPanelTitle.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+         quickActionsPanelTitle.setFont(new Font("Arial", Font.BOLD, 20));
+        quickActionsPanelTitle.setForeground(Color.WHITE);
+        //DELECTE fileMenuToggle.setFocusPainted(false);
+        quickActionsPanelTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
+        noPresetsLabel.setVisible(true);
+
+
 
         ///get file menu from file actions
         FileActions fileActions2 = new FileActions();
+
+        // ADD extra Original view button----------------
         JPanel fileMenuPanel = fileActions2.createPanelMenu();
-        fileMenuPanel.setLayout(new BoxLayout(fileMenuPanel, BoxLayout.Y_AXIS));
-        hiddenFileMenu.add(fileMenuPanel);
+
+        //---------------
+        JButton menuItem3 = new JButton("");
+        java.net.URL imageURL = FileActions.class.getResource("/Icons/eye.png");
+                    ImageIcon icon = new ImageIcon(imageURL);
+                    menuItem3.setIcon(icon);
+        fileMenuPanel.add(menuItem3);
+        fileMenuPanel.setLayout(new GridLayout(0, 2, 10, 10)); // 0 rows (auto), 2 columns, 10px gap
+        fileMenuPanel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+        fileMenuPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JPanel centeredFileMenu = new JPanel();
+        centeredFileMenu.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0)); // center-align it
+        centeredFileMenu.setOpaque(false); // keep background invisible
+        centeredFileMenu.add(fileMenuPanel); // your 2-column button grid
+
+        hiddenFileMenu.add(centeredFileMenu);
+
+        JPanel fileMenuSection = new JPanel();
+        fileMenuSection.setLayout(new BoxLayout(fileMenuSection, BoxLayout.Y_AXIS));
+        fileMenuSection.setOpaque(false);
+        fileMenuSection.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+        fileMenuSection.setAlignmentX(Component.CENTER_ALIGNMENT);
+        quickActionsPanelTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
+        fileMenuSection.add(quickActionsPanelTitle);
+        hiddenFileMenu.setAlignmentX(Component.CENTER_ALIGNMENT);
+        fileMenuSection.add(hiddenFileMenu);
+        hiddenFileMenu.setVisible(true);
+        quickActionsPanelTitle.setText("▼ " + ("Quick Actions"));
 
         // Action listener for all menu toggles :p
-        fileMenuToggle.addActionListener(new ActionListener() {
+        quickActionsPanelTitle.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if (e.getSource() == fileMenuToggle && !hiddenFileMenu.isVisible()) {
+                if (e.getSource() == quickActionsPanelTitle && !hiddenFileMenu.isVisible()) {
                     hiddenFileMenu.setVisible(true);
-                    fileMenuToggle.setText("▼ " +(bundle.getString("FileMenu")));
+                    quickActionsPanelTitle.setText("▼ " + ("Quick Actions"));
                     hiddenFileMenu.revalidate();
                     hiddenFileMenu.repaint();
-                } else if (e.getSource() == fileMenuToggle && hiddenFileMenu.isVisible()) {
+                } else if (e.getSource() == quickActionsPanelTitle && hiddenFileMenu.isVisible()) {
                     hiddenFileMenu.setVisible(false);
-                    fileMenuToggle.setText("▶ " +(bundle.getString("FileMenu")));
+                    quickActionsPanelTitle.setText("▶ " + "Quick Actions");
 
                     hiddenFileMenu.revalidate();
                     hiddenFileMenu.repaint();
@@ -186,16 +305,172 @@ public class Andie {
 
             }
         });
-        
-        scrollMenuPanel.add(fileMenuToggle);
-        scrollMenuPanel.add(hiddenFileMenu);
 
-        frame.setJMenuBar(menuBar);
-        frame.pack();
-        frame.setExtendedState(frame.MAXIMIZED_BOTH);
-        frame.setVisible(true);
-        //frame.setBackground(new Color(65,65,65));
+        //making a preset panel
+        JPanel presetPanel = new JPanel();
+        JToggleButton presetPanelTitle = new JToggleButton("▼ Presets");
+        presetPanelTitle.setBorder(new EmptyBorder(10, 20, 10, 20));
 
+        //adding the  mini macro images
+        presetPanelMiniIms.setLayout(new BoxLayout(presetPanelMiniIms, BoxLayout.Y_AXIS));
+        presetPanelMiniIms.setBorder(new EmptyBorder(10, 10, 40, 40));
+        Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+
+// 4. Styled preset panel
+
+        presetPanelWrapper.setLayout(new BorderLayout());
+        presetPanelWrapper.setBackground(new Color(60, 60, 60));
+        presetPanelWrapper.setBorder(new EmptyBorder(10, 10, 10, 10));
+        noPresetsLabel.setVisible(true);
+
+        presetPanelTitle.setFont(new Font("Arial", Font.BOLD, 20));
+        presetPanelTitle.setForeground(Color.WHITE);
+        presetPanelWrapper.add(presetPanelTitle, BorderLayout.NORTH);
+
+        presetPanelMiniIms.setLayout(new BoxLayout(presetPanelMiniIms, BoxLayout.Y_AXIS));
+        presetPanelMiniIms.setOpaque(false);
+        presetPanelWrapper.add(presetPanelMiniIms, BorderLayout.CENTER);
+
+        presetPanelTitle.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (e.getSource() == presetPanelTitle && !presetPanelMiniIms.isVisible()) {
+                    presetPanelTitle.setText("▼ " + "Presets");
+                    presetPanelMiniIms.setVisible(true);
+
+                } else if (e.getSource() == presetPanelTitle && presetPanelMiniIms.isVisible()) {
+                    presetPanelWrapper.setOpaque(false);
+                    presetPanelTitle.setText("▶ " + "Presets");
+                    presetPanelMiniIms.setVisible(false);
+                    noPresetsLabel.setVisible(false);
+                }
+
+                presetPanelMiniIms.repaint();
+                presetPanelMiniIms.revalidate();
+
+            }
+        });
+
+//Adding to scrollMenuPanel
+        scrollMenuPanel.removeAll();
+        scrollMenuPanel.add(Box.createVerticalStrut(8));
+
+        menuItem3.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+
+                imagePanel.isShowingOriginal = true;
+                System.out.println("Pressed");
+                imagePanel.repaint();
+
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+
+                imagePanel.isShowingOriginal = false;
+                imagePanel.repaint();
+
+            }
+
+        });
+        //JPanel originalViewWrap = new JPanel();
+        // originalViewWrap.add(viewOriginalPic);
+
+        scrollMenuPanel.add(tooBarTitlPanel);
+        scrollMenuPanel.add(Box.createVerticalStrut(2));
+        scrollMenuPanel.add(presetPanelWrapper);
+        scrollMenuPanel.add(Box.createVerticalStrut(16));
+        // Container to center everything together
+        scrollMenuPanel.add(fileMenuSection);
+    
+        scrollMenuPanel.add(Box.createVerticalGlue());
+    }
+
+    public static void refreshPresetThumbnails(JPanel presetPanelMiniIms) {
+        presetPanelMiniIms.removeAll();
+
+        try {
+
+            presetOrganiser.loadAllMacrosFromFolder(new File("presets/"));
+
+            BufferedImage baseForPreview = EditableImage.deepCopy(imagePanel.getImage().getCurrentImage());
+
+            if (baseForPreview == null) {
+                System.err.println("No current image to generate presets from.");
+                JLabel msg = new JLabel("Open image to view presets");
+                msg.setForeground(Color.WHITE);
+                msg.setAlignmentX(Component.CENTER_ALIGNMENT);
+                presetPanelMiniIms.add(msg);
+                presetPanelMiniIms.revalidate();
+                presetPanelMiniIms.repaint();
+                return;
+            }
+
+            Map<String, ImageIcon> previews = presetOrganiser.makePresetPreviews(baseForPreview);
+            System.out.println("Loaded " + previews.size() + " presets.");
+
+            if (previews.isEmpty()) {
+                noPresetsLabel = new JLabel("No Presets Saved");
+                noPresetsLabel.setForeground(Color.WHITE);
+                noPresetsLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+                presetPanelMiniIms.add(noPresetsLabel);
+            } else {
+                for (Map.Entry<String, ImageIcon> entry : previews.entrySet()) {
+                    String name = entry.getKey();
+                    ImageIcon icon = entry.getValue();
+
+                    JPanel previewPanel = new JPanel();
+                    previewPanel.setLayout(new BoxLayout(previewPanel, BoxLayout.Y_AXIS));
+                    previewPanel.setOpaque(false);
+                    previewPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+
+                    JLabel iconLabel = new JLabel(icon);
+                    iconLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+                    JLabel nameLabel = new JLabel(name);
+                    nameLabel.setForeground(Color.WHITE);
+                    nameLabel.setFont(new Font("Arial", Font.PLAIN, 12));
+                    nameLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+                    nameLabel.setBorder(BorderFactory.createEmptyBorder(4, 5, 2, 5));
+
+                    iconLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+                    iconLabel.addMouseListener(new java.awt.event.MouseAdapter() {
+
+                        @Override
+                        public void mouseClicked(java.awt.event.MouseEvent evt) {
+                            for (Macro macro : presetOrganiser.getMacroList()) {
+                                if (macro.getName() != null && macro.getName().equals(name)) {
+                                    BufferedImage original = imagePanel.getImage().getCurrentImage();
+                                    BufferedImage result = macro.applyAll(original);
+
+                                    if (result != null) {
+                                        imagePanel.getImage().setCurrentImage(result);
+                                        imagePanel.repaint();
+                                        // DO NOT refresh thumbnails here
+                                    } else {
+                                        System.err.println("Macro application failed for: " + macro.getName());
+                                    }
+                                    break;
+                                }
+                            }
+                            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+                        }
+
+                    });
+
+                    previewPanel.add(iconLabel);
+                    previewPanel.add(nameLabel);
+                    presetPanelMiniIms.add(previewPanel);
+                }
+            }
+
+            presetPanelMiniIms.revalidate();
+            presetPanelMiniIms.repaint();
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
     }
 
     /**
@@ -213,25 +488,24 @@ public class Andie {
      * @see #createAndShowGUI()
      */
     public static void main(String[] args) throws Exception {
-        
-      
-        javax.swing.SwingUtilities.invokeLater(() -> {
-            try {
-                UIManager.setLookAndFeel(new FlatDarkLaf());
-                createAndShowGUI();
-            } catch (Exception ex) {
-                ex.printStackTrace();
-                System.exit(1);
-            }
-        });
+
+        // javax.swing.SwingUtilities.invokeLater(() -> { // <---- this bit stops the invokeAndWait() command for loading panel
+        try {
+            UIManager.setLookAndFeel(new FlatDarkLaf());
+            createAndShowGUI();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            System.exit(1);
+        }
+        // });
     }
 
-    public static void setLocale(String myLang){
-        Andie.choiceLocale =  Locale.forLanguageTag(myLang);
+    public static void setLocale(String myLang) {
+        Andie.choiceLocale = Locale.forLanguageTag(myLang);
 
-        
     }
-    public static String getLocale(){
+
+    public static String getLocale() {
         return Andie.choiceLocale.getLanguage();
     }
 }

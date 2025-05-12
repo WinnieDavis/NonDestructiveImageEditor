@@ -27,6 +27,8 @@ import javax.swing.*;
  */
 public class EditActions {
 
+    private boolean ctrlRPressed = false;
+
     /**
      * A list of actions for the Edit menu.
      */
@@ -44,18 +46,18 @@ public class EditActions {
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
 
         actions.add(new UndoAction(bundle.getString("Undo "), null, bundle.getString("Undo "), KeyEvent.VK_Z));
-        actions.add(new RedoAction(bundle.getString("Redo "), null, bundle.getString("Redo "), KeyEvent.VK_Y));
+        actions.add(new RedoAction(bundle.getString("Redo "), null, bundle.getString("Redo "), KeyEvent.VK_R));
 
-        actions.add(new ResizeAction(bundle.getString("Resize_50% "), 0.5));
-        actions.add(new ResizeAction(bundle.getString("Resize_150% "), 1.5));
-        actions.add(new FlipAction(bundle.getString("Flip_Horizontal "), true));
-        actions.add(new FlipAction(bundle.getString("Flip_Vertical "), false));
+        actions.add(new ResizeAction(bundle.getString("Resize_50% "), 0.5, KeyEvent.VK_1));
+        actions.add(new ResizeAction(bundle.getString("Resize_150% "), 1.5, KeyEvent.VK_3));
+        actions.add(new FlipAction(bundle.getString("Flip_Horizontal "), true, KeyEvent.VK_LEFT));
+        actions.add(new FlipAction(bundle.getString("Flip_Vertical "), false, KeyEvent.VK_UP));
 
-        actions.add(new RotateAction(bundle.getString("Rotate_90 "), 90));
-        actions.add(new RotateAction(bundle.getString("Rotate_180 "), 180));
-        actions.add(new RotateAction(bundle.getString("Rotate_270 "), 270));
+        actions.add(new RotateAction(bundle.getString("Rotate_90 "), 90, null));
+        actions.add(new RotateAction(bundle.getString("Rotate_180 "), 180, null));
+        actions.add(new RotateAction(bundle.getString("Rotate_270 "), 270, null));
 
-        actions.add(new CropAction("Crop"));
+        actions.add(new CropAction("Crop", KeyEvent.VK_K));
         
         actions.add(new DrawAction("Draw Rectangle", "rectangle"));
         actions.add(new DrawAction("Draw Oval", "oval"));
@@ -75,18 +77,28 @@ public class EditActions {
         editMenu.setForeground(Color.WHITE); // text col
         editMenu.setFont(customFont);
 
-        for (Action action : actions) {
+    for (Action action : actions) {
+        JMenuItem menuItem = new JMenuItem(action);
 
-            JMenuItem menuItem = new JMenuItem(action);
-            Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
-            if (key != null && key != 0) {  // Only if a valid key is set
-                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+        if (action instanceof FlipAction) {
+            FlipAction flip = (FlipAction) action;
+            if (flip.horizontal) {
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_LEFT, KeyEvent.SHIFT_DOWN_MASK));
+            } else {
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_UP, KeyEvent.SHIFT_DOWN_MASK));
             }
-            editMenu.add(menuItem);
+        } else {
+            Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY);
+            if (key != null && key != 0) {
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));
+            }
         }
 
-        return editMenu;
+        editMenu.add(menuItem);
     }
+
+    return editMenu;
+}
 
     /**
      * <p>
@@ -129,6 +141,8 @@ public class EditActions {
             target.getImage().undo();
             target.repaint();
             target.getParent().revalidate();
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+
         }
     }
 
@@ -173,6 +187,7 @@ public class EditActions {
             target.getImage().redo();
             target.repaint();
             target.getParent().revalidate();
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
 
@@ -189,9 +204,10 @@ public class EditActions {
          * @param name The name of the action
          * @param scale The scale factor to resize the image by
          */
-        ResizeAction(String name, double scale) {
-            super(name, null, null, null);
+        ResizeAction(String name, double scale, Integer mnemonic) {
+            super(name, null, null, mnemonic);
             this.scale = scale;
+
         }
 
         /**
@@ -203,6 +219,7 @@ public class EditActions {
             target.getImage().resize(scale);
             target.repaint();
             target.getParent().revalidate();
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
 
         }
 
@@ -221,9 +238,10 @@ public class EditActions {
          * @param name The name of the action
          * @param angle The angle in degrees to rotate the image by
          */
-        RotateAction(String name, int angle) {
-            super(name, null, "Rotate " + angle + "º", null);
+        RotateAction(String name, int angle, Integer mnemonic) {
+            super(name, null, "Rotate " + angle + "º", mnemonic);
             this.angle = angle;
+
         }
 
         /**
@@ -234,6 +252,7 @@ public class EditActions {
             target.getImage().rotate(angle);
             target.repaint();
             target.getParent().revalidate();
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
 
@@ -251,8 +270,8 @@ public class EditActions {
          * @param horizontal If true, the image is flipped horizontally
          * otherwise, it is flipped vertically.
          */
-        FlipAction(String name, boolean horizontal) {
-            super(name, null, name, null);
+        FlipAction(String name, boolean horizontal, Integer mnemonic) {
+            super(name, null, name, mnemonic);
             this.horizontal = horizontal;
         }
 
@@ -264,13 +283,14 @@ public class EditActions {
             target.getImage().flip(horizontal);
             target.repaint();
             target.getParent().revalidate();
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
 
     public class CropAction extends ImageAction {
 
-        CropAction(String name) {
-            super(name, null, name, null);
+        CropAction(String name, Integer mnemonic) {
+            super(name, null, name, mnemonic);
         }
                
         @Override

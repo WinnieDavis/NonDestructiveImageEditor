@@ -6,6 +6,7 @@ import java.util.*;
 import java.awt.event.*;
 import javax.swing.*;
 
+
 /**
  * <p>
  * Actions provided by the Filter menu.
@@ -31,7 +32,8 @@ public class FilterActions {
      * A list of actions for the Filter menu.
      */
     protected ArrayList<Action> actions;
-      private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
+    private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
+
     /**
      * <p>
      * Create a set of Filter menu actions.
@@ -42,8 +44,8 @@ public class FilterActions {
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
         actions.add(new MeanFilterAction(bundle.getString("Mean filter"), null, bundle.getString("Apply a mean filter"), KeyEvent.VK_M));
         actions.add(new SharpenFilterAction(bundle.getString("Sharpen filter"), null, bundle.getString("Apply a sharpen filter"), KeyEvent.VK_S));
-        actions.add(new GaussianBlurAction(bundle.getString("Gaussian blur"), null, bundle.getString("Apply a Gaussian blue"), KeyEvent.VK_B));
-        actions.add(new MedianFilterAction(bundle.getString("Median Filter"), null, bundle.getString("Apply a Median Filter"), KeyEvent.VK_F));
+        actions.add(new GaussianBlurAction(bundle.getString("Gaussian blur"), null, bundle.getString("Apply a Gaussian blue"), KeyEvent.VK_G));
+        actions.add(new MedianFilterAction(bundle.getString("Median Filter"), null, bundle.getString("Apply a Median Filter"), KeyEvent.VK_E));
     }
 
     /**
@@ -130,6 +132,12 @@ public class FilterActions {
             target.getImage().apply(new MeanFilter(radius));
             target.repaint();
             target.getParent().revalidate();
+
+            if (Andie.isRecording && Andie.currentMacro != null) {
+                Andie.currentMacro.addAction(new MeanFilterMacroAction_1(radius));
+            }
+            //Andie.allwaysOnMacro.addAction(new MeanFilterMacroAction_1(radius));
+             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
 
@@ -192,6 +200,12 @@ public class FilterActions {
             target.getImage().apply(new MedianFilter(radius));
             target.repaint();
             target.getParent().revalidate();
+
+            if (Andie.isRecording && Andie.currentMacro != null) {
+                Andie.currentMacro.addAction(new MedianFilterMacroAction(radius));
+            }
+            //Andie.allwaysOnMacro.addAction(new MedianFilterMacroAction(radius));
+             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
 
@@ -223,6 +237,11 @@ public class FilterActions {
             target.getImage().apply(new GaussianBlur(radius));
             target.repaint();
             target.getParent().revalidate();
+            if (Andie.isRecording && Andie.currentMacro != null) {
+                Andie.currentMacro.addAction(new GaussianBlurMacroAction(radius));
+            }
+            //Andie.allwaysOnMacro.addAction(new GaussianBlurMacroAction(radius));
+             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
 
@@ -244,6 +263,12 @@ public class FilterActions {
             target.getImage().apply(new SharpenFilter());
             target.repaint();
             target.getParent().revalidate();
+
+            if (Andie.isRecording && Andie.currentMacro != null) {
+                Andie.currentMacro.addAction(new SharpenFilterMacroAction());
+            }
+            //Andie.allwaysOnMacro.addAction(new SharpenFilterMacroAction());
+             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
 
     }

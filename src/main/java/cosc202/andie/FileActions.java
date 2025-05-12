@@ -1,3 +1,4 @@
+
 package cosc202.andie;
 
 import java.awt.Color;
@@ -31,6 +32,7 @@ import javax.swing.*;
  * @author Steven Mills
  * @version 1.0
  */
+
 public class FileActions {
 
     /**
@@ -38,6 +40,8 @@ public class FileActions {
      */
     protected ArrayList<Action> actions;
     private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
+    private String [] iconArray = {"/Icons/open.png", "/Icons/save.png", "/Icons/copy.png", "/Icons/export.png", "/Icons/cross.png", "/Icons/lang.png"};
+
 
     /**
      * <p>
@@ -87,21 +91,39 @@ public class FileActions {
     public JPanel createPanelMenu() {
         JPanel fileMenuPanel = new JPanel();
         fileMenuPanel.setLayout(new BoxLayout(fileMenuPanel, BoxLayout.Y_AXIS));
-
-        JMenu fileMenu = createMenu(); // Get the existing JMenu
-
-        // Convert each JMenuItem into a JButton
+        JMenu fileMenu = createMenu();
+        
+        
         for (int i = 0; i < fileMenu.getItemCount(); i++) {
+            System.out.println(i);
             JMenuItem menuItem = fileMenu.getItem(i);
-            if (menuItem != null) { // Avoid null separators
+            if (menuItem != null) {
                 JButton menuButton = new JButton(menuItem.getText());
-                menuButton.addActionListener(menuItem.getActionListeners()[0]); // Copy action listener
+
+                ActionListener[] listeners = menuItem.getActionListeners();
+                if (listeners.length > 0) {
+                    menuButton.addActionListener(listeners[0]);
+                }
+
+                // Try to add icon to the JButton
+                try {
+                    java.net.URL imageURL = getClass().getResource(iconArray[i]);
+                    ImageIcon icon = new ImageIcon(imageURL);
+                    menuButton.setIcon(icon);
+                } catch (Exception e) {
+                    
+                    System.err.println("Cannot add icon for button: " + menuItem.getText());
+                }
+                menuButton.setText("");
+
                 fileMenuPanel.add(menuButton);
             }
         }
+ 
+        return fileMenuPanel;
 
-        return fileMenuPanel; // Return the JPanel with buttons
     }
+   
 
     /**
      * <p>
@@ -168,6 +190,7 @@ public class FileActions {
             target.revalidate();
             target.repaint();
             Andie.putImagePanelOn.setVisible(true);
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
 
         /**
@@ -365,7 +388,7 @@ public class FileActions {
                     target.getImage().saveAs(exportFilePath);
                 } catch (Exception ex) {
                     JOptionPane.showMessageDialog(null, bundle.getString("Error export file ") + ex.getMessage(),
-                    bundle.getString("File Export Error"), JOptionPane.ERROR_MESSAGE);
+                            bundle.getString("File Export Error"), JOptionPane.ERROR_MESSAGE);
                 }
             }
         }
@@ -400,50 +423,47 @@ public class FileActions {
             // warn that progreess will be lost do you wish to continue?
             //if yes redraw and reset locale 
             //if no escape
-            
-        String[] languages = {"English", "中文", "한국어"};
+            String[] languages = {"English", "中文", "한국어"};
 
-        String selected = (String) JOptionPane.showInputDialog(
-                null,
-                bundle.getString("Choose the Language"),
-                bundle.getString("Language Change"),
-                JOptionPane.QUESTION_MESSAGE,
-                null,
-                languages,
-                languages[0]
-        );
-
-        if (selected != null) {
-            int confirm = JOptionPane.showConfirmDialog(
+            String selected = (String) JOptionPane.showInputDialog(
                     null,
-                    bundle.getString("Warning"),
+                    bundle.getString("Choose the Language"),
                     bundle.getString("Language Change"),
-                    JOptionPane.YES_NO_OPTION,
-                    JOptionPane.WARNING_MESSAGE
+                    JOptionPane.QUESTION_MESSAGE,
+                    null,
+                    languages,
+                    languages[0]
             );
 
-            if (confirm == JOptionPane.YES_OPTION) {
-                switch (selected) {
-                    case "English":
-                        Andie.setLocale("en");
-                        break;
-                    case "中文":
-                        Andie.setLocale("zh");
-                        break;
-                    case "한국어":
-                        Andie.setLocale("ko");
-                        break;
-                }
-                try {
-                    Andie.createAndShowGUI();
-                } catch (Exception ex) {
-                    Logger.getLogger(FileActions.class.getName()).log(Level.SEVERE, null, ex);
+            if (selected != null) {
+                int confirm = JOptionPane.showConfirmDialog(
+                        null,
+                        bundle.getString("Warning"),
+                        bundle.getString("Language Change"),
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.WARNING_MESSAGE
+                );
+
+                if (confirm == JOptionPane.YES_OPTION) {
+                    switch (selected) {
+                        case "English":
+                            Andie.setLocale("en");
+                            break;
+                        case "中文":
+                            Andie.setLocale("zh");
+                            break;
+                        case "한국어":
+                            Andie.setLocale("ko");
+                            break;
+                    }
+                    try {
+                        Andie.createAndShowGUI();
+                    } catch (Exception ex) {
+                        Logger.getLogger(FileActions.class.getName()).log(Level.SEVERE, null, ex);
+                    }
                 }
             }
         }
-    }
 
     }
 }
-
-
