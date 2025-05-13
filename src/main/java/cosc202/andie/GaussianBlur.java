@@ -26,11 +26,14 @@ public class GaussianBlur implements ImageOperation, java.io.Serializable {
         this.offset = offset;
     }
 
-    GaussianBlur(int radius) {
+    public GaussianBlur(int radius) {
 
         this.kernalSize = radius * 2 + 1;
         this.radius = radius;
         this.data = new float[kernalSize * kernalSize];
+    }
+    public int getRadius(){
+        return radius;
     }
 
     /**

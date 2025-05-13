@@ -95,7 +95,7 @@ public static Macro loadFromFile(File file) {
         }
 
     } catch (IOException | ClassNotFoundException e) {
-        e.printStackTrace();
+        throw new IllegalArgumentException();
     }
 
     return loadedMacro;

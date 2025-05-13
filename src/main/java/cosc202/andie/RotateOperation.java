@@ -22,7 +22,11 @@ public class RotateOperation implements ImageOperation, java.io.Serializable {
      * degrees).
      */
     public RotateOperation(int angle) {
+        if(angle != 90 && angle != 180 && angle !=270){
+            throw new IllegalArgumentException("Angle must be 90,180, or 270");
+        }
         this.angle = angle;
+        
     }
 
     /**

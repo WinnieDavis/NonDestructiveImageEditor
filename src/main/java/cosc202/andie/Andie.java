@@ -95,10 +95,13 @@ public class Andie {
      */
     public static void createAndShowGUI() throws Exception {
         if (frame != null) {
-            frame.dispose();
+            Andie.frame.dispose();
+            Andie.loadFrame = new JFrame();
+            Andie.putImagePanelOn = new JPanel();
+                    
         }
 
-        SwingUtilities.invokeAndWait(() -> {
+        SwingUtilities.invokeLater(() -> {
             try {
                 LoadingScreen.showLoadingScreen();
             } catch (InterruptedException ex) {
@@ -108,6 +111,9 @@ public class Andie {
         Thread.sleep(1000);
 
         frame = new JFrame("ANDIE");
+        frame.setFocusTraversalPolicy(new LayoutFocusTraversalPolicy()); // my box layout was causing issues
+        
+
 
         setUpDatabase();
         addIcon();
@@ -260,6 +266,7 @@ public class Andie {
         java.net.URL imageURL = FileActions.class.getResource("/Icons/eye.png");
                     ImageIcon icon = new ImageIcon(imageURL);
                     menuItem3.setIcon(icon);
+                    menuItem3.setToolTipText("Hold to view original image");
         fileMenuPanel.add(menuItem3);
         fileMenuPanel.setLayout(new GridLayout(0, 2, 10, 10)); // 0 rows (auto), 2 columns, 10px gap
         fileMenuPanel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
