@@ -35,6 +35,14 @@ public class SobelFilter implements ImageOperation, java.io.Serializable {
         this.type = type;
     }
 
+    public Integer getRadius() {
+        if (type.equals("sobel") || type.equals("verti") || type.equals("hori")) {
+            return 1;
+        } else {
+            return null;
+        }
+    }
+
     /**
      * .
      */
@@ -138,21 +146,18 @@ public class SobelFilter implements ImageOperation, java.io.Serializable {
                 int goodG = 0;
                 int goodB = 0;
                 int magnitude = 0;
-                
 
                 if (type.equals("verti")) {
                     goodA = Math.max(0, Math.min(255, (int) ((ay + 200))));
-                    goodR = Math.max(0, Math.min(255, (int) (ry+ 200)));
-                    goodG = Math.max(0, Math.min(255, (int) (gy+ 200)));
-                    goodB = Math.max(0, Math.min(255, (int) (by+ 200)));
-   
+                    goodR = Math.max(0, Math.min(255, (int) (ry + 200)));
+                    goodG = Math.max(0, Math.min(255, (int) (gy + 200)));
+                    goodB = Math.max(0, Math.min(255, (int) (by + 200)));
 
                 } else if (type.equals("hori")) {
-                    goodA = Math.max(0, Math.min(255, (int) (ax+ 200)));
-                    goodR = Math.max(0, Math.min(255, (int) (rx+ 200)));
-                    goodG = Math.max(0, Math.min(255, (int) (gx+ 200)));
-                    goodB = Math.max(0, Math.min(255, (int) (bx+ 200)));
-   
+                    goodA = Math.max(0, Math.min(255, (int) (ax + 200)));
+                    goodR = Math.max(0, Math.min(255, (int) (rx + 200)));
+                    goodG = Math.max(0, Math.min(255, (int) (gx + 200)));
+                    goodB = Math.max(0, Math.min(255, (int) (bx + 200)));
 
                 } else {
 
@@ -160,7 +165,7 @@ public class SobelFilter implements ImageOperation, java.io.Serializable {
                     goodR = Math.max(0, Math.min(255, (int) Math.sqrt(rx * rx + ry * ry)));
                     goodG = Math.max(0, Math.min(255, (int) Math.sqrt(gx * gx + gy * gy)));
                     goodB = Math.max(0, Math.min(255, (int) Math.sqrt(bx * bx + by * by)));
-                     magnitude =  (int) (Math.sqrt(rx * rx + ry * ry));
+                    magnitude = (int) (Math.sqrt(rx * rx + ry * ry));
                     //intensity = (int) Math.min(255, magnitude / 4); // tweak divisor as needed
 
                 }

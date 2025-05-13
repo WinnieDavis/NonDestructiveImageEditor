@@ -31,31 +31,6 @@ public class MacroOrganiser {
         savedPresets = new ArrayList<>();
     }
 
-    /**
-     * Save a macro to a file and track it internally.
-     */
-    public void saveCurrentMacro(Macro macro, File file) {
-        macro.saveToFile(file);
-        savedPresets.add(macro);
-       Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
-    }
-
-    /**
-     * Load a macro from a given file and store it.
-     */
-    public Macro loadMacro(File file) {
-    Macro macro = Macro.loadFromFile(file);
-    if (macro != null) {
-        if (macro.getName() == null || macro.getName().equals("Unnamed Macro")) {
-            String name = file.getName().replace(".ops", "");
-            macro.setName(name);
-        }
-        savedPresets.add(macro);
-    }
-Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
-
-    return macro;
-}
 
 
     /**
@@ -100,11 +75,11 @@ public Map<String, ImageIcon> makePresetPreviews(BufferedImage startImage) {
     }
 
     for (Macro macro : savedPresets) {
-        BufferedImage freshCopy = EditableImage.deepCopy(startImage); // ✅ critical
+        BufferedImage freshCopy = EditableImage.deepCopy(startImage); 
     
 
         if (freshCopy != null || freshCopy == null) {
-            BufferedImage macroResult = macro.applyAll(freshCopy);// make sure every macro gets a fresh copy
+            BufferedImage macroResult = macro.applyAll(freshCopy);
 
             if (macroResult != null) {
                 int targetWidth = 100;
