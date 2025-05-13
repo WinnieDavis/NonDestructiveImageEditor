@@ -49,18 +49,19 @@ public class ColourActions {
      * </p>
      */
     public ColourActions() {
+        // The following are all Shift keyshortcuts
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
         actions = new ArrayList<>();
-        actions.add(new ConvertToGreyAction(bundle.getString("Greyscale"), null, bundle.getString("Convert to greyscale"), KeyEvent.VK_G));
+        actions.add(new ConvertToGreyAction(bundle.getString("Greyscale"), null, bundle.getString("Convert to greyscale"), KeyEvent.VK_G)); 
         //actions.add(new ColourChanelCyclingAction("ColourChanelCycilng", null, "Colour Chanel Cycle", KeyEvent.VK_D));
 
         colorActions = new ArrayList<>();
-        colorActions.add(new ColourChanelCyclingAction(bundle.getString("RGB"), null, bundle.getString("RGB"), KeyEvent.VK_2));
-        colorActions.add(new ColourChanelCyclingAction(bundle.getString("GBR"), null, bundle.getString("GBR"), KeyEvent.VK_3));
-        colorActions.add(new ColourChanelCyclingAction(bundle.getString("BRG"), null, bundle.getString("BRG"), KeyEvent.VK_4));// this one change to
-        colorActions.add(new ColourChanelCyclingAction(bundle.getString("RBG"), null, bundle.getString("RBG"), KeyEvent.VK_5));
-        colorActions.add(new ColourChanelCyclingAction(bundle.getString("GRB"), null, bundle.getString("GRB"), KeyEvent.VK_6));
-        colorActions.add(new ColourChanelCyclingAction(bundle.getString("BGR"), null, bundle.getString("BGR"), KeyEvent.VK_7));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("RGB"), null, bundle.getString("RGB"), KeyEvent.VK_1));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("GBR"), null, bundle.getString("GBR"), KeyEvent.VK_2));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("BRG"), null, bundle.getString("BRG"), KeyEvent.VK_3));// this one change to
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("RBG"), null, bundle.getString("RBG"), KeyEvent.VK_4));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("GRB"), null, bundle.getString("GRB"), KeyEvent.VK_5));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("BGR"), null, bundle.getString("BGR"), KeyEvent.VK_6));
         actions.add(new ColourInversionAction(bundle.getString("Invert Colors"), null, bundle.getString("Invert the colors of the image"), KeyEvent.VK_I));
     }
 

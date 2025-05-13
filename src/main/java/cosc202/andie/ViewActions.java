@@ -45,7 +45,7 @@ public class ViewActions {
         actions = new ArrayList<>();
         actions.add(new ZoomInAction(bundle.getString("Zoom In"), null, bundle.getString("Zoom In"), KeyEvent.VK_PLUS)); // no VK +/- exists for KeyEvent package
         actions.add(new ZoomOutAction(bundle.getString("Zoom Out"), null, bundle.getString("Zoom Out"), KeyEvent.VK_MINUS));
-        actions.add(new ZoomFullAction(bundle.getString("Zoom Fill Screen"), null, bundle.getString("Zoom Full"), KeyEvent.VK_1));
+        actions.add(new ZoomFullAction(bundle.getString("Zoom Fill Screen"), null, bundle.getString("Zoom Full"), KeyEvent.VK_Z));
     }
 
     /**

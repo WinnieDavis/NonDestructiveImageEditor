@@ -45,9 +45,12 @@ public class PresetActions {
     public PresetActions() {
         actions = new ArrayList<>();
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
+        //shift
         actions.add(new ApplyMacroAction("Load Preset", null, "Loads a preset", KeyEvent.VK_L));
-        actions.add(new RecordMacroAction("Record Macro", null, "records a applied edits", KeyEvent.VK_U));
-        actions.add(new StopRecordMacroAction("End Macro Recording", null, "ends macro recording and saves", KeyEvent.VK_N));
+        
+        //both of the following use alt
+        actions.add(new RecordMacroAction("Record Macro", null, "records a applied edits", KeyEvent.VK_R));
+        actions.add(new StopRecordMacroAction("End Macro Recording", null, "ends macro recording and saves", KeyEvent.VK_E));
         //actions.add(new SaveMacroAction("Save current As Preset", null, "Saves the current edits as a preset", KeyEvent.VK_M, Andie.currentMacro));
 
     }
@@ -68,13 +71,16 @@ public class PresetActions {
         for (Action action : actions) {
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
-            if (key != null && key != 0) {  // Only if a valid key is set
-                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+            if(action instanceof ApplyMacroAction){
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.SHIFT_DOWN_MASK));//
+            }else {  // Only if a valid key is set
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.ALT_DOWN_MASK));//
             }
             fileMenu.add(menuItem);
         }
         return fileMenu;
     }
+        
 
      public class ApplyMacroAction extends ImageAction {
 
