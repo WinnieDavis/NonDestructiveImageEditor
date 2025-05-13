@@ -49,9 +49,10 @@ public class FilterActions {
         actions.add(new MedianFilterAction(bundle.getString("Median Filter"), null, bundle.getString("Apply a Median Filter"), KeyEvent.VK_E));
 
         sorbelFilters = new ArrayList<>();
-        sorbelFilters.add(new SobelFilterAction("Horizontal Sobel", null, "Apply horizontal sobel filter", KeyEvent.VK_H, "Horizontal"));
-        sorbelFilters.add(new SobelFilterAction("Vertical Sobel", null, "Apply a vertial sobel filter", KeyEvent.VK_V, "Vertical"));
-
+        sorbelFilters.add(new SobelFilterAction("Combined Sobel filter", null, "Apply combined sobel filter", KeyEvent.VK_H, "sobel"));
+        sorbelFilters.add(new SobelFilterAction("Horizontal Sobel filter", null, "Apply horizontal sobel filter", KeyEvent.VK_H, "hori"));
+                sorbelFilters.add(new SobelFilterAction("Vertical Sobel filter", null, "Apply vertical sobel filter", KeyEvent.VK_H, "verti"));
+        sorbelFilters.add(new SobelFilterAction("Roberts Cross (Diagonal) Filter", null, "Apply a roberts cross sobel filter", KeyEvent.VK_V, "rob"));
         embossDirectional = new ArrayList<>();
         embossDirectional.add(new EmbossDirectionFilterAction("Left to Right", null, "Embosses left to right", KeyEvent.VK_L, "LeftToRight"));
         embossDirectional.add(new EmbossDirectionFilterAction("Right to Left", null, "Embosses right to left", KeyEvent.VK_R, "RightToLeft"));
@@ -85,7 +86,7 @@ public class FilterActions {
             }
             fileMenu.add(menuItem);
         }
-        JMenu sorbelFiltersMenu = new JMenu(("Sobel Filters"));
+        JMenu sorbelFiltersMenu = new JMenu(("Edge Detection Filters"));
         for (Action action : sorbelFilters) {
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
