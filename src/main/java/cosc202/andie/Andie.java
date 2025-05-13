@@ -98,7 +98,7 @@ public class Andie {
             Andie.frame.dispose();
             Andie.loadFrame = new JFrame();
             Andie.putImagePanelOn = new JPanel();
-                    
+
         }
 
         SwingUtilities.invokeLater(() -> {
@@ -112,8 +112,6 @@ public class Andie {
 
         frame = new JFrame("ANDIE");
         frame.setFocusTraversalPolicy(new LayoutFocusTraversalPolicy()); // my box layout was causing issues
-        
-
 
         setUpDatabase();
         addIcon();
@@ -203,9 +201,7 @@ public class Andie {
         JScrollPane scrollplaneMain = new JScrollPane(scrollMenuPanel);
         scrollplaneMain.setPreferredSize(new Dimension(screenSize.width / 2, screenSize.height));
         scrollMenuPanel.setLayout(new BoxLayout(scrollMenuPanel, BoxLayout.Y_AXIS)); //layout down the y axis 
-        
-      
-        
+
         JLabel rHSMenuTitle = new JLabel("ToolBar", SwingConstants.CENTER);
         rHSMenuTitle.setBorder(new EmptyBorder(2, 10, 4, 10));
         rHSMenuTitle.setFont(new Font("Arial", Font.BOLD, 26));
@@ -230,30 +226,27 @@ public class Andie {
         menuSplitPane.setResizeWeight(0.9); // Allocates 10% to the menu, 90% to the image
         frame.add(menuSplitPane);
 
-         // JPanel quickActionsPanel = new JPanel();
+        // JPanel quickActionsPanel = new JPanel();
         JToggleButton quickActionsPanelTitle = new JToggleButton("▶ " + ("Quick Actions"));
         quickActionsPanelTitle.setBorder(new EmptyBorder(10, 20, 10, 20));
         quickActionsPanelTitle.setFont(new Font("Arial", Font.BOLD, 20));
         quickActionsPanelTitle.setForeground(Color.WHITE);
-        
-   
+
         JPanel hiddenFileMenu = new JPanel();
         hiddenFileMenu.setLayout(new BoxLayout(hiddenFileMenu, BoxLayout.Y_AXIS));
         hiddenFileMenu.setAlignmentX(Component.LEFT_ALIGNMENT);//aligns to left
         hiddenFileMenu.setVisible(false);
         //hiddenFileMenu.setOpaque(false);
-        hiddenFileMenu.setBackground(new Color (50,50,50));
+        hiddenFileMenu.setBackground(new Color(50, 50, 50));
 
         quickActionsPanelTitle.setBackground(new Color(70, 70, 70));
         quickActionsPanelTitle.setForeground(Color.WHITE);
         //quickActionsPanelTitle.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
-         quickActionsPanelTitle.setFont(new Font("Arial", Font.BOLD, 20));
+        quickActionsPanelTitle.setFont(new Font("Arial", Font.BOLD, 20));
         quickActionsPanelTitle.setForeground(Color.WHITE);
         //DELECTE fileMenuToggle.setFocusPainted(false);
         quickActionsPanelTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
         noPresetsLabel.setVisible(true);
-
-
 
         ///get file menu from file actions
         FileActions fileActions2 = new FileActions();
@@ -264,9 +257,9 @@ public class Andie {
         //---------------
         JButton menuItem3 = new JButton("");
         java.net.URL imageURL = FileActions.class.getResource("/Icons/eye.png");
-                    ImageIcon icon = new ImageIcon(imageURL);
-                    menuItem3.setIcon(icon);
-                    menuItem3.setToolTipText("Hold to view original image");
+        ImageIcon icon = new ImageIcon(imageURL);
+        menuItem3.setIcon(icon);
+        menuItem3.setToolTipText("Hold to view original image");
         fileMenuPanel.add(menuItem3);
         fileMenuPanel.setLayout(new GridLayout(0, 2, 10, 10)); // 0 rows (auto), 2 columns, 10px gap
         fileMenuPanel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
@@ -324,7 +317,6 @@ public class Andie {
         Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
 
 // 4. Styled preset panel
-
         presetPanelWrapper.setLayout(new BorderLayout());
         presetPanelWrapper.setBackground(new Color(60, 60, 60));
         presetPanelWrapper.setBorder(new EmptyBorder(10, 10, 10, 10));
@@ -363,8 +355,19 @@ public class Andie {
         scrollMenuPanel.add(Box.createVerticalStrut(8));
 
         menuItem3.addMouseListener(new MouseAdapter() {
+
             @Override
             public void mousePressed(MouseEvent e) {
+                if (FileActions.getHasImage() == false) {
+                    JOptionPane.showMessageDialog(
+                            null,
+                            "Oops, no image has been opened. Please open an image and try again.",
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE
+                    );
+
+                    return;
+                }
 
                 imagePanel.isShowingOriginal = true;
                 System.out.println("Pressed");
@@ -390,7 +393,7 @@ public class Andie {
         scrollMenuPanel.add(Box.createVerticalStrut(16));
         // Container to center everything together
         scrollMenuPanel.add(fileMenuSection);
-    
+
         scrollMenuPanel.add(Box.createVerticalGlue());
     }
 

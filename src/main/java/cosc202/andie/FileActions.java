@@ -1,4 +1,3 @@
-
 package cosc202.andie;
 
 import java.awt.Color;
@@ -33,7 +32,6 @@ import static javax.swing.Action.SHORT_DESCRIPTION;
  * @author Steven Mills
  * @version 1.0
  */
-
 public class FileActions {
 
     /**
@@ -41,8 +39,13 @@ public class FileActions {
      */
     protected ArrayList<Action> actions;
     private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
-    private String [] iconArray = {"/Icons/open.png", "/Icons/save.png", "/Icons/copy.png", "/Icons/export.png", "/Icons/cross.png", "/Icons/lang.png"};
-    private String [] descArray = {"Open file", "Save file", "Save a copy", "Export the image", "Exit the program", "Choose the Language"};
+    private String[] iconArray = {"/Icons/open.png", "/Icons/save.png", "/Icons/copy.png", "/Icons/export.png", "/Icons/cross.png", "/Icons/lang.png"};
+    private String[] descArray = {"Open file", "Save file", "Save a copy", "Export the image", "Exit the program", "Choose the Language"};
+    private static boolean hasImageOpen = false;
+
+    public static boolean getHasImage() {
+        return hasImageOpen;
+    }
 
     /**
      * <p>
@@ -93,8 +96,7 @@ public class FileActions {
         JPanel fileMenuPanel = new JPanel();
         fileMenuPanel.setLayout(new BoxLayout(fileMenuPanel, BoxLayout.Y_AXIS));
         JMenu fileMenu = createMenu();
-        
-        
+
         for (int i = 0; i < fileMenu.getItemCount(); i++) {
             System.out.println(i);
             JMenuItem menuItem = fileMenu.getItem(i);
@@ -112,7 +114,7 @@ public class FileActions {
                     ImageIcon icon = new ImageIcon(imageURL);
                     menuButton.setIcon(icon);
                 } catch (Exception e) {
-                    
+
                     System.err.println("Cannot add icon for button: " + menuItem.getText());
                 }
                 menuButton.setText("");
@@ -120,11 +122,10 @@ public class FileActions {
                 fileMenuPanel.add(menuButton);
             }
         }
- 
+
         return fileMenuPanel;
 
     }
-   
 
     /**
      * <p>
@@ -164,6 +165,18 @@ public class FileActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+
+            if (hasImageOpen == true) {
+                int result2 = JOptionPane.showConfirmDialog(
+                        null,
+                        "Wait, You sure you want to open a new image? Any unsaved changes will be lost",
+                        "Warning",
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.WARNING_MESSAGE);
+                if (result2 == JOptionPane.NO_OPTION) {
+                    return;
+                }
+            }
             JFileChooser fileChooser = new JFileChooser();
             int result = fileChooser.showOpenDialog(target);
 
@@ -192,6 +205,7 @@ public class FileActions {
             target.repaint();
             Andie.putImagePanelOn.setVisible(true);
             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+            hasImageOpen = true;
         }
 
         /**
@@ -247,6 +261,16 @@ public class FileActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+            if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             try {
                 target.getImage().save();
             } catch (Exception ex) {
@@ -295,6 +319,16 @@ public class FileActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+            if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             JFileChooser fileChooser = new JFileChooser();
             int result = fileChooser.showSaveDialog(target);
 
@@ -349,9 +383,20 @@ public class FileActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-            System.exit(0);
-        }
+            if (hasImageOpen == true) {
+                int result2 = JOptionPane.showConfirmDialog(
+                        null,
+                        "Wait, You sure you want exit? Any unsaved changes will be lost",
+                        "Warning",
+                        JOptionPane.YES_NO_OPTION,
+                        JOptionPane.WARNING_MESSAGE);
+                if (result2 == JOptionPane.NO_OPTION) {
+                    return;
+                }
+                System.exit(0);
+            }
 
+        }
     }
 
     /**
@@ -380,16 +425,48 @@ public class FileActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+            if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             JFileChooser fileChooser = new JFileChooser();
             int result = fileChooser.showSaveDialog(target);
 
             if (result == JFileChooser.APPROVE_OPTION) {
                 try {
                     String exportFilePath = fileChooser.getSelectedFile().getCanonicalPath();
+
+                    //checks with user if they wish to continue making a transparent image into a jpg
+                    Integer result2 = null;
+                    if (target.getColorModel().hasAlpha() && (exportFilePath.toLowerCase().endsWith(".jpg") || exportFilePath.toLowerCase().endsWith(".jpeg"))) {
+                        result2 = JOptionPane.showConfirmDialog(null, """
+                                                                      Warning: This image contains transparency, but JPEG does not support transparency.
+                                                                      Transparent areas will be saved as black or white depending on the encoder.""",
+                                "Transparency Warning",
+                                JOptionPane.YES_NO_OPTION,
+                                JOptionPane.WARNING_MESSAGE);
+                    }
+                    if (result2 == JOptionPane.NO_OPTION) {
+                        return;
+                    }
                     target.getImage().saveAs(exportFilePath);
                 } catch (Exception ex) {
                     JOptionPane.showMessageDialog(null, bundle.getString("Error export file ") + ex.getMessage(),
                             bundle.getString("File Export Error"), JOptionPane.ERROR_MESSAGE);
+                          
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oh no, Your export failed. Please try again",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
                 }
             }
         }

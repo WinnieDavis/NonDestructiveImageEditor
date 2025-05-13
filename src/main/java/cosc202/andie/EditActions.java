@@ -140,10 +140,20 @@ public class EditActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-            target.getImage().undo();
-            target.repaint();
-            target.getParent().revalidate();
-            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+
+            try {
+                target.getImage().undo();
+                target.repaint();
+                target.getParent().revalidate();
+                Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Hey, theres nothing more to undo!",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+            }
 
         }
     }
@@ -186,10 +196,19 @@ public class EditActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-            target.getImage().redo();
-            target.repaint();
-            target.getParent().revalidate();
-            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+            try {
+                target.getImage().redo();
+                target.repaint();
+                target.getParent().revalidate();
+                Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+            } catch (Exception ex) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Hey, theres nothing more to redo!",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+            }
         }
     }
 
@@ -217,6 +236,16 @@ public class EditActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             //int newWidth =  *)
             target.getImage().resize(scale);
             target.repaint();
@@ -251,6 +280,16 @@ public class EditActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             target.getImage().rotate(angle);
             target.repaint();
             target.getParent().revalidate();
@@ -282,6 +321,16 @@ public class EditActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             target.getImage().flip(horizontal);
             target.repaint();
             target.getParent().revalidate();
@@ -297,6 +346,16 @@ public class EditActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             if (ImageAction.getTarget() != null) {
                 ImagePanel panel = (ImagePanel) ImageAction.getTarget();
 
@@ -329,6 +388,16 @@ public class EditActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             ImagePanel panel = (ImagePanel) ImageAction.getTarget();
 
             Color chosen = JColorChooser.showDialog(null, "Choose colour", Color.RED);

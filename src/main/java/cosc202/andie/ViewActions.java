@@ -114,6 +114,16 @@ public class ViewActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             target.setZoomNoLimitations(target.getZoom() + 10);
             target.repaint();
             target.getParent().revalidate();
@@ -162,6 +172,16 @@ public class ViewActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             target.setZoomNoLimitations(target.getZoom() - 10);
             target.repaint();
             target.getParent().revalidate();
@@ -210,6 +230,16 @@ public class ViewActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             target.setDimensions(target.getParent().getSize());//my line
             target.repaint();
             target.getParent().revalidate();

@@ -71,7 +71,7 @@ public class FilterActions {
         embossDirectional.add(new EmbossDirectionFilterAction("Top-Right", null, "Embosses diagonally from top-right", KeyEvent.VK_6, "TopRight"));
         embossDirectional.add(new EmbossDirectionFilterAction("Bottom-Left", null, "Embosses diagonally from bottom-left", KeyEvent.VK_7, "BottomLeft"));
         embossDirectional.add(new EmbossDirectionFilterAction("Bottom-Right", null, "Embosses diagonally from bottom-right", KeyEvent.VK_8, "BottomRight"));
-        
+
         //shift
         actions.add(new BlockAveragingAction(bundle.getString("Block Average"), null, bundle.getString("Apply a Block Average"), KeyEvent.VK_B));
     }
@@ -90,15 +90,15 @@ public class FilterActions {
         fileMenu.setFont(customFont);
 
         for (Action action : actions) {
-             JMenuItem menuItem = new JMenuItem(action);
+            JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY);
-            
-            if (action instanceof MeanFilterAction) { 
+
+            if (action instanceof MeanFilterAction) {
                 menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
-            }else if (action instanceof GaussianBlurAction) { 
+            } else if (action instanceof GaussianBlurAction) {
                 menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.ALT_DOWN_MASK));//
-                
-            }else{
+
+            } else {
                 menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.SHIFT_DOWN_MASK));//
             }
             fileMenu.add(menuItem);
@@ -168,6 +168,17 @@ public class FilterActions {
         @Override
         public void actionPerformed(ActionEvent e) {
 
+            if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
+
             // Determine the radius - ask the user.
             int radius = 1;
 
@@ -235,6 +246,16 @@ public class FilterActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
 
             // Determine the radius - ask the user.
             int radius = 1;
@@ -272,6 +293,16 @@ public class FilterActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
 
             // Determine the radius - ask the user.
             int radius = 1;
@@ -313,6 +344,16 @@ public class FilterActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
 
             // Create and apply the filter
             target.getImage().apply(new SharpenFilter());
@@ -344,6 +385,16 @@ public class FilterActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
 
             target.getImage().apply(new SobelFilter(type));
             target.repaint();
@@ -374,6 +425,16 @@ public class FilterActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
 
             target.getImage().apply(new EmbossDirectionFilters(type));
             target.repaint();
@@ -410,6 +471,16 @@ public class FilterActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             JPanel panel = new JPanel(new GridLayout(2, 2));
             JTextField widthField = new JTextField("5");
             JTextField heightField = new JTextField("5");

@@ -139,6 +139,16 @@ public class ColourActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             target.getImage().apply(new ConvertToGrey());
             target.repaint();
             target.getParent().revalidate();//revalidate?
@@ -167,6 +177,16 @@ Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
   
             switch (name) {
                 case "BGR":
@@ -232,6 +252,16 @@ public class ColourInversionAction extends ImageAction{
 
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             // Apply the color inversion filter
             target.getImage().apply(new Image_Inversion());
             target.repaint();
