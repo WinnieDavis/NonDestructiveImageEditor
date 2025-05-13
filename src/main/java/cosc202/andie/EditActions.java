@@ -27,8 +27,6 @@ import javax.swing.*;
  */
 public class EditActions {
 
-    private boolean ctrlRPressed = false;
-
     /**
      * A list of actions for the Edit menu.
      */
@@ -45,23 +43,23 @@ public class EditActions {
 
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
 
-        actions.add(new UndoAction(bundle.getString("Undo "), null, bundle.getString("Undo "), KeyEvent.VK_Z));
-        actions.add(new RedoAction(bundle.getString("Redo "), null, bundle.getString("Redo "), KeyEvent.VK_R));
+        actions.add(new UndoAction(bundle.getString("Undo "), null, bundle.getString("Undo "), KeyEvent.VK_Z)); // ctrl z
+        actions.add(new RedoAction(bundle.getString("Redo "), null, bundle.getString("Redo "), KeyEvent.VK_R)); // ctrl r
 
-        actions.add(new ResizeAction(bundle.getString("Resize_50% "), 0.5, KeyEvent.VK_1));
-        actions.add(new ResizeAction(bundle.getString("Resize_150% "), 1.5, KeyEvent.VK_3));
-        actions.add(new FlipAction(bundle.getString("Flip_Horizontal "), true, KeyEvent.VK_LEFT));
-        actions.add(new FlipAction(bundle.getString("Flip_Vertical "), false, KeyEvent.VK_UP));
+        actions.add(new ResizeAction(bundle.getString("Resize_50% "), 0.5, KeyEvent.VK_5)); // shift 5
+        actions.add(new ResizeAction(bundle.getString("Resize_150% "), 1.5, KeyEvent.VK_1)); // shift 1
+        actions.add(new FlipAction(bundle.getString("Flip_Horizontal "), true, KeyEvent.VK_LEFT)); // shift <-
+        actions.add(new FlipAction(bundle.getString("Flip_Vertical "), false, KeyEvent.VK_UP)); // shift ->
 
-        actions.add(new RotateAction(bundle.getString("Rotate_90 "), 90, null));
-        actions.add(new RotateAction(bundle.getString("Rotate_180 "), 180, null));
-        actions.add(new RotateAction(bundle.getString("Rotate_270 "), 270, null));
+        actions.add(new RotateAction(bundle.getString("Rotate_90 "), 90, KeyEvent.VK_9)); // shift 9
+        actions.add(new RotateAction(bundle.getString("Rotate_180 "), 180, KeyEvent.VK_8)); //shift 8
+        actions.add(new RotateAction(bundle.getString("Rotate_270 "), 270, KeyEvent.VK_7));//shift 7
 
-        actions.add(new CropAction("Crop", KeyEvent.VK_K));
-        
-        actions.add(new DrawAction("Draw Rectangle", "rectangle"));
-        actions.add(new DrawAction("Draw Oval", "oval"));
-        actions.add(new DrawAction("Draw Line", "line"));
+        actions.add(new CropAction("Crop", KeyEvent.VK_K)); //ctrl K
+
+        actions.add(new DrawAction("Draw Rectangle", "rectangle", KeyEvent.VK_R)); // shift r
+        actions.add(new DrawAction("Draw Oval", "oval", KeyEvent.VK_O)); // shift O
+        actions.add(new DrawAction("Draw Line", "line", KeyEvent.VK_L)); // shift L
     }
 
     /**
@@ -77,28 +75,32 @@ public class EditActions {
         editMenu.setForeground(Color.WHITE); // text col
         editMenu.setFont(customFont);
 
-    for (Action action : actions) {
-        JMenuItem menuItem = new JMenuItem(action);
+        for (Action action : actions) {
+            JMenuItem menuItem = new JMenuItem(action);
 
-        if (action instanceof FlipAction) {
-            FlipAction flip = (FlipAction) action;
-            if (flip.horizontal) {
-                menuItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_LEFT, KeyEvent.SHIFT_DOWN_MASK));
-            } else {
-                menuItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_UP, KeyEvent.SHIFT_DOWN_MASK));
-            }
-        } else {
-            Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY);
-            if (key != null && key != 0) {
+            if (action instanceof FlipAction) {
+                FlipAction flip = (FlipAction) action;
+                if (flip.horizontal) {
+                    menuItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_LEFT, KeyEvent.SHIFT_DOWN_MASK));
+                } else {
+                    menuItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_UP, KeyEvent.SHIFT_DOWN_MASK));
+                }
+
+            } else if (action instanceof UndoAction || action instanceof RedoAction || action instanceof CropAction) {
+                Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY);
                 menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));
+            } else {
+                Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY);
+                if (key != null && key != 0) {
+                    menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.SHIFT_DOWN_MASK));
+                }
             }
+
+            editMenu.add(menuItem);
         }
 
-        editMenu.add(menuItem);
+        return editMenu;
     }
-
-    return editMenu;
-}
 
     /**
      * <p>
@@ -292,7 +294,7 @@ public class EditActions {
         CropAction(String name, Integer mnemonic) {
             super(name, null, name, mnemonic);
         }
-               
+
         @Override
         public void actionPerformed(ActionEvent e) {
             if (ImageAction.getTarget() != null) {
@@ -314,36 +316,37 @@ public class EditActions {
             }
         }
     }
-    
-public class DrawAction extends ImageAction {
-    private String shape;
 
-    DrawAction(String name, String shape) {
-        super(name, null, name, null);
-        this.shape = shape;
-    }
+    public class DrawAction extends ImageAction {
+
+        private String shape;
+
+        DrawAction(String name, String shape, Integer menomic) {
+            super(name, null, name, menomic);
+            this.shape = shape;
+
+        }
 
         @Override
-    public void actionPerformed(ActionEvent e) {
-        ImagePanel panel = (ImagePanel) ImageAction.getTarget();
+        public void actionPerformed(ActionEvent e) {
+            ImagePanel panel = (ImagePanel) ImageAction.getTarget();
 
-        Color chosen = JColorChooser.showDialog(null, "Choose colour", Color.RED);
-        if (chosen == null) return; 
-
-        InputMap im = panel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
-        ActionMap am = panel.getActionMap();
-        im.put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "cancelDrawMode");
-        am.put("cancelDrawMode", new AbstractAction() {
-            public void actionPerformed(ActionEvent e) {
-                panel.cancelSelection();
-                panel.cancelDrawMode();
+            Color chosen = JColorChooser.showDialog(null, "Choose colour", Color.RED);
+            if (chosen == null) {
+                return;
             }
-        });
 
-        panel.requestDrawMode(shape, chosen);
+            InputMap im = panel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+            ActionMap am = panel.getActionMap();
+            im.put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "cancelDrawMode");
+            am.put("cancelDrawMode", new AbstractAction() {
+                public void actionPerformed(ActionEvent e) {
+                    panel.cancelSelection();
+                    panel.cancelDrawMode();
+                }
+            });
+
+            panel.requestDrawMode(shape, chosen);
+        }
     }
 }
-}
-
-
-           
