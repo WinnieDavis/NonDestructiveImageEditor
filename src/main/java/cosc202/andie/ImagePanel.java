@@ -1,23 +1,21 @@
 package cosc202.andie;
 
 import java.awt.*;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseWheelEvent;
-import java.awt.event.MouseWheelListener;
+import java.awt.event.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
+import cosc202.andie.DrawOperations.*;
 
 /**
  * <p>
  * UI display element for {@link EditableImage}s. .
  * </p>
- *. 
+ * .
  * <p>
- * This class extends {@link JPanel} to allow for rendering of an image, as well .
- * as zooming in and out.
+ * This class extends {@link JPanel} to allow for rendering of an image, as well
+ * . as zooming in and out.
  * </p>
- *  . 
+ * .
  * <p>
  * <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA
  * 4.0</a>
@@ -26,7 +24,7 @@ import javax.swing.*;
  * @author Steven Mills
  * @version 1.0
  */
-public class ImagePanel extends JPanel implements MouseWheelListener {
+public class ImagePanel extends JPanel implements MouseWheelListener, MouseListener, MouseMotionListener {
 
     /**
      * The image to display in the ImagePanel.
@@ -49,6 +47,12 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
      */
     private double scale;
 
+    private Point selectionStart = null;
+    private Point selectionEnd = null;
+    private boolean selecting = false;
+    private boolean cropOnSelection = false;
+    private Color drawColor = Color.RED;
+
     /**
      * <p>
      * Create a new ImagePanel.
@@ -62,7 +66,15 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
         image = new EditableImage();
         scale = 1.0;
         addMouseWheelListener(this);
-  
+        addMouseListener(this);
+        addMouseMotionListener(this);
+
+        getInputMap(WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke(KeyEvent.VK_K, InputEvent.CTRL_DOWN_MASK), "cropImage");
+        getActionMap().put("cropImage", new AbstractAction() {
+            public void actionPerformed(ActionEvent e) {
+                cropToSelectedRegion();
+            }
+        });
     }
 
     /**
@@ -104,7 +116,7 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
     @Override
     public void mouseWheelMoved(MouseWheelEvent e) {
         int amountMoved = e.getWheelRotation();
-        if (e.isControlDown()  ) {
+        if (e.isControlDown()) {
             if (amountMoved > 0) {
                 double currentZoom = this.getZoom();
                 this.setZoomNoLimitations(currentZoom + 10);
@@ -113,7 +125,7 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
                 this.setZoomNoLimitations(currentZoom - 10);
 
             }
-            
+
             this.getPreferredSize();
             this.revalidate();
             this.repaint();
@@ -141,14 +153,14 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
             zoomPercent = 200;
         }
         scale = zoomPercent / 100;
-       // System.out.println(zoomPercent);
+        // System.out.println(zoomPercent);
     }
-    
-     public void setZoomNoLimitations(double zoomPercent) {
-          if (zoomPercent < 1) {
+
+    public void setZoomNoLimitations(double zoomPercent) {
+        if (zoomPercent < 1) {
             zoomPercent = 1;
         }
-          if (zoomPercent > 3000) {
+        if (zoomPercent > 3000) {
             zoomPercent = 3000;
         }
         scale = zoomPercent / 100;
@@ -191,18 +203,215 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
         double scaleWidth = (double) panelWidth / imageWidth;
         double scaleHeight = (double) panelHeight / imageHeight;
 
-        // scales by the smallest one
-        double scaleFactor = Math.min(scaleWidth, scaleHeight); 
+            // scales by the smallest one
+            double scaleFactor = Math.min(scaleWidth, scaleHeight);
 
-        // Convert to zoom percentage
-        setZoomNoLimitations(scaleFactor * 100);
+            // Convert to zoom percentage
+            setZoomNoLimitations(scaleFactor * 100);
 
-        revalidate();
-        repaint();
-    
+            revalidate();
+            repaint();
+
+        }
     }
-}
+   
 
+    @Override
+    public void mouseClicked(MouseEvent e) {
+    }
+
+    @Override
+    public void mousePressed(MouseEvent e) {
+        if (image.hasImage()) {
+            selectionStart = e.getPoint();
+            selectionEnd = e.getPoint();
+            selecting = true;
+            repaint();
+        }
+    }
+
+    @Override
+    public void mouseReleased(MouseEvent e) {
+        if (selecting) {
+            selectionEnd = e.getPoint();
+            selecting = false;
+            repaint();
+            if (cropOnSelection) {
+                cropToSelectedRegion();
+                cropOnSelection = false;
+            }
+        }
+        if (drawOnSelection && selectionStart != null && selectionEnd != null) {
+            Point start = imagePoint(selectionStart);
+            Point end = imagePoint(selectionEnd);
+
+            switch (drawShape) {
+                case "rectangle": {
+                    int x = Math.min(start.x, end.x);
+                    int y = Math.min(start.y, end.y);
+                    int w = Math.abs(start.x - end.x);
+                    int h = Math.abs(start.y - end.y);
+                    image.apply(new DrawRectangleOperation(new Rectangle(x, y, w, h), drawColor));
+                    break;
+                }
+                case "oval": {
+                    int x = Math.min(start.x, end.x);
+                    int y = Math.min(start.y, end.y);
+                    int w = Math.abs(start.x - end.x);
+                    int h = Math.abs(start.y - end.y);
+                    image.apply(new DrawOvalOperation(new Rectangle(x, y, w, h), drawColor));
+                    break;
+                }
+                case "line": {
+                    image.apply(new DrawLineOperation(start, end, drawColor));
+                    break;
+                }
+            }
+            cancelSelection();
+            cancelDrawMode();
+            repaint();
+        }
+
+    }
+
+    @Override
+    public void mouseEntered(MouseEvent e) {
+    }
+
+    @Override
+    public void mouseExited(MouseEvent e) {
+        // if (selecting) {
+        //     cancelSelection();
+        // }
+    }
+
+    @Override
+    public void mouseDragged(MouseEvent e) {
+        if (selecting) {
+            selectionEnd = e.getPoint();
+            repaint();
+        }
+    }
+
+    @Override
+    public void mouseMoved(MouseEvent e) {
+    }
+
+    public void cancelSelection() {
+        selectionStart = null;
+        selectionEnd = null;
+        selecting = false;
+        repaint();
+    }
+
+    public Rectangle getSelectedRegion() {
+        if (selectionStart != null && selectionEnd != null) {
+            int x = Math.min(selectionStart.x, selectionEnd.x);
+            int y = Math.min(selectionStart.y, selectionEnd.y);
+            int width = Math.abs(selectionStart.x - selectionEnd.x);
+            int height = Math.abs(selectionStart.y - selectionEnd.y);
+
+            // int panelWidth = getWidth();
+            // int panelHeight = getHeight();
+            // int imgOriginalWidth = image.getCurrentImage().getWidth();
+            // int imgOriginalHeight = image.getCurrentImage().getHeight();
+            // int imgDisplayWidth = (int) Math.round(imgOriginalWidth * scale);
+            // int imgDisplayHeight = (int) Math.round(imgOriginalHeight * scale);
+            // int offsetX = (panelWidth - imgDisplayWidth) / 2;
+            // int offsetY = (panelHeight - imgDisplayHeight) / 2;
+            //
+            // int imageX = (int) Math.round((x - offsetX) / scale);
+            // int imageY = (int) Math.round((y - offsetY) / scale);
+            // int imageWidth = (int) Math.round(width / scale);
+            // int imageHeight = (int) Math.round(height / scale);
+            // imageX = Math.max(0, Math.min(imageX, imgOriginalWidth - 1));
+            // imageY = Math.max(0, Math.min(imageY, imgOriginalHeight - 1));
+            // imageWidth = Math.min(imageWidth, imgOriginalWidth - imageX);
+            // imageHeight = Math.min(imageHeight, imgOriginalHeight - imageY);
+            // return new Rectangle(imageX, imageY, imageWidth, imageHeight);
+            return new Rectangle(x, y, width, height);
+        }
+        return null;
+    }
+
+    public void cropToSelectedRegion() {
+        if (image.hasImage()) {
+            Rectangle region = getSelectedRegion();
+            if (region != null && region.width > 0 && region.height > 0) {
+                BufferedImage current = image.getCurrentImage();
+
+                int panelWidth = this.getWidth();
+                int panelHeight = this.getHeight();
+                int imgWidth = (int) (current.getWidth() * scale);
+                int imgHeight = (int) (current.getHeight() * scale);
+                int offsetX = (panelWidth - imgWidth) / 2;
+                int offsetY = (panelHeight - imgHeight) / 2;
+
+                int imageX = (int) ((region.x - offsetX) / scale);
+                int imageY = (int) ((region.y - offsetY) / scale);
+                int imageWidth = (int) (region.width / scale);
+                int imageHeight = (int) (region.height / scale);
+
+                imageX = Math.max(0, Math.min(imageX, current.getWidth() - 1));
+                imageY = Math.max(0, Math.min(imageY, current.getHeight() - 1));
+                imageWidth = Math.min(imageWidth, current.getWidth() - imageX);
+                imageHeight = Math.min(imageHeight, current.getHeight() - imageY);
+
+                BufferedImage cropped = current.getSubimage(imageX, imageY, imageWidth, imageHeight);
+                image.apply(new CropOperation(imageX, imageY, imageWidth, imageHeight));
+                cancelSelection();
+                revalidate();
+                repaint();
+            }
+        }
+    }
+
+    public void requestCropMode() {
+        cropOnSelection = true;
+    }
+
+    public void cancelCropMode() {
+        cropOnSelection = false;
+    }
+
+//    public enum DrawMode{
+//    NONE, RECTANGLE, OVAL, LINE
+//    }
+//    private DrawMode drawMode = DrawMode.NONE;
+//    public void requestDrawMode(DrawMode mode){
+//    this.drawMode = mode;
+//    }
+    private boolean drawOnSelection = false;
+    private String drawShape = null;
+
+    public void requestDrawMode(String shape, Color color) {
+        drawOnSelection = true;
+        drawShape = shape;
+        drawColor = color;
+    }
+
+    public void cancelDrawMode() {
+        drawOnSelection = false;
+        drawShape = null;
+    }
+
+    private int imageX(int screenX) {
+        int panelWidth = getWidth();
+        int imgWidth = (int) (image.getCurrentImage().getWidth() * scale);
+        int offsetX = (panelWidth - imgWidth) / 2;
+        return (int) ((screenX - offsetX) / scale);
+    }
+
+    private int imageY(int screenY) {
+        int panelHeight = getHeight();
+        int imgHeight = (int) (image.getCurrentImage().getHeight() * scale);
+        int offsetY = (panelHeight - imgHeight) / 2;
+        return (int) ((screenY - offsetY) / scale);
+    }
+
+    private Point imagePoint(Point screen) {
+        return new Point(imageX(screen.x), imageY(screen.y));
+    }
 
     /**
      * <p>
@@ -214,31 +423,47 @@ public class ImagePanel extends JPanel implements MouseWheelListener {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-      
-            if (image.hasImage()) {
+
+        if (image.hasImage()) {
             Graphics2D g2 = (Graphics2D) g.create();
             int panelWidth = this.getWidth();
             int panelHeight = this.getHeight();
             int imgWidth = (int) (image.getCurrentImage().getWidth() * scale);
-        int imgHeight = (int) (image.getCurrentImage().getHeight() * scale);
+            int imgHeight = (int) (image.getCurrentImage().getHeight() * scale);
             //g2.translate(widthOfPanel/4, heightOfPanel/4);
             int x = (panelWidth - imgWidth) / 2;
-        int y = (panelHeight - imgHeight) / 2;
+            int y = (panelHeight - imgHeight) / 2;
 
-        g2.scale(scale, scale);
-        if(isShowingOriginal == true){
+            g2.scale(scale, scale);
+            g2.drawImage(image.getCurrentImage(), null, (int) (x / scale), (int) (y / scale));
 
-        g2.drawImage(image.getOriginalImage(), null, (int)(x / scale), (int)(y / scale));
-    }else{
-         g2.drawImage(image.getCurrentImage(), null, (int)(x / scale), (int)(y / scale));
-     
+            if (selecting && selectionStart != null && selectionEnd != null) {
+                Graphics2D g2Selection = (Graphics2D) g.create();
+                g2Selection.setColor(Color.BLACK);
+                g2Selection.setStroke(new BasicStroke(1));
+
+                if ("line".equalsIgnoreCase(drawShape)) {
+                    g2Selection.drawLine(
+                            selectionStart.x,
+                            selectionStart.y,
+                            selectionEnd.x,
+                            selectionEnd.y
+                    );
+                } else if ("oval".equalsIgnoreCase(drawShape)) {
+                    int ovalX = Math.min(selectionStart.x, selectionEnd.x);
+                    int ovalY = Math.min(selectionStart.y, selectionEnd.y);
+                    int ovalWidth = Math.abs(selectionStart.x - selectionEnd.x);
+                    int ovalHeight = Math.abs(selectionStart.y - selectionEnd.y);
+                    g2Selection.drawOval(ovalX, ovalY, ovalWidth, ovalHeight);
+                } else {
+                    int rectX = Math.min(selectionStart.x, selectionEnd.x);
+                    int rectY = Math.min(selectionStart.y, selectionEnd.y);
+                    int rectWidth = Math.abs(selectionStart.x - selectionEnd.x);
+                    int rectHeight = Math.abs(selectionStart.y - selectionEnd.y);
+                    g2Selection.drawRect(rectX, rectY, rectWidth, rectHeight);
+                }
+            }
+            g2.dispose();
         }
-           g2.dispose();
     }
     }
-
-    
-    
-}
-
-

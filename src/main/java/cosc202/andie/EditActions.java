@@ -53,9 +53,15 @@ public class EditActions {
         actions.add(new FlipAction(bundle.getString("Flip_Horizontal "), true, KeyEvent.VK_LEFT));
         actions.add(new FlipAction(bundle.getString("Flip_Vertical "), false, KeyEvent.VK_UP));
 
-        actions.add(new RotateAction(bundle.getString("Rotate_90 "), 90, KeyEvent.VK_9));
-        actions.add(new RotateAction(bundle.getString("Rotate_180 "), 180, KeyEvent.VK_8));
-        actions.add(new RotateAction(bundle.getString("Rotate_270 "), 270, KeyEvent.VK_7));
+        actions.add(new RotateAction(bundle.getString("Rotate_90 "), 90, null));
+        actions.add(new RotateAction(bundle.getString("Rotate_180 "), 180, null));
+        actions.add(new RotateAction(bundle.getString("Rotate_270 "), 270, null));
+
+        actions.add(new CropAction("Crop", KeyEvent.VK_K));
+        
+        actions.add(new DrawAction("Draw Rectangle", "rectangle"));
+        actions.add(new DrawAction("Draw Oval", "oval"));
+        actions.add(new DrawAction("Draw Line", "line"));
     }
 
     /**
@@ -66,10 +72,10 @@ public class EditActions {
      * @return The edit menu UI element.
      */
     public JMenu createMenu() {
-    JMenu editMenu = new JMenu(bundle.getString("Edit"));
-    Font customFont = new Font("SanSerif", Font.PLAIN, 14);
-    editMenu.setForeground(Color.WHITE);
-    editMenu.setFont(customFont);
+        JMenu editMenu = new JMenu(bundle.getString("Edit"));
+        Font customFont = new Font("SanSerif", Font.PLAIN, 14);
+        editMenu.setForeground(Color.WHITE); // text col
+        editMenu.setFont(customFont);
 
     for (Action action : actions) {
         JMenuItem menuItem = new JMenuItem(action);
@@ -280,4 +286,64 @@ public class EditActions {
             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
+
+    public class CropAction extends ImageAction {
+
+        CropAction(String name, Integer mnemonic) {
+            super(name, null, name, mnemonic);
+        }
+               
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            if (ImageAction.getTarget() != null) {
+                ImagePanel panel = (ImagePanel) ImageAction.getTarget();
+
+                InputMap inputMap = panel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+                ActionMap actionMap = panel.getActionMap();
+
+                inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "cancelCropMode");
+                actionMap.put("cancelCropMode", new AbstractAction() {
+                    @Override
+                    public void actionPerformed(ActionEvent e) {
+                        panel.cancelSelection();
+                        panel.cancelCropMode();
+                    }
+                });
+
+                panel.requestCropMode();
+            }
+        }
+    }
+    
+public class DrawAction extends ImageAction {
+    private String shape;
+
+    DrawAction(String name, String shape) {
+        super(name, null, name, null);
+        this.shape = shape;
+    }
+
+        @Override
+    public void actionPerformed(ActionEvent e) {
+        ImagePanel panel = (ImagePanel) ImageAction.getTarget();
+
+        Color chosen = JColorChooser.showDialog(null, "Choose colour", Color.RED);
+        if (chosen == null) return; 
+
+        InputMap im = panel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+        ActionMap am = panel.getActionMap();
+        im.put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "cancelDrawMode");
+        am.put("cancelDrawMode", new AbstractAction() {
+            public void actionPerformed(ActionEvent e) {
+                panel.cancelSelection();
+                panel.cancelDrawMode();
+            }
+        });
+
+        panel.requestDrawMode(shape, chosen);
+    }
 }
+}
+
+
+           

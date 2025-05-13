@@ -47,3 +47,24 @@ deploy-job:      # This job runs in the deploy stage.
   script:
     - echo "Deploying application..."
     - echo "Application successfully deployed."
+
+pages:  # publish Javadoc website
+  tags:
+    - docker
+  image: gradle:8-jdk17-alpine
+  stage: build
+  script:
+    - set +o pipefail
+    - chmod +x ./gradlew 
+    - ./gradlew javadoc
+    #javadoc -d docs $(find src/main -name '*.java') - line not working with dradle dependancy!
+    - mkdir public
+    - echo 'test' > public/test.txt
+    - mv build/docs/javadoc public/docs
+    - ls -R public | head
+    - echo 'first ten public/ files listed'
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
