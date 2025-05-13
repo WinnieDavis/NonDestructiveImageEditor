@@ -47,7 +47,7 @@ public class PresetActions {
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
         //shift
         actions.add(new ApplyMacroAction("Load Preset", null, "Loads a preset", KeyEvent.VK_L));
-        
+
         //both of the following use alt
         actions.add(new RecordMacroAction("Record Macro", null, "records a applied edits", KeyEvent.VK_R));
         actions.add(new StopRecordMacroAction("End Macro Recording", null, "ends macro recording and saves", KeyEvent.VK_E));
@@ -71,18 +71,17 @@ public class PresetActions {
         for (Action action : actions) {
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
-            if(action instanceof ApplyMacroAction){
+            if (action instanceof ApplyMacroAction) {
                 menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.SHIFT_DOWN_MASK));//
-            }else {  // Only if a valid key is set
+            } else {  // Only if a valid key is set
                 menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.ALT_DOWN_MASK));//
             }
             fileMenu.add(menuItem);
         }
         return fileMenu;
     }
-        
 
-     public class ApplyMacroAction extends ImageAction {
+    public class ApplyMacroAction extends ImageAction {
 
         ApplyMacroAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
@@ -90,6 +89,16 @@ public class PresetActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
+            if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             JFileChooser chooser = new JFileChooser(new File("presets/"));
             chooser.setDialogTitle("Load Preset");
             chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Macro Presets (*.ops)", "ops"));
@@ -116,7 +125,6 @@ public class PresetActions {
         }
     }
 
-
     public class SaveMacroAction extends ImageAction {
 
         private Macro macroToSave;
@@ -128,6 +136,16 @@ public class PresetActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
+            if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             if (macroToSave == null) {
                 JOptionPane.showMessageDialog(null,
                         "There is no recorded macro to save.\nPlease record some edits first.",
@@ -163,13 +181,22 @@ public class PresetActions {
 
     public class RecordMacroAction extends ImageAction {
 
-
         RecordMacroAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
         }
 
         @Override
         public void actionPerformed(ActionEvent e) {
+            if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
 
             Andie.currentMacro = new Macro();   // Start a new macro
             Andie.isRecording = true;
@@ -177,9 +204,8 @@ public class PresetActions {
 
         }
     }
-    
-      public class StopRecordMacroAction extends ImageAction {
 
+    public class StopRecordMacroAction extends ImageAction {
 
         StopRecordMacroAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
@@ -187,10 +213,20 @@ public class PresetActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-            
+            if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
+
             if (Andie.isRecording == false) {
                 JOptionPane.showMessageDialog(null, "Warning, you have not started recording yet", "Macro Save Error", JOptionPane.WARNING_MESSAGE);
-            
+
             } else {
                 Andie.isRecording = false;
 
@@ -216,15 +252,13 @@ public class PresetActions {
                         Andie.currentMacro.saveToFile(presetFile);
                         JOptionPane.showMessageDialog(null, "Macro saved!");
                     }
-                     
-                }
-              Andie.isRecording = false;   
-            }
-             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
 
+                }
+                Andie.isRecording = false;
+            }
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
 
         }
     }
-
 
 }

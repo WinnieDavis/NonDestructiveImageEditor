@@ -5,6 +5,7 @@ import java.util.*;
 import java.io.*;
 import java.awt.image.*;
 import javax.imageio.*;
+import javax.swing.JOptionPane;
 
 /**
  * <p>
@@ -234,6 +235,16 @@ class EditableImage {
 //    }
     
     public void save() throws Exception {
+             if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
     if (this.opsFilename == null) {
         //get rid of extension
         int dotIndex = imageFilename.lastIndexOf(".");
@@ -273,6 +284,16 @@ class EditableImage {
      * @throws Exception If something goes wrong.
      */
     public void saveAs(String imageFilename) throws Exception {
+             if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
         this.imageFilename = imageFilename;
         this.opsFilename = imageFilename + ".ops";
         save();
