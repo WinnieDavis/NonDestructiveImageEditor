@@ -45,7 +45,7 @@ public class FilterActions {
         actions.add(new SharpenFilterAction(bundle.getString("Sharpen filter"), null, bundle.getString("Apply a sharpen filter"), KeyEvent.VK_S));
         actions.add(new GaussianBlurAction(bundle.getString("Gaussian blur"), null, bundle.getString("Apply a Gaussian blue"), KeyEvent.VK_B));
         actions.add(new MedianFilterAction(bundle.getString("Median Filter"), null, bundle.getString("Apply a Median Filter"), KeyEvent.VK_F));
-        actions.add(new RandomScatteringAction("Random Scattering", null, ("Apply a Random Scattering"), KeyEvent.VK_J));
+        actions.add(new RandomScatteringAction(bundle.getString("Random Scattering"), null, bundle.getString("Apply a Random Scattering Filter"), KeyEvent.VK_J));
 
     }
 
@@ -285,20 +285,23 @@ public class FilterActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-            try {
-                String input = JOptionPane.showInputDialog(null, "Enter scatter radius (e.g., 5):", "Random Scattering", JOptionPane.QUESTION_MESSAGE);
-                if (input != null) {
-                    int radius = Integer.parseInt(input);
-                    if (radius >= 0) {
-                        target.getImage().apply(new RandomScattering(radius));
-                        target.repaint();
-                        target.getParent().revalidate();
-                    } else {
-                        JOptionPane.showMessageDialog(null, "Radius must be non-negative.");
-                    }
-                }
-            } catch (NumberFormatException ex) {
-                JOptionPane.showMessageDialog(null, "Invalid radius input.");
+            // Set default radius and spinner model
+            int radius = 1;
+            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 100, 1);  // Adjust max value as needed
+            JSpinner radiusSpinner = new JSpinner(radiusModel);
+
+            // Show dialog with spinner
+            int option = JOptionPane.showOptionDialog(null,radiusSpinner,bundle.getString("Enter filter radius"),JOptionPane.OK_CANCEL_OPTION,JOptionPane.QUESTION_MESSAGE,null,null,null);
+
+            // Handle user input
+            if (option == JOptionPane.OK_OPTION) {
+                radius = radiusModel.getNumber().intValue();
+
+                // Apply the operation
+                target.getImage().apply(new RandomScattering(radius));
+                target.repaint();
+                target.getParent().revalidate();
+
             }
         }
     }
