@@ -49,9 +49,11 @@ public class FilterActions {
         //shift
         actions.add(new SharpenFilterAction(bundle.getString("Sharpen filter"), null, bundle.getString("Apply a sharpen filter"), KeyEvent.VK_S));
         //alt
-        actions.add(new GaussianBlurAction(bundle.getString("Gaussian blur"), null, bundle.getString("Apply a Gaussian blue"), KeyEvent.VK_G));
+        actions.add(new GaussianBlurAction(bundle.getString("Gaussian blur"), null, bundle.getString("Apply a Gaussian blur"), KeyEvent.VK_G));
         // shift
         actions.add(new MedianFilterAction(bundle.getString("Median Filter"), null, bundle.getString("Apply a Median Filter"), KeyEvent.VK_E));
+        
+        actions.add(new RandomScatteringAction(bundle.getString("Random Scattering"), null, bundle.getString("Apply a Random Scattering Filter"), KeyEvent.VK_R));
 
         sorbelFilters = new ArrayList<>();
 
