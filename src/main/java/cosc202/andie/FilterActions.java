@@ -52,6 +52,8 @@ public class FilterActions {
         actions.add(new GaussianBlurAction(bundle.getString("Gaussian blur"), null, bundle.getString("Apply a Gaussian blue"), KeyEvent.VK_G));
         // shift
         actions.add(new MedianFilterAction(bundle.getString("Median Filter"), null, bundle.getString("Apply a Median Filter"), KeyEvent.VK_E));
+        
+        actions.add(new RandomScatteringAction(bundle.getString("Random Scattering"), null, bundle.getString("Apply a Random Scattering Filter"), KeyEvent.VK_R));
 
         sorbelFilters = new ArrayList<>();
 
