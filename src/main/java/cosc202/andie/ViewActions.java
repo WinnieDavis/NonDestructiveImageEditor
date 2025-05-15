@@ -45,7 +45,7 @@ public class ViewActions {
         actions = new ArrayList<>();
         actions.add(new ZoomInAction(bundle.getString("Zoom In"), null, bundle.getString("Zoom In"), KeyEvent.VK_PLUS)); // no VK +/- exists for KeyEvent package
         actions.add(new ZoomOutAction(bundle.getString("Zoom Out"), null, bundle.getString("Zoom Out"), KeyEvent.VK_MINUS));
-        actions.add(new ZoomFullAction(bundle.getString("Zoom Fill Screen"), null, bundle.getString("Zoom Full"), KeyEvent.VK_1));
+        actions.add(new ZoomFullAction(bundle.getString("Zoom Fill Screen"), null, bundle.getString("Zoom Full"), KeyEvent.VK_Z));
     }
 
     /**
@@ -65,7 +65,7 @@ public class ViewActions {
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
             if (key != null && key != 0) {  // Only if a valid key is set
-                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.SHIFT_DOWN_MASK));//
             }
             viewMenu.add(menuItem);
         }
@@ -114,6 +114,16 @@ public class ViewActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             target.setZoomNoLimitations(target.getZoom() + 10);
             target.repaint();
             target.getParent().revalidate();
@@ -162,6 +172,16 @@ public class ViewActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             target.setZoomNoLimitations(target.getZoom() - 10);
             target.repaint();
             target.getParent().revalidate();
@@ -210,6 +230,16 @@ public class ViewActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             target.setDimensions(target.getParent().getSize());//my line
             target.repaint();
             target.getParent().revalidate();

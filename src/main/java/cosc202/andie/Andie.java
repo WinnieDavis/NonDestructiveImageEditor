@@ -95,10 +95,13 @@ public class Andie {
      */
     public static void createAndShowGUI() throws Exception {
         if (frame != null) {
-            frame.dispose();
+            Andie.frame.dispose();
+            Andie.loadFrame = new JFrame();
+            Andie.putImagePanelOn = new JPanel();
+
         }
 
-        SwingUtilities.invokeAndWait(() -> {
+        SwingUtilities.invokeLater(() -> {
             try {
                 LoadingScreen.showLoadingScreen();
             } catch (InterruptedException ex) {
@@ -108,6 +111,7 @@ public class Andie {
         Thread.sleep(1000);
 
         frame = new JFrame("ANDIE");
+        frame.setFocusTraversalPolicy(new LayoutFocusTraversalPolicy()); // my box layout was causing issues
 
         setUpDatabase();
         addIcon();
@@ -118,6 +122,11 @@ public class Andie {
         frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
+
+        File presetDir = new File("presets");
+        if (!presetDir.exists()) {
+            presetDir.mkdirs();
+        }
 
     }
 
@@ -217,27 +226,40 @@ public class Andie {
         menuSplitPane.setResizeWeight(0.9); // Allocates 10% to the menu, 90% to the image
         frame.add(menuSplitPane);
 
-        JToggleButton fileMenuToggle = new JToggleButton("▶ " + ("Quick Actions"));
+        // JPanel quickActionsPanel = new JPanel();
+        JToggleButton quickActionsPanelTitle = new JToggleButton("▶ " + ("Quick Actions"));
+        quickActionsPanelTitle.setBorder(new EmptyBorder(10, 20, 10, 20));
+        quickActionsPanelTitle.setFont(new Font("Arial", Font.BOLD, 20));
+        quickActionsPanelTitle.setForeground(Color.WHITE);
+
         JPanel hiddenFileMenu = new JPanel();
         hiddenFileMenu.setLayout(new BoxLayout(hiddenFileMenu, BoxLayout.Y_AXIS));
         hiddenFileMenu.setAlignmentX(Component.LEFT_ALIGNMENT);//aligns to left
         hiddenFileMenu.setVisible(false);
+        //hiddenFileMenu.setOpaque(false);
+        hiddenFileMenu.setBackground(new Color(50, 50, 50));
 
-        fileMenuToggle.setFont(new Font("Arial", Font.PLAIN, 15));
-        fileMenuToggle.setBackground(new Color(70, 70, 70));
-        fileMenuToggle.setForeground(Color.WHITE);
-        fileMenuToggle.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+        quickActionsPanelTitle.setBackground(new Color(70, 70, 70));
+        quickActionsPanelTitle.setForeground(Color.WHITE);
+        //quickActionsPanelTitle.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+        quickActionsPanelTitle.setFont(new Font("Arial", Font.BOLD, 20));
+        quickActionsPanelTitle.setForeground(Color.WHITE);
         //DELECTE fileMenuToggle.setFocusPainted(false);
-        fileMenuToggle.setAlignmentX(Component.LEFT_ALIGNMENT);
+        quickActionsPanelTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
+        noPresetsLabel.setVisible(true);
 
         ///get file menu from file actions
         FileActions fileActions2 = new FileActions();
-        
+
         // ADD extra Original view button----------------
         JPanel fileMenuPanel = fileActions2.createPanelMenu();
 
         //---------------
-        JButton menuItem3 = new JButton("View Original");
+        JButton menuItem3 = new JButton("");
+        java.net.URL imageURL = FileActions.class.getResource("/Icons/eye.png");
+        ImageIcon icon = new ImageIcon(imageURL);
+        menuItem3.setIcon(icon);
+        menuItem3.setToolTipText("Hold to view original image");
         fileMenuPanel.add(menuItem3);
         fileMenuPanel.setLayout(new GridLayout(0, 2, 10, 10)); // 0 rows (auto), 2 columns, 10px gap
         fileMenuPanel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
@@ -253,24 +275,27 @@ public class Andie {
         JPanel fileMenuSection = new JPanel();
         fileMenuSection.setLayout(new BoxLayout(fileMenuSection, BoxLayout.Y_AXIS));
         fileMenuSection.setOpaque(false);
+        fileMenuSection.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
         fileMenuSection.setAlignmentX(Component.CENTER_ALIGNMENT);
-        fileMenuToggle.setAlignmentX(Component.CENTER_ALIGNMENT);
-        fileMenuSection.add(fileMenuToggle);
+        quickActionsPanelTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
+        fileMenuSection.add(quickActionsPanelTitle);
         hiddenFileMenu.setAlignmentX(Component.CENTER_ALIGNMENT);
         fileMenuSection.add(hiddenFileMenu);
+        hiddenFileMenu.setVisible(true);
+        quickActionsPanelTitle.setText("▼ " + ("Quick Actions"));
 
         // Action listener for all menu toggles :p
-        fileMenuToggle.addActionListener(new ActionListener() {
+        quickActionsPanelTitle.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if (e.getSource() == fileMenuToggle && !hiddenFileMenu.isVisible()) {
+                if (e.getSource() == quickActionsPanelTitle && !hiddenFileMenu.isVisible()) {
                     hiddenFileMenu.setVisible(true);
-                    fileMenuToggle.setText("▼ " + ("Quick Actions"));
+                    quickActionsPanelTitle.setText("▼ " + ("Quick Actions"));
                     hiddenFileMenu.revalidate();
                     hiddenFileMenu.repaint();
-                } else if (e.getSource() == fileMenuToggle && hiddenFileMenu.isVisible()) {
+                } else if (e.getSource() == quickActionsPanelTitle && hiddenFileMenu.isVisible()) {
                     hiddenFileMenu.setVisible(false);
-                    fileMenuToggle.setText("▶ " + "Quick Actions");
+                    quickActionsPanelTitle.setText("▶ " + "Quick Actions");
 
                     hiddenFileMenu.revalidate();
                     hiddenFileMenu.repaint();
@@ -288,7 +313,7 @@ public class Andie {
 
         //adding the  mini macro images
         presetPanelMiniIms.setLayout(new BoxLayout(presetPanelMiniIms, BoxLayout.Y_AXIS));
-        presetPanelMiniIms.setBorder(new EmptyBorder(10, 10, 10, 10));
+        presetPanelMiniIms.setBorder(new EmptyBorder(10, 10, 40, 40));
         Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
 
 // 4. Styled preset panel
@@ -328,30 +353,39 @@ public class Andie {
 //Adding to scrollMenuPanel
         scrollMenuPanel.removeAll();
         scrollMenuPanel.add(Box.createVerticalStrut(8));
-        
-      
-       
-        menuItem3.addMouseListener(new MouseAdapter(){
+
+        menuItem3.addMouseListener(new MouseAdapter() {
+
             @Override
             public void mousePressed(MouseEvent e) {
-       
+                if (FileActions.getHasImage() == false) {
+                    JOptionPane.showMessageDialog(
+                            null,
+                            "Oops, no image has been opened. Please open an image and try again.",
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE
+                    );
+
+                    return;
+                }
+
                 imagePanel.isShowingOriginal = true;
                 System.out.println("Pressed");
                 imagePanel.repaint();
-                
+
             }
 
             @Override
             public void mouseReleased(MouseEvent e) {
-    
+
                 imagePanel.isShowingOriginal = false;
-                 imagePanel.repaint();
-                
+                imagePanel.repaint();
+
             }
 
         });
-          //JPanel originalViewWrap = new JPanel();
-       // originalViewWrap.add(viewOriginalPic);
+        //JPanel originalViewWrap = new JPanel();
+        // originalViewWrap.add(viewOriginalPic);
 
         scrollMenuPanel.add(tooBarTitlPanel);
         scrollMenuPanel.add(Box.createVerticalStrut(2));
@@ -361,14 +395,14 @@ public class Andie {
         scrollMenuPanel.add(fileMenuSection);
 
         scrollMenuPanel.add(Box.createVerticalGlue());
-  }
+    }
 
     public static void refreshPresetThumbnails(JPanel presetPanelMiniIms) {
         presetPanelMiniIms.removeAll();
 
         try {
 
-            presetOrganiser.loadAllMacrosFromFolder(new File("presets"));
+            presetOrganiser.loadAllMacrosFromFolder(new File("presets/"));
 
             BufferedImage baseForPreview = EditableImage.deepCopy(imagePanel.getImage().getCurrentImage());
 

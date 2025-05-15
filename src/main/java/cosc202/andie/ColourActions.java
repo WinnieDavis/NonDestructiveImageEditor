@@ -49,18 +49,19 @@ public class ColourActions {
      * </p>
      */
     public ColourActions() {
+        // The following are all Shift keyshortcuts
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
         actions = new ArrayList<>();
-        actions.add(new ConvertToGreyAction(bundle.getString("Greyscale"), null, bundle.getString("Convert to greyscale"), KeyEvent.VK_G));
+        actions.add(new ConvertToGreyAction(bundle.getString("Greyscale"), null, bundle.getString("Convert to greyscale"), KeyEvent.VK_G)); 
         //actions.add(new ColourChanelCyclingAction("ColourChanelCycilng", null, "Colour Chanel Cycle", KeyEvent.VK_D));
 
         colorActions = new ArrayList<>();
-        colorActions.add(new ColourChanelCyclingAction(bundle.getString("RGB"), null, bundle.getString("RGB"), KeyEvent.VK_2));
-        colorActions.add(new ColourChanelCyclingAction(bundle.getString("GBR"), null, bundle.getString("GBR"), KeyEvent.VK_3));
-        colorActions.add(new ColourChanelCyclingAction(bundle.getString("BRG"), null, bundle.getString("BRG"), KeyEvent.VK_4));// this one change to
-        colorActions.add(new ColourChanelCyclingAction(bundle.getString("RBG"), null, bundle.getString("RBG"), KeyEvent.VK_5));
-        colorActions.add(new ColourChanelCyclingAction(bundle.getString("GRB"), null, bundle.getString("GRB"), KeyEvent.VK_6));
-        colorActions.add(new ColourChanelCyclingAction(bundle.getString("BGR"), null, bundle.getString("BGR"), KeyEvent.VK_7));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("RGB"), null, bundle.getString("RGB"), KeyEvent.VK_1));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("GBR"), null, bundle.getString("GBR"), KeyEvent.VK_2));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("BRG"), null, bundle.getString("BRG"), KeyEvent.VK_3));// this one change to
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("RBG"), null, bundle.getString("RBG"), KeyEvent.VK_4));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("GRB"), null, bundle.getString("GRB"), KeyEvent.VK_5));
+        colorActions.add(new ColourChanelCyclingAction(bundle.getString("BGR"), null, bundle.getString("BGR"), KeyEvent.VK_6));
         actions.add(new ColourInversionAction(bundle.getString("Invert Colors"), null, bundle.getString("Invert the colors of the image"), KeyEvent.VK_I));
     }
 
@@ -81,7 +82,7 @@ public class ColourActions {
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
             if (key != null && key != 0) {  // Only if a valid key is set
-                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.SHIFT_DOWN_MASK));//
             }
             fileMenu.add(menuItem);
         }
@@ -91,7 +92,7 @@ public class ColourActions {
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
             if (key != null && key != 0) {  // Only if a valid key is set
-                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.CTRL_DOWN_MASK));//
+                menuItem.setAccelerator(KeyStroke.getKeyStroke(key, KeyEvent.SHIFT_DOWN_MASK));//
             }
             colourCycleMenu.add(menuItem);
         }
@@ -138,6 +139,16 @@ public class ColourActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             target.getImage().apply(new ConvertToGrey());
             target.repaint();
             target.getParent().revalidate();//revalidate?
@@ -166,6 +177,16 @@ Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
          */
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
   
             switch (name) {
                 case "BGR":
@@ -231,6 +252,16 @@ public class ColourInversionAction extends ImageAction{
 
         @Override
         public void actionPerformed(ActionEvent e) {
+                 if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             // Apply the color inversion filter
             target.getImage().apply(new Image_Inversion());
             target.repaint();
