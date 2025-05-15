@@ -52,27 +52,27 @@ public class FilterActions {
         actions.add(new GaussianBlurAction(bundle.getString("Gaussian blur"), null, bundle.getString("Apply a Gaussian blur"), KeyEvent.VK_G));
         // shift
         actions.add(new MedianFilterAction(bundle.getString("Median Filter"), null, bundle.getString("Apply a Median Filter"), KeyEvent.VK_E));
-        
+
         actions.add(new RandomScatteringAction(bundle.getString("Random Scattering"), null, bundle.getString("Apply a Random Scattering Filter"), KeyEvent.VK_R));
 
         sorbelFilters = new ArrayList<>();
 
         //All shift shortcuts
-        sorbelFilters.add(new SobelFilterAction("Combined Sobel filter", null, "Apply combined sobel filter", KeyEvent.VK_C, "sobel"));
-        sorbelFilters.add(new SobelFilterAction("Horizontal Sobel filter", null, "Apply horizontal sobel filter", KeyEvent.VK_H, "hori"));
-        sorbelFilters.add(new SobelFilterAction("Vertical Sobel filter", null, "Apply vertical sobel filter", KeyEvent.VK_V, "verti"));
-        sorbelFilters.add(new SobelFilterAction("Roberts Cross (Diagonal) Filter", null, "Apply a roberts cross sobel filter", KeyEvent.VK_X, "rob"));
-        embossDirectional = new ArrayList<>();
+        sorbelFilters.add(new SobelFilterAction(bundle.getString("Combined Sobel filter"), null, bundle.getString("Apply combined sobel filter"), KeyEvent.VK_C, "sobel"));
+        sorbelFilters.add(new SobelFilterAction(bundle.getString("Horizontal Sobel filter"), null, bundle.getString("Apply horizontal sobel filter"), KeyEvent.VK_H, "hori"));
+        sorbelFilters.add(new SobelFilterAction(bundle.getString("Vertical Sobel filter"), null, bundle.getString("Apply vertical sobel filter"), KeyEvent.VK_V, "verti"));
+        sorbelFilters.add(new SobelFilterAction(bundle.getString("Roberts Cross (Diagonal) Filter"), null, bundle.getString("Apply a roberts cross sobel filter"), KeyEvent.VK_X, "rob"));
 
+        embossDirectional = new ArrayList<>();
         //All alt key shortcuts
-        embossDirectional.add(new EmbossDirectionFilterAction("Left to Right", null, "Embosses left to right", KeyEvent.VK_1, "LeftToRight"));
-        embossDirectional.add(new EmbossDirectionFilterAction("Right to Left", null, "Embosses right to left", KeyEvent.VK_2, "RightToLeft"));
-        embossDirectional.add(new EmbossDirectionFilterAction("Top to Bottom", null, "Embosses top to bottom", KeyEvent.VK_3, "TopToBottom"));
-        embossDirectional.add(new EmbossDirectionFilterAction("Bottom to Top", null, "Embosses bottom to top", KeyEvent.VK_4, "BottomToTop"));
-        embossDirectional.add(new EmbossDirectionFilterAction("Top-Left", null, "Embosses diagonally from top-left", KeyEvent.VK_5, "TopLeft"));
-        embossDirectional.add(new EmbossDirectionFilterAction("Top-Right", null, "Embosses diagonally from top-right", KeyEvent.VK_6, "TopRight"));
-        embossDirectional.add(new EmbossDirectionFilterAction("Bottom-Left", null, "Embosses diagonally from bottom-left", KeyEvent.VK_7, "BottomLeft"));
-        embossDirectional.add(new EmbossDirectionFilterAction("Bottom-Right", null, "Embosses diagonally from bottom-right", KeyEvent.VK_8, "BottomRight"));
+        embossDirectional.add(new EmbossDirectionFilterAction(bundle.getString("Left to Right"), null, bundle.getString("Embosses left to right"), KeyEvent.VK_1, "LeftToRight"));
+        embossDirectional.add(new EmbossDirectionFilterAction(bundle.getString("Right to Left"), null, bundle.getString("Embosses right to left"), KeyEvent.VK_2, "RightToLeft"));
+        embossDirectional.add(new EmbossDirectionFilterAction(bundle.getString("Top to Bottom"), null, bundle.getString("Embosses top to bottom"), KeyEvent.VK_3, "TopToBottom"));
+        embossDirectional.add(new EmbossDirectionFilterAction(bundle.getString("Bottom to Top"), null, bundle.getString("Embosses bottom to top"), KeyEvent.VK_4, "BottomToTop"));
+        embossDirectional.add(new EmbossDirectionFilterAction(bundle.getString("Top-Left"), null, bundle.getString("Embosses diagonally from top-left"), KeyEvent.VK_5, "TopLeft"));
+        embossDirectional.add(new EmbossDirectionFilterAction(bundle.getString("Top-Right"), null, bundle.getString("Embosses diagonally from top-right"), KeyEvent.VK_6, "TopRight"));
+        embossDirectional.add(new EmbossDirectionFilterAction(bundle.getString("Bottom-Left"), null, bundle.getString("Embosses diagonally from bottom-left"), KeyEvent.VK_7, "BottomLeft"));
+        embossDirectional.add(new EmbossDirectionFilterAction(bundle.getString("Bottom-Right"), null, bundle.getString("Embosses diagonally from bottom-right"), KeyEvent.VK_8, "BottomRight"));
 
         //shift
         actions.add(new BlockAveragingAction(bundle.getString("Block Average"), null, bundle.getString("Apply a Block Average"), KeyEvent.VK_B));
@@ -248,7 +248,7 @@ public class FilterActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         "Oops, no image has been opened. Please open an image and try again.",
@@ -295,7 +295,7 @@ public class FilterActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         "Oops, no image has been opened. Please open an image and try again.",
@@ -346,7 +346,7 @@ public class FilterActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         "Oops, no image has been opened. Please open an image and try again.",
@@ -387,7 +387,7 @@ public class FilterActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         "Oops, no image has been opened. Please open an image and try again.",
@@ -427,7 +427,7 @@ public class FilterActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         "Oops, no image has been opened. Please open an image and try again.",
@@ -473,7 +473,7 @@ public class FilterActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         "Oops, no image has been opened. Please open an image and try again.",
@@ -540,7 +540,7 @@ public class FilterActions {
             JSpinner radiusSpinner = new JSpinner(radiusModel);
 
             // Show dialog with spinner
-            int option = JOptionPane.showOptionDialog(null,radiusSpinner,bundle.getString("Enter filter radius"),JOptionPane.OK_CANCEL_OPTION,JOptionPane.QUESTION_MESSAGE,null,null,null);
+            int option = JOptionPane.showOptionDialog(null, radiusSpinner, bundle.getString("Enter filter radius"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE, null, null, null);
 
             // Handle user input
             if (option == JOptionPane.OK_OPTION) {
