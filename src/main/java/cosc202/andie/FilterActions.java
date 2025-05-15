@@ -520,4 +520,36 @@ public class FilterActions {
         }
 
     }
+
+    /**
+     * UI Action to apply random scattering with user-specified radius.
+     */
+    public class RandomScatteringAction extends ImageAction {
+
+        public RandomScatteringAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+            super(name, icon, desc, mnemonic);
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            // Set default radius and spinner model
+            int radius = 1;
+            SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 100, 1);  // Adjust max value as needed
+            JSpinner radiusSpinner = new JSpinner(radiusModel);
+
+            // Show dialog with spinner
+            int option = JOptionPane.showOptionDialog(null,radiusSpinner,bundle.getString("Enter filter radius"),JOptionPane.OK_CANCEL_OPTION,JOptionPane.QUESTION_MESSAGE,null,null,null);
+
+            // Handle user input
+            if (option == JOptionPane.OK_OPTION) {
+                radius = radiusModel.getNumber().intValue();
+
+                // Apply the operation
+                target.getImage().apply(new RandomScattering(radius));
+                target.repaint();
+                target.getParent().revalidate();
+
+            }
+        }
+    }
 }
