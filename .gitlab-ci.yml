@@ -1,5 +1,7 @@
 # GitLab CI/CD Pipeline for ANDIE project
 
+image: gradle:8-jdk17-alpine
+
 stages:
   - build
   - test
@@ -36,7 +38,6 @@ create-jar:
 pages:  # publish Javadoc website
   tags:
     - docker
-  image: gradle:8-jdk17-alpine
   stage: deploy
   script:
     - set +o pipefail
