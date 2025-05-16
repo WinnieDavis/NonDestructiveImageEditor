@@ -29,7 +29,7 @@ create-jar:
   stage: package
   script:
     - echo 'Attempting to create JAR file...'
-    - gradle -Dorg.gradle.welcome=never --no-daemon jar
+    - gradle -Dorg.gradle.welcome=never --no-daemon fatJar
     - echo 'Done.'
     - ls -lh build/libs
   artifacts:
