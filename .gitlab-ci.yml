@@ -31,9 +31,10 @@ create-jar:
     - echo 'Attempting to create JAR file...'
     - gradle -Dorg.gradle.welcome=never --no-daemon jar
     - echo 'Done.'
+    - ls -lh build/libs
   artifacts:
     paths:
-      - build/libs/andie-1.0.0.jar
+      - build/libs/*.jar
 
 pages:  # publish Javadoc website
   tags:
