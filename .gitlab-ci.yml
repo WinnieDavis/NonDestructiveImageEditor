@@ -36,21 +36,28 @@ create-jar:
     paths:
       - build/libs/*.jar
 
-pages:  # publish Javadoc website
-  tags:
-    - docker
+pages:
   stage: deploy
   script:
-    - set +o pipefail
-    - chmod +x ./gradlew 
-    - ./gradlew javadoc
-    - mkdir public
+    - echo 'Publishing JavaDoc and JAR to GitLab Pages...'
+    - mkdir -p public/docs
+    - cp -r build/docs/javadoc/* public/docs/
+    - cp build/libs/*.jar public/
     - echo 'test' > public/test.txt
-    - mv build/docs/javadoc public/docs
-    - ls -R public | head
+    - find public | head
     - echo 'First ten files in public/ listed'
   artifacts:
     paths:
       - public
   only:
     - main
+
+javadoc:
+  stage: build
+  script:
+    - echo 'Attempting to generate JavaDoc documentation...'
+    - gradle -Dorg.gradle.welcome=never --no-daemon javadoc
+    - echo 'Done.'
+  artifacts:
+    paths:
+      - build/docs/javadoc
