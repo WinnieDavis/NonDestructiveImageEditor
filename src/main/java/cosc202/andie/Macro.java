@@ -66,16 +66,21 @@ public BufferedImage applyAll(BufferedImage input) {
 }
 
 
- public void saveToFile(File file) {
+public void saveToFile(File file) {
     this.name = file.getName();
     
+    // Ensure the parent directory exists
+    File parent = file.getParentFile();
+    if (parent != null && !parent.exists()) {
+        parent.mkdirs();
+    }
+
     try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(file))) {
         out.writeObject(this);
+        System.out.println("Macro saved to: " + file.getAbsolutePath());
     } catch (IOException e) {
         e.printStackTrace();
     }
-
-   
 }
 
 

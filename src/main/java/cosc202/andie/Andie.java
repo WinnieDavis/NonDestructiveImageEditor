@@ -402,12 +402,12 @@ public class Andie {
 
         try {
 
-            presetOrganiser.loadAllMacrosFromFolder(new File("presets/"));
+            presetOrganiser.loadAllMacrosFromFolder(new File("src/main/resources/presets/"));
 
             BufferedImage baseForPreview = EditableImage.deepCopy(imagePanel.getImage().getCurrentImage());
 
             if (baseForPreview == null) {
-                System.err.println("No current image to generate presets from.");
+                //System.err.println("No current image to generate presets from.");
                 JLabel msg = new JLabel("Open image to view presets");
                 msg.setForeground(Color.WHITE);
                 msg.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -503,12 +503,18 @@ public class Andie {
         try {
             UIManager.setLookAndFeel(new FlatDarkLaf());
             createAndShowGUI();
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            System.exit(1);
+        } catch (Throwable e) {
+            System.err.println("FlatLaf not available, using default Look & Feel.");
+            try {
+                UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            } catch (Exception ex) {
+                System.err.println("Failed to set system Look & Feel.");
+            }
+            // });
         }
-        // });
     }
+
+    
 
     public static void setLocale(String myLang) {
         Andie.choiceLocale = Locale.forLanguageTag(myLang);

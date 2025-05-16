@@ -99,7 +99,7 @@ public class PresetActions {
 
                 return;
             }
-            JFileChooser chooser = new JFileChooser(new File("presets/"));
+            JFileChooser chooser = new JFileChooser(new File("src/main/resources/presets/"));
             chooser.setDialogTitle("Load Preset");
             chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Macro Presets (*.ops)", "ops"));
 
@@ -108,7 +108,7 @@ public class PresetActions {
                 File chosenFile = chooser.getSelectedFile();
                 String name = chosenFile.getName();
 
-                File presetFile = new File("presets", name); // Force loading from presets folder
+                File presetFile = new File("src/main/resources/presets/", name); // Force loading from presets folder
                 Macro loadedMacro = Macro.loadFromFile(presetFile);
 
                 if (loadedMacro != null) {
@@ -153,7 +153,7 @@ public class PresetActions {
                         JOptionPane.WARNING_MESSAGE);
                 return;
             }
-            JFileChooser chooser = new JFileChooser(new File("presets/"));
+            JFileChooser chooser = new JFileChooser(new File("src/main/resources/presets/"));
             chooser.setDialogTitle("Save Preset");
             chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Macro Presets (*.ops)", "ops"));
 
@@ -166,7 +166,7 @@ public class PresetActions {
                     name += ".ops";
                 }
 
-                File presetFile = new File("presets/", name);
+                File presetFile = new File("src/main/resources/presets/", name);
 
                 // Get current image from target
                 BufferedImage currentImage = target.getImage().getCurrentImage();
@@ -230,7 +230,7 @@ public class PresetActions {
             } else {
                 Andie.isRecording = false;
 
-                JFileChooser chooser = new JFileChooser(new File("presets/"));
+                JFileChooser chooser = new JFileChooser(new File("src/main/resources/presets/"));
                 chooser.setDialogTitle("Save Recorded Macro");
                 chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Macro Presets (*.ops)", "ops"));
                 int result = chooser.showSaveDialog(null);
@@ -241,7 +241,7 @@ public class PresetActions {
                         name += ".ops";
                     }
 
-                    File presetFile = new File("presets", name);
+                    File presetFile = new File("src/main/resources/presets/", name);
                     if (Andie.currentMacro == null) {
                         JOptionPane.showMessageDialog(null,
                                 "There is no recorded macro to save.\nPlease record some edits first.",
