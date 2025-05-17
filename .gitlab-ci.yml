@@ -1,6 +1,6 @@
 # GitLab CI/CD Pipeline for ANDIE project
 
-image: altitude.otago.ac.nz:4567/alaskan-klee-kais-cosc202/temurin17-with-zip:latest
+image: gradle:8-jdk17-alpine
 
 stages:
   - build
