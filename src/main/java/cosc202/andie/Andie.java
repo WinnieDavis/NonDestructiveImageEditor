@@ -111,7 +111,7 @@ public class Andie {
         Thread.sleep(1000);
 
         frame = new JFrame("ANDIE");
-        frame.setFocusTraversalPolicy(new LayoutFocusTraversalPolicy()); // my box layout was causing issues
+        frame.setFocusTraversalPolicy(new DefaultFocusTraversalPolicy()); // my box layout was causing issues
 
         setUpDatabase();
         addIcon();
