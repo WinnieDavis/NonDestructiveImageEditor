@@ -498,23 +498,20 @@ public class Andie {
      * @see #createAndShowGUI()
      */
     public static void main(String[] args) throws Exception {
-
-        // javax.swing.SwingUtilities.invokeLater(() -> { // <---- this bit stops the invokeAndWait() command for loading panel
         try {
             UIManager.setLookAndFeel(new FlatDarkLaf());
+            UIManager.put("FocusTraversalPolicyProvider", false);
             createAndShowGUI();
         } catch (Throwable e) {
             System.err.println("FlatLaf not available, using default Look & Feel.");
+            e.printStackTrace();
             try {
                 UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
             } catch (Exception ex) {
                 System.err.println("Failed to set system Look & Feel.");
             }
-            // });
         }
     }
-
-    
 
     public static void setLocale(String myLang) {
         Andie.choiceLocale = Locale.forLanguageTag(myLang);
