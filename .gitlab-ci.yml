@@ -43,6 +43,7 @@ pages:
     - mkdir -p public/docs
     - cp -r build/docs/javadoc/* public/docs/
     - cp build/libs/*.jar public/
+    - cp index.html public/
     - echo 'test' > public/test.txt
     - find public | head
     - echo 'First ten files in public/ listed'
