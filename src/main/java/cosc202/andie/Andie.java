@@ -524,4 +524,4 @@ public class Andie {
     public static String getLocale() {
         return Andie.choiceLocale.getLanguage();
     }
-}
+}//add
