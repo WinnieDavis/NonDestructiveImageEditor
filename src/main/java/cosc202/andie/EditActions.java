@@ -60,6 +60,8 @@ public class EditActions {
         actions.add(new DrawAction("Draw Rectangle", "rectangle", KeyEvent.VK_R)); // shift r
         actions.add(new DrawAction("Draw Oval", "oval", KeyEvent.VK_O)); // shift O
         actions.add(new DrawAction("Draw Line", "line", KeyEvent.VK_L)); // shift L
+
+        actions.add(new TextBoxAction("Text Box"));
     }
 
     /**
@@ -236,7 +238,7 @@ public class EditActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         "Oops, no image has been opened. Please open an image and try again.",
@@ -280,7 +282,7 @@ public class EditActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         "Oops, no image has been opened. Please open an image and try again.",
@@ -321,7 +323,7 @@ public class EditActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         "Oops, no image has been opened. Please open an image and try again.",
@@ -338,6 +340,10 @@ public class EditActions {
         }
     }
 
+    /**
+     * Action to enable cropping mode in the image panel. When this is selected,
+     * the user can drag to choose a region and crop it.
+     */
     public class CropAction extends ImageAction {
 
         CropAction(String name, Integer mnemonic) {
@@ -346,7 +352,7 @@ public class EditActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         "Oops, no image has been opened. Please open an image and try again.",
@@ -388,7 +394,7 @@ public class EditActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         "Oops, no image has been opened. Please open an image and try again.",
@@ -416,6 +422,55 @@ public class EditActions {
             });
 
             panel.requestDrawMode(shape, chosen);
+        }
+    }
+
+    /**
+     * Action to prepare text drawing on the image. After the user enters text
+     * and chooses color and size, they can click on the image to place the
+     * text.
+     */
+    public class TextBoxAction extends ImageAction {
+
+        public TextBoxAction(String name) {
+            super(name, null, name, null);
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            ImagePanel panel = (ImagePanel) ImageAction.getTarget();
+
+            String inputText = JOptionPane.showInputDialog("Enter text:");
+            if (inputText == null || inputText.trim().isEmpty()) {
+                return;
+            }
+
+            Color fontColor = JColorChooser.showDialog(null, "Choose text color", Color.BLACK);
+            if (fontColor == null) {
+                fontColor = Color.BLACK;
+            }
+
+            Color boxColor = JColorChooser.showDialog(null, "Choose background color (optional)", null);
+
+            String sizeInput = JOptionPane.showInputDialog("Enter font size (e.g. 20):", "20");
+            int fontSize = 20;
+            try {
+                fontSize = Integer.parseInt(sizeInput.trim());
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(null, "Invalid size. Default (20) will be used.");
+            }
+
+            InputMap im = panel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+            ActionMap am = panel.getActionMap();
+            im.put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "cancelTextDraw");
+            am.put("cancelTextDraw", new AbstractAction() {
+                public void actionPerformed(ActionEvent e) {
+                    panel.cancelSelection();
+                    panel.prepareTextDraw(null, null, null, 0);
+                }
+            });
+
+            panel.prepareTextDraw(inputText, fontColor, boxColor, fontSize);
         }
     }
 }

@@ -31,7 +31,6 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
      */
     private EditableImage image;
     public boolean isShowingOriginal = false;
-  
 
     /**
      * <p>
@@ -52,6 +51,10 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
     private boolean selecting = false;
     private boolean cropOnSelection = false;
     private Color drawColor = Color.RED;
+    private String pendingText = null;
+    private Color textColor = Color.BLACK;
+    private Color textBoxColor = null;
+    private int textSize = 20;
 
     /**
      * <p>
@@ -88,7 +91,6 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
     public EditableImage getImage() {
         return image;
     }
-    
 
     /**
      * <p>
@@ -189,19 +191,18 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
         }
     }
 
-   public void setDimensions(Dimension panelSize) {
-  
-    BufferedImage originalImage = image.getCurrentImage();
-    
-    
-    if (originalImage != null && originalImage.getWidth() > 0 && originalImage.getHeight() > 0) {
-        int imageWidth = originalImage.getWidth();
-        int imageHeight = originalImage.getHeight();
-        int panelWidth = panelSize.width;
-        int panelHeight = panelSize.height;
-        
-        double scaleWidth = (double) panelWidth / imageWidth;
-        double scaleHeight = (double) panelHeight / imageHeight;
+    public void setDimensions(Dimension panelSize) {
+
+        BufferedImage originalImage = image.getCurrentImage();
+
+        if (originalImage != null && originalImage.getWidth() > 0 && originalImage.getHeight() > 0) {
+            int imageWidth = originalImage.getWidth();
+            int imageHeight = originalImage.getHeight();
+            int panelWidth = panelSize.width;
+            int panelHeight = panelSize.height;
+
+            double scaleWidth = (double) panelWidth / imageWidth;
+            double scaleHeight = (double) panelHeight / imageHeight;
 
             // scales by the smallest one
             double scaleFactor = Math.min(scaleWidth, scaleHeight);
@@ -214,7 +215,6 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
 
         }
     }
-   
 
     @Override
     public void mouseClicked(MouseEvent e) {
@@ -271,7 +271,21 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
             cancelDrawMode();
             repaint();
         }
+        if (pendingText != null && textColor != null && textSize > 0) {
+            int panelWidth = this.getWidth();
+            int panelHeight = this.getHeight();
+            int imgWidth = (int) (image.getCurrentImage().getWidth() * scale);
+            int imgHeight = (int) (image.getCurrentImage().getHeight() * scale);
+            int offsetX = (panelWidth - imgWidth) / 2;
+            int offsetY = (panelHeight - imgHeight) / 2;
 
+            int imageX = (int) ((e.getX() - offsetX) / scale);
+            int imageY = (int) ((e.getY() - offsetY) / scale);
+
+            image.apply(new TextBoxOperation(pendingText, imageX, imageY, textColor, textBoxColor, textSize));
+            pendingText = null;
+            repaint();
+        }
     }
 
     @Override
@@ -413,6 +427,13 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
         return new Point(imageX(screen.x), imageY(screen.y));
     }
 
+    public void prepareTextDraw(String text, Color fontColor, Color backgroundColor, int size) {
+        this.pendingText = text;
+        this.textColor = fontColor;
+        this.textBoxColor = backgroundColor;
+        this.textSize = size;
+    }
+
     /**
      * <p>
      * (Re)draw the component in the GUI.
@@ -466,4 +487,4 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
             g2.dispose();
         }
     }
-    }
+}
