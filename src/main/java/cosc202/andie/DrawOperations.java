@@ -10,10 +10,11 @@ package cosc202.andie;
  */
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.io.Serializable;
 
 public class DrawOperations {
 
-    public static class DrawRectangleOperation implements ImageOperation {
+    public static class DrawRectangleOperation implements ImageOperation, Serializable {
         private Rectangle rect;
         private Color color;
 
@@ -32,7 +33,7 @@ public class DrawOperations {
         }
     }
 
-    public static class DrawOvalOperation implements ImageOperation {
+    public static class DrawOvalOperation implements ImageOperation, Serializable {
         private Rectangle rect;
         private Color color;
 
@@ -51,7 +52,7 @@ public class DrawOperations {
         }
     }
 
-    public static class DrawLineOperation implements ImageOperation {
+    public static class DrawLineOperation implements ImageOperation, Serializable {
         private Point start, end;
         private Color color;
 

@@ -6,6 +6,7 @@ package cosc202.andie;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.io.Serializable;
 
 /**
  * An image operation that draws text at a specific location on the image.
@@ -19,7 +20,7 @@ import java.awt.image.BufferedImage;
  *
  * @author kimda337
  */
-public class TextBoxOperation implements ImageOperation {
+public class TextBoxOperation implements ImageOperation, Serializable {
 
     private String text;
     private int x, y;
