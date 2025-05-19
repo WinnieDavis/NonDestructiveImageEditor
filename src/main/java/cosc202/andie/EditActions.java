@@ -61,7 +61,7 @@ public class EditActions {
         actions.add(new DrawAction("Draw Oval", "oval", KeyEvent.VK_O)); // shift O
         actions.add(new DrawAction("Draw Line", "line", KeyEvent.VK_L)); // shift L
 
-        actions.add(new TextBoxAction("Text Box"));
+        actions.add(new TextBoxAction("Text Box", KeyEvent.VK_T));
     }
 
     /**
@@ -432,8 +432,8 @@ public class EditActions {
      */
     public class TextBoxAction extends ImageAction {
 
-        public TextBoxAction(String name) {
-            super(name, null, name, null);
+        public TextBoxAction(String name, Integer menomic) {
+            super(name, null, name, menomic);
         }
 
         @Override
