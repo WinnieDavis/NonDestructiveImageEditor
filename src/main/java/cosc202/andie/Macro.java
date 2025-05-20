@@ -28,7 +28,7 @@ import javax.swing.JOptionPane;
  * @author winnie
  */
 
-public class Macro implements Serializable {
+public class Macro implements Serializable, ImageOperation {
     private ArrayList<MacroAction> actions;
     private static final long serialVersionUID = 1L; // A fixs for the wrong serial versions ERROR!
     private String name;
@@ -54,16 +54,29 @@ public class Macro implements Serializable {
 }
 
     
-
-public BufferedImage applyAll(BufferedImage input) {
-    BufferedImage working = MacroOrganiser.copyImage(input);;
+public BufferedImage apply(BufferedImage input) {
+    BufferedImage working = MacroOrganiser.copyImage(input);
     for (MacroAction action : actions) {
-        working = MacroOrganiser.copyImage(input);
-        working = action.apply(working); // assume apply returns a new or edited image
+        working = action.apply(working); // Just apply
     }
-
+    target.setDimensions(target.getParent().getSize());
     return working;
 }
+
+
+
+//    public BufferedImage applyWithOutOps(BufferedImage input) {
+//    BufferedImage working = MacroOrganiser.copyImage(input);
+//    EditableImage image = imagePanel.getImage();
+//
+//    for (MacroAction action : actions) {
+//       // working = MacroOrganiser.copyImage(input);
+//        working = action.applyNoOps(working);   // this is for local preview
+//    }
+//
+//    return working;
+//}
+
 
 
 public void saveToFile(File file) {
@@ -100,6 +113,7 @@ public static Macro loadFromFile(File file) {
         }
 
     } catch (IOException | ClassNotFoundException e) {
+        e.printStackTrace();
         throw new IllegalArgumentException();
     }
 
@@ -114,4 +128,6 @@ private BufferedImage deepCopy(BufferedImage img) {
     g2d.dispose();
     return copy;
 }
+
+  
 }

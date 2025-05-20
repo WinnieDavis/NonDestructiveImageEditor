@@ -4,10 +4,12 @@
  */
 package cosc202.andie;
 
+import static cosc202.andie.Andie.imagePanel;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.Serializable;
+import javax.swing.JOptionPane;
 
 /**
  * A class that performs the operation of resizing an image
@@ -41,6 +43,19 @@ public class ResizeOperation implements ImageOperation, Serializable {
 
         int newWidth = (int) (input.getWidth() * scale);
         int newHeight = (int) (input.getHeight() * scale);
+        
+           if (newWidth <= 0 || newHeight <= 0) {
+                   EditableImage ed = imagePanel.getImage();
+            ed.undo();
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Cannot Resize further or image size will be null",
+                    "Warning",
+                    JOptionPane.WARNING_MESSAGE);
+     
+
+            return null;
+        }
 
         BufferedImage resized = new BufferedImage(newWidth, newHeight, input.getType());
         Graphics2D g = resized.createGraphics();

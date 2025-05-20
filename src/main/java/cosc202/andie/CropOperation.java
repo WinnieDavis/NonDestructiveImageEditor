@@ -5,6 +5,7 @@
 package cosc202.andie;
 
 import java.awt.image.BufferedImage;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -45,7 +46,18 @@ public class CropOperation implements ImageOperation {
         y = Math.max(0, Math.min(y, input.getHeight() - 1));
         width = Math.min(width, input.getWidth() - x);
         height = Math.min(height, input.getHeight() - y);
-
+        
+        if(width <=0 || height <= 0){
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Canceling crop, as this will make the image size null",
+                    "Warning",
+                   JOptionPane.WARNING_MESSAGE);
+            return null;
+        }
+        
+        
+        
         return input.getSubimage(x, y, width, height);
     }
 }

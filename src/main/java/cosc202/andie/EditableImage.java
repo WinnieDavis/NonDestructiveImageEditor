@@ -52,7 +52,7 @@ class EditableImage {
     /**
      * The sequence of operations currently applied to the image.
      */
-    private Stack<ImageOperation> ops;
+    public Stack<ImageOperation> ops;
 
     /**
      * A memory of 'undone' operations to support 'redo'.
@@ -310,6 +310,13 @@ class EditableImage {
         current = op.apply(current);
         ops.add(op);
     }
+    
+     public void addMacroActionToOps(ImageOperation op) {
+        ops.add(op);
+    }
+      public void applyNoOps(ImageOperation op) {
+        current = op.apply(current);
+    }
 
     /**
      * <p>
@@ -317,8 +324,10 @@ class EditableImage {
      * </p>
      */
     public void undo() {
+         System.out.println("Operation Undo: " + ops.peek());
         redoOps.push(ops.pop());
         refresh();
+        Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
     }
 
     /**
@@ -328,6 +337,7 @@ class EditableImage {
      * </p>
      */
     public void redo() {
+        System.out.println("Operation Redo: " + redoOps.peek());
         apply(redoOps.pop());
     }
 
@@ -380,4 +390,5 @@ class EditableImage {
     public void setCurrentImage(BufferedImage image) {
     this.current = image;
 }
+    
 }

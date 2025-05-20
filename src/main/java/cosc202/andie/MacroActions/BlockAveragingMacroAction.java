@@ -13,7 +13,8 @@ import java.awt.image.BufferedImage;
  *
  * @author winnie
  */
-public class BlockAveragingMacroAction implements MacroAction, java.io.Serializable{
+public class BlockAveragingMacroAction implements  ImageOperation, MacroAction  {
+    private static final long serialVersionUID = 1L;
     private int width;
     private int height;
  
@@ -26,6 +27,7 @@ public class BlockAveragingMacroAction implements MacroAction, java.io.Serializa
     public BufferedImage apply(BufferedImage input) {
         return new BlockAverage(width, height).apply(input);
     }
+
 
 }
 

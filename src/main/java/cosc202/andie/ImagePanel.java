@@ -5,6 +5,8 @@ import java.awt.event.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
 import cosc202.andie.DrawOperations.*;
+import static cosc202.andie.ImageAction.target;
+import cosc202.andie.MacroActions.DrawMacroAction;
 
 /**
  * <p>
@@ -252,7 +254,13 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
                     int w = Math.abs(start.x - end.x);
                     int h = Math.abs(start.y - end.y);
                     image.apply(new DrawRectangleOperation(new Rectangle(x, y, w, h), drawColor));
+                    if (Andie.isRecording && Andie.currentMacro != null) {
+                        Andie.currentMacro.addAction(new DrawMacroAction(drawShape, x, y, w, h, drawColor, null, null, null, null, null));
+                    }
+                    Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+
                     break;
+
                 }
                 case "oval": {
                     int x = Math.min(start.x, end.x);
@@ -260,10 +268,16 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
                     int w = Math.abs(start.x - end.x);
                     int h = Math.abs(start.y - end.y);
                     image.apply(new DrawOvalOperation(new Rectangle(x, y, w, h), drawColor));
+                    if (Andie.isRecording && Andie.currentMacro != null) {
+                        Andie.currentMacro.addAction(new DrawMacroAction(drawShape, x, y, w, h, drawColor, null, null, null, null, null));
+                    }
                     break;
                 }
                 case "line": {
                     image.apply(new DrawLineOperation(start, end, drawColor));
+                    if (Andie.isRecording && Andie.currentMacro != null) {
+                        Andie.currentMacro.addAction(new DrawMacroAction(drawShape, null, null, null, null, drawColor, start, end, null, null, null));
+                    }
                     break;
                 }
             }
@@ -283,8 +297,12 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
             int imageY = (int) ((e.getY() - offsetY) / scale);
 
             image.apply(new TextBoxOperation(pendingText, imageX, imageY, textColor, textBoxColor, textSize));
-            pendingText = null;
+            
             repaint();
+             if (Andie.isRecording && Andie.currentMacro != null) {
+                        Andie.currentMacro.addAction(new DrawMacroAction(drawShape, imageX, imageY, null, null, textColor, null, null, textBoxColor,textSize, pendingText));
+             }
+             pendingText = null;
         }
     }
 
@@ -373,9 +391,17 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
 
                 BufferedImage cropped = current.getSubimage(imageX, imageY, imageWidth, imageHeight);
                 image.apply(new CropOperation(imageX, imageY, imageWidth, imageHeight));
+                target.setDimensions(target.getParent().getSize());
+                Integer widthAfterResize = target.getWidth();
+                Integer heightAfterResize = target.getHeight();    
                 cancelSelection();
                 revalidate();
                 repaint();
+                if (Andie.isRecording && Andie.currentMacro != null) {
+                    Andie.currentMacro.addAction(new CropMacroAction(imageX, imageY, imageWidth, imageHeight));
+                }
+                Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+
             }
         }
     }

@@ -1,6 +1,9 @@
 package cosc202.andie;
 
+import cosc202.andie.MacroActions.FlipMacroAction;
 import static cosc202.andie.ImageAction.target;
+import cosc202.andie.MacroAction;
+import cosc202.andie.MacroActions.ResizeMacroAction;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
@@ -252,6 +255,10 @@ public class EditActions {
             target.getImage().resize(scale);
             target.repaint();
             target.getParent().revalidate();
+
+            if (Andie.isRecording && Andie.currentMacro != null) {
+                Andie.currentMacro.addAction(new ResizeMacroAction(scale));
+            }
             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
 
         }
@@ -295,6 +302,10 @@ public class EditActions {
             target.getImage().rotate(angle);
             target.repaint();
             target.getParent().revalidate();
+
+            if (Andie.isRecording && Andie.currentMacro != null) {
+                Andie.currentMacro.addAction(new RotateMacroAction(angle));
+            }
             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
@@ -336,6 +347,9 @@ public class EditActions {
             target.getImage().flip(horizontal);
             target.repaint();
             target.getParent().revalidate();
+            if (Andie.isRecording && Andie.currentMacro != null) {
+                Andie.currentMacro.addAction(new FlipMacroAction(horizontal));
+            }
             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
     }
@@ -379,6 +393,7 @@ public class EditActions {
 
                 panel.requestCropMode();
             }
+            
         }
     }
 
@@ -438,6 +453,16 @@ public class EditActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
+              if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             ImagePanel panel = (ImagePanel) ImageAction.getTarget();
 
             String inputText = JOptionPane.showInputDialog("Enter text:");

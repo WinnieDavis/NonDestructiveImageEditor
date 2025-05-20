@@ -473,7 +473,7 @@ public class FilterActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+                if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         "Oops, no image has been opened. Please open an image and try again.",
@@ -534,6 +534,16 @@ public class FilterActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
+             if (FileActions.getHasImage() == false) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "Oops, no image has been opened. Please open an image and try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+
+                return;
+            }
             // Set default radius and spinner model
             int radius = 1;
             SpinnerNumberModel radiusModel = new SpinnerNumberModel(1, 1, 100, 1);  // Adjust max value as needed
@@ -550,7 +560,12 @@ public class FilterActions {
                 target.getImage().apply(new RandomScattering(radius));
                 target.repaint();
                 target.getParent().revalidate();
-
+                
+                 if (Andie.isRecording && Andie.currentMacro != null) {
+                Andie.currentMacro.addAction(new RandomScatteringMacroAction(radius));
+            }
+            //Andie.allwaysOnMacro.addAction(new SharpenFilterMacroAction());
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
             }
         }
     }
