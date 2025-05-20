@@ -4,24 +4,7 @@ import java.awt.image.*;
 import java.util.*;
 
 /**
- * <p>
- * ImageOperation to apply a Mean (simple blur) filter.
- * </p>
- * .
- * <p>
- * A Mean filter blurs an image by replacing each pixel by the average of the
- * pixels in a surrounding neighbourhood, and can be implemented by a
- * convolution.
- * </p>
- *
- * <p>
- * <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA
- * 4.0</a>
- * </p>
- *
- * @see java.awt.image.ConvolveOp
- * @author Steven Mills
- * @version 1.0
+ * Applies directional emboss filters to an image
  */
 public class EmbossDirectionFilters implements ImageOperation, java.io.Serializable {
 
@@ -31,12 +14,20 @@ public class EmbossDirectionFilters implements ImageOperation, java.io.Serializa
     public EmbossDirectionFilters() {
     }
 
+    /**
+     * Constructor with filter type
+     *
+     * @param type emboss direction (e.g. LeftToRight, TopLeft, etc)
+     */
     public EmbossDirectionFilters(String type) {
         this.type = type;
     }
 
     /**
-     * .
+     * Applies the selected emboss filter
+     *
+     * @param input the image to process
+     * @return the filtered image
      */
     @Override
     public BufferedImage apply(BufferedImage input) {

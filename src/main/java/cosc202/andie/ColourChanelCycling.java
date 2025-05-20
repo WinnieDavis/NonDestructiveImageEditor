@@ -2,13 +2,27 @@ package cosc202.andie;
 
 import java.awt.image.BufferedImage;
 
+/**
+ * Image operation for cycling colour channels in an image
+ */
 public class ColourChanelCycling implements ImageOperation, java.io.Serializable {
     private String argbRequest;
-
+    
+    /**
+     * Constructor for colour channel cycling
+     * 
+     * @param argbRequest the channel order
+     */
     public ColourChanelCycling(String argbRequest) {
         this.argbRequest = argbRequest;
     }
-
+    
+    /**
+     * Apply the channel cycling operation to a copy of the input image
+     * 
+     * @param input the input image
+     * @return the output image with channels reordered
+     */
     @Override
     public BufferedImage apply(BufferedImage input) {
         // Create a NEW output image
