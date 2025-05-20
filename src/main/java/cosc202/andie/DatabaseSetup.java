@@ -30,7 +30,7 @@ public class DatabaseSetup {
                         "theme TEXT)";
                 Statement statement1 = c1.createStatement(); //statement for SQL!!
                 statement1.execute(sql);
-                System.out.println("test table created for SQL");
+         
                 
             }
         }catch (Exception e){

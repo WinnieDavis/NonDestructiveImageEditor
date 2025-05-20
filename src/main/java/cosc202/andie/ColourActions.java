@@ -59,7 +59,7 @@ public class ColourActions {
         //Color Inversion Action
         actions.add(new ColourInversionAction(bundle.getString("Invert Colors"), null, bundle.getString("Invert the colors of the image"), KeyEvent.VK_I));
         //Brightness and Contrast Action
-        actions.add(new BrightnessAndContrastAction(bundle.getString("Brightness and Contrast"), null, bundle.getString("Adjust Brightness and Contrast"), KeyEvent.VK_C));
+        actions.add(new BrightnessAndContrastAction("Brightness and Contrast", null, "Adjust Brightness and Contrast", KeyEvent.VK_C));
     }
 
     /**

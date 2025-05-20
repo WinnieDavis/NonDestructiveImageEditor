@@ -408,7 +408,7 @@ scrollplaneMain.addComponentListener(cl);
                 }
 
                 imagePanel.isShowingOriginal = true;
-                System.out.println("Pressed");
+         
                 imagePanel.repaint();
 
             }
@@ -463,7 +463,7 @@ scrollplaneMain.addComponentListener(cl);
             }
 
             Map<String, ImageIcon> previews = presetOrganiser.makePresetPreviews(baseForPreview);
-            System.out.println("Loaded " + previews.size() + " presets.");
+        
 
             if (previews.isEmpty()) {
                 noPresetsLabel = new JLabel("No Presets Saved");
@@ -526,7 +526,7 @@ scrollplaneMain.addComponentListener(cl);
             presetPanelMiniIms.repaint();
 
         } catch (Exception ex) {
-            ex.printStackTrace();
+
         }
     }
 
