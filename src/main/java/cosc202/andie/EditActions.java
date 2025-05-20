@@ -55,11 +55,11 @@ public class EditActions {
         actions.add(new RotateAction(bundle.getString("Rotate_180 "), 180, KeyEvent.VK_8)); //shift 8
         actions.add(new RotateAction(bundle.getString("Rotate_270 "), 270, KeyEvent.VK_7));//shift 7
 
-        actions.add(new CropAction("Crop", KeyEvent.VK_K)); //ctrl K
+        actions.add(new CropAction(bundle.getString("Crop"), KeyEvent.VK_K)); //ctrl K
 
-        actions.add(new DrawAction("Draw Rectangle", "rectangle", KeyEvent.VK_R)); // shift r
-        actions.add(new DrawAction("Draw Oval", "oval", KeyEvent.VK_O)); // shift O
-        actions.add(new DrawAction("Draw Line", "line", KeyEvent.VK_L)); // shift L
+        actions.add(new DrawAction(bundle.getString("Draw Rectangle"), bundle.getString("rectangle"), KeyEvent.VK_R)); // shift r
+        actions.add(new DrawAction(bundle.getString("Draw Oval"), bundle.getString("oval"), KeyEvent.VK_O)); // shift O
+        actions.add(new DrawAction(bundle.getString("Draw Line"), bundle.getString("line"), KeyEvent.VK_L)); // shift L
     }
 
     /**
@@ -149,8 +149,8 @@ public class EditActions {
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Hey, theres nothing more to undo!",
-                        "Error",
+                        bundle.getString("Hey, theres nothing more to undo!"),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
             }
@@ -204,8 +204,8 @@ public class EditActions {
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Hey, theres nothing more to redo!",
-                        "Error",
+                        bundle.getString("Hey, theres nothing more to redo!"),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
             }
@@ -239,8 +239,8 @@ public class EditActions {
                  if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -270,7 +270,7 @@ public class EditActions {
          * @param angle The angle in degrees to rotate the image by
          */
         RotateAction(String name, int angle, Integer mnemonic) {
-            super(name, null, "Rotate " + angle + "º", mnemonic);
+            super(name, null, bundle.getString("Rotate ") + angle + "º", mnemonic);
             this.angle = angle;
 
         }
@@ -283,8 +283,8 @@ public class EditActions {
                  if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -324,8 +324,8 @@ public class EditActions {
                  if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -349,8 +349,8 @@ public class EditActions {
                  if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -362,8 +362,8 @@ public class EditActions {
                 InputMap inputMap = panel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
                 ActionMap actionMap = panel.getActionMap();
 
-                inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "cancelCropMode");
-                actionMap.put("cancelCropMode", new AbstractAction() {
+                inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), bundle.getString("cancelCropMode"));
+                actionMap.put(bundle.getString("cancelCropMode"), new AbstractAction() {
                     @Override
                     public void actionPerformed(ActionEvent e) {
                         panel.cancelSelection();
@@ -391,8 +391,8 @@ public class EditActions {
                  if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -400,15 +400,15 @@ public class EditActions {
             }
             ImagePanel panel = (ImagePanel) ImageAction.getTarget();
 
-            Color chosen = JColorChooser.showDialog(null, "Choose colour", Color.RED);
+            Color chosen = JColorChooser.showDialog(null, bundle.getString("Choose colour"), Color.RED);
             if (chosen == null) {
                 return;
             }
 
             InputMap im = panel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
             ActionMap am = panel.getActionMap();
-            im.put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "cancelDrawMode");
-            am.put("cancelDrawMode", new AbstractAction() {
+            im.put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), bundle.getString("cancelDrawMode"));
+            am.put(bundle.getString("cancelDrawMode"), new AbstractAction() {
                 public void actionPerformed(ActionEvent e) {
                     panel.cancelSelection();
                     panel.cancelDrawMode();
