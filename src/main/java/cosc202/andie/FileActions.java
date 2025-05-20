@@ -446,7 +446,7 @@ public class FileActions {
                     Integer result2 = null;
                     if (target.getColorModel().hasAlpha() && (exportFilePath.toLowerCase().endsWith(".jpg") || exportFilePath.toLowerCase().endsWith(".jpeg"))) {
                         result2 = JOptionPane.showConfirmDialog(null, bundle.getString("""
-                                                                      Warning: This image contains transparency, but JPEG does not support transparency.
+                                                                      Warning This image contains transparency, but JPEG does not support transparency.
                                                                       Transparent areas will be saved as black or white depending on the encoder."""),
                                 bundle.getString("Transparency Warning"),
                                 JOptionPane.YES_NO_OPTION,
