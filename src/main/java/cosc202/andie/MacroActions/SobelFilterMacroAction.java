@@ -3,16 +3,18 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-
 package cosc202.andie;
+
 import java.awt.image.BufferedImage;
 
 /**
  *
  * @author winnie
  */
-    public class SobelFilterMacroAction implements MacroAction , java.io.Serializable{
-        private String type;
+public class SobelFilterMacroAction implements ImageOperation, MacroAction {
+
+    private static final long serialVersionUID = 1L;
+    private String type;
 
     public SobelFilterMacroAction(String type) {
         this.type = type;
@@ -23,5 +25,5 @@ import java.awt.image.BufferedImage;
         return new SobelFilter(type).apply(input);
     }
 
+   
 }
-

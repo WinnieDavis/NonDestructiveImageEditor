@@ -12,7 +12,8 @@ import java.awt.image.BufferedImage;
  *
  * @author winnie
  */
-    public class ConvertToGreyMacroAction implements MacroAction, java.io.Serializable {
+    public class ConvertToGreyMacroAction implements  ImageOperation, MacroAction   {
+        private static final long serialVersionUID = 1L;
 
     public ConvertToGreyMacroAction() {
     }
@@ -21,6 +22,7 @@ import java.awt.image.BufferedImage;
     public BufferedImage apply(BufferedImage input) {
         return new ConvertToGrey().apply(input);
     }
+    
 
 }
 

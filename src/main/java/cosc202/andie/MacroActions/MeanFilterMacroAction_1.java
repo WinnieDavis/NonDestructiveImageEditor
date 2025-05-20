@@ -10,7 +10,9 @@ import java.awt.image.BufferedImage;
  *
  * @author winnie
  */
-    public class MeanFilterMacroAction_1 implements MacroAction, java.io.Serializable {
+public class MeanFilterMacroAction_1 implements ImageOperation, MacroAction {
+
+    private static final long serialVersionUID = 1L;
     private int radius;
 
     public MeanFilterMacroAction_1(int radius) {
@@ -22,6 +24,4 @@ import java.awt.image.BufferedImage;
         return new MeanFilter(radius).apply(input);
     }
 
-
 }
-

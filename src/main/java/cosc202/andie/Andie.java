@@ -1,12 +1,16 @@
+
 package cosc202.andie;
 
 import com.formdev.flatlaf.FlatDarkLaf;
+import static cosc202.andie.ImageAction.target;
 import javax.swing.UIManager;
 
 import java.awt.*;
 import static java.awt.Color.white;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.ComponentEvent;
+import java.awt.event.ComponentListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
@@ -43,6 +47,7 @@ import javax.swing.border.EmptyBorder;
  * @author GroupA
  * @version 1.0
  */
+
 public class Andie {
 
     // The main content area is an ImagePanel
@@ -191,6 +196,22 @@ public class Andie {
         frame.setExtendedState(frame.MAXIMIZED_BOTH);
         frame.setVisible(true);
     }
+    
+private static class ScrollListener implements ComponentListener {
+    @Override
+    public void componentResized(ComponentEvent e) {
+        target.setDimensions(target.getParent().getSize());
+    }
+
+    @Override
+    public void componentMoved(ComponentEvent e) {}
+
+    @Override
+    public void componentShown(ComponentEvent e) {}
+
+    @Override
+    public void componentHidden(ComponentEvent e) {}
+}
 
     public static void biuldToolBar() {
         //-------------------------------------------ScrollBar Feature--------------------------------------------
@@ -199,6 +220,14 @@ public class Andie {
         scrollMenuPanel.setVisible(true);
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize(); // holds width and height
         JScrollPane scrollplaneMain = new JScrollPane(scrollMenuPanel);
+        
+  ScrollListener cl = new ScrollListener();
+scrollplaneMain.addComponentListener(cl);
+
+  
+        
+        
+        
         scrollplaneMain.setPreferredSize(new Dimension(screenSize.width / 2, screenSize.height));
         scrollMenuPanel.setLayout(new BoxLayout(scrollMenuPanel, BoxLayout.Y_AXIS)); //layout down the y axis 
 
@@ -452,7 +481,9 @@ public class Andie {
                             for (Macro macro : presetOrganiser.getMacroList()) {
                                 if (macro.getName() != null && macro.getName().equals(name)) {
                                     BufferedImage original = imagePanel.getImage().getCurrentImage();
-                                    BufferedImage result = macro.applyAll(original);
+                                    BufferedImage result = macro.apply(original); //want to apply with no operations
+                                    imagePanel.getImage().apply(macro); // This will push macro onto the stack
+
 
                                     if (result != null) {
                                         imagePanel.getImage().setCurrentImage(result);

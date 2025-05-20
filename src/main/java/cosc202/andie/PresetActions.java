@@ -113,7 +113,7 @@ public class PresetActions {
 
                 if (loadedMacro != null) {
                     BufferedImage image = target.getImage().getCurrentImage();
-                    BufferedImage resultImage = loadedMacro.applyAll(image);
+                    BufferedImage resultImage = loadedMacro.apply(image);
                     target.getImage().setCurrentImage(resultImage);
 
                     target.repaint();
@@ -122,7 +122,9 @@ public class PresetActions {
                     JOptionPane.showMessageDialog(null, "Failed to load macro.");
                 }
             }
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
+        
     }
 
     public class SaveMacroAction extends ImageAction {

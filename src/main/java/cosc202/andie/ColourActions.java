@@ -153,11 +153,11 @@ public class ColourActions {
             target.repaint();
             target.getParent().revalidate();//revalidate?
             
-          if (Andie.isRecording && Andie.currentMacro != null) {
-                        Andie.currentMacro.addAction(new ConvertToGreyMacroAction());
-                    }  
+            if (Andie.isRecording && Andie.currentMacro != null) {
+                Andie.currentMacro.addAction(new ConvertToGreyMacroAction());
+            }
 
-Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
 
     }
