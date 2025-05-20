@@ -55,13 +55,13 @@ public class EditActions {
         actions.add(new RotateAction(bundle.getString("Rotate_180 "), 180, KeyEvent.VK_8)); //shift 8
         actions.add(new RotateAction(bundle.getString("Rotate_270 "), 270, KeyEvent.VK_7));//shift 7
 
-        actions.add(new CropAction("Crop", KeyEvent.VK_K)); //ctrl K
+        actions.add(new CropAction(bundle.getString("Crop"), KeyEvent.VK_K)); //ctrl K
 
-        actions.add(new DrawAction("Draw Rectangle", "rectangle", KeyEvent.VK_R)); // shift r
-        actions.add(new DrawAction("Draw Oval", "oval", KeyEvent.VK_O)); // shift O
-        actions.add(new DrawAction("Draw Line", "line", KeyEvent.VK_L)); // shift L
+        actions.add(new DrawAction(bundle.getString("Draw Rectangle"), "rectangle", KeyEvent.VK_R)); // shift r
+        actions.add(new DrawAction(bundle.getString("Draw Oval"), "oval", KeyEvent.VK_O)); // shift O
+        actions.add(new DrawAction(bundle.getString("Draw Line"), "line", KeyEvent.VK_L)); // shift L
 
-        actions.add(new TextBoxAction("Text Box"));
+        actions.add(new TextBoxAction(bundle.getString("Text Box")));
     }
 
     /**
@@ -406,7 +406,7 @@ public class EditActions {
             }
             ImagePanel panel = (ImagePanel) ImageAction.getTarget();
 
-            Color chosen = JColorChooser.showDialog(null, "Choose colour", Color.RED);
+            Color chosen = JColorChooser.showDialog(null, bundle.getString("Choose colour"), Color.RED);
             if (chosen == null) {
                 return;
             }
@@ -440,24 +440,24 @@ public class EditActions {
         public void actionPerformed(ActionEvent e) {
             ImagePanel panel = (ImagePanel) ImageAction.getTarget();
 
-            String inputText = JOptionPane.showInputDialog("Enter text:");
+            String inputText = JOptionPane.showInputDialog(bundle.getString("Enter text"));
             if (inputText == null || inputText.trim().isEmpty()) {
                 return;
             }
 
-            Color fontColor = JColorChooser.showDialog(null, "Choose text color", Color.BLACK);
+            Color fontColor = JColorChooser.showDialog(null, bundle.getString("Choose text color"), Color.BLACK);
             if (fontColor == null) {
                 fontColor = Color.BLACK;
             }
 
-            Color boxColor = JColorChooser.showDialog(null, "Choose background color (optional)", null);
+            Color boxColor = JColorChooser.showDialog(null, bundle.getString("Choose background color (optional)"), null);
 
-            String sizeInput = JOptionPane.showInputDialog("Enter font size (e.g. 20):", "20");
+            String sizeInput = JOptionPane.showInputDialog(bundle.getString("Enter font size"), "20");
             int fontSize = 20;
             try {
                 fontSize = Integer.parseInt(sizeInput.trim());
             } catch (NumberFormatException ex) {
-                JOptionPane.showMessageDialog(null, "Invalid size. Default (20) will be used.");
+                JOptionPane.showMessageDialog(null,bundle.getString("Invalid size"));
             }
 
             InputMap im = panel.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
