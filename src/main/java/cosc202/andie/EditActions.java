@@ -51,9 +51,9 @@ public class EditActions {
         actions.add(new FlipAction(bundle.getString("Flip_Horizontal "), true, KeyEvent.VK_LEFT)); // shift <-
         actions.add(new FlipAction(bundle.getString("Flip_Vertical "), false, KeyEvent.VK_UP)); // shift ->
 
-        actions.add(new RotateAction(bundle.getString("Rotate_90 "), 90, KeyEvent.VK_9)); // shift 9
-        actions.add(new RotateAction(bundle.getString("Rotate_180 "), 180, KeyEvent.VK_8)); //shift 8
-        actions.add(new RotateAction(bundle.getString("Rotate_270 "), 270, KeyEvent.VK_7));//shift 7
+        actions.add(new RotateAction(bundle.getString("Rotate") + " 90º", 90, KeyEvent.VK_9));
+        actions.add(new RotateAction(bundle.getString("Rotate") + " 180º", 180, KeyEvent.VK_8));
+        actions.add(new RotateAction(bundle.getString("Rotate") + " 270º", 270, KeyEvent.VK_7));
 
         actions.add(new CropAction(bundle.getString("Crop"), KeyEvent.VK_K)); //ctrl K
 
@@ -236,7 +236,7 @@ public class EditActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         bundle.getString("Oops, no image has been opened. Please open an image and try again."),
@@ -270,7 +270,7 @@ public class EditActions {
          * @param angle The angle in degrees to rotate the image by
          */
         RotateAction(String name, int angle, Integer mnemonic) {
-            super(name, null, bundle.getString("Rotate ") + angle + "º", mnemonic);
+            super(name, null, bundle.getString("Rotate") + " " + angle + "º", mnemonic);
             this.angle = angle;
 
         }
@@ -280,7 +280,7 @@ public class EditActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         bundle.getString("Oops, no image has been opened. Please open an image and try again."),
@@ -321,7 +321,7 @@ public class EditActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         bundle.getString("Oops, no image has been opened. Please open an image and try again."),
@@ -346,7 +346,7 @@ public class EditActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         bundle.getString("Oops, no image has been opened. Please open an image and try again."),
@@ -388,7 +388,7 @@ public class EditActions {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         bundle.getString("Oops, no image has been opened. Please open an image and try again."),
