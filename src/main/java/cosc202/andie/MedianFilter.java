@@ -10,6 +10,7 @@ import java.awt.image.Kernel;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.ResourceBundle;
 
 /**
  * the class makes a median filter for image processing. It is commonly used for

@@ -3,6 +3,7 @@ package cosc202.andie;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.util.ResourceBundle;
 
 //animated!!
 public class LoadingScreen {
