@@ -386,6 +386,8 @@ public class BrightnessAndContrastAction extends ImageAction {
     }
 }
 }
+}
+
 
 
 

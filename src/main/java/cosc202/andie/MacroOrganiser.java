@@ -1,6 +1,7 @@
 package cosc202.andie;
 
 
+import static cosc202.andie.Andie.imagePanel;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;

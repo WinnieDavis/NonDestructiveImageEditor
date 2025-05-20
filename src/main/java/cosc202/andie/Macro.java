@@ -75,15 +75,15 @@ public class Macro implements Serializable, ImageOperation {
      * @param input the image to apply the macro to
      * @return the result image
      */
-    public BufferedImage applyAll(BufferedImage input) {
-        BufferedImage working = MacroOrganiser.copyImage(input);;
-        for (MacroAction action : actions) {
-            working = MacroOrganiser.copyImage(input);
-            working = action.apply(working); // assume apply returns a new or edited image
-        }
-
-        return working;
+ public BufferedImage apply(BufferedImage input) {
+    BufferedImage working = MacroOrganiser.copyImage(input);
+    for (MacroAction action : actions) {
+        working = action.apply(working); // Just apply
     }
+    target.setDimensions(target.getParent().getSize());
+    return working;
+}
+
 
     /**
      * Saves the macro to file
