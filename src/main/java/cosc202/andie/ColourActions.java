@@ -1,19 +1,13 @@
 package cosc202.andie;
 
-import static cosc202.andie.Andie.imagePanel;
-import static cosc202.andie.Andie.presetPanelMiniIms;
-import static cosc202.andie.Andie.refreshPresetThumbnails;
-import cosc202.andie.MacroAction;
-import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.FlowLayout;
 import java.awt.Font;
+import java.awt.GridLayout;
 import java.util.*;
 import java.awt.event.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
-import javax.swing.border.EmptyBorder;
-import javax.swing.text.StyleConstants;
+import javax.swing.event.ChangeListener;
 
 /**
  * <p>
@@ -62,7 +56,10 @@ public class ColourActions {
         colorActions.add(new ColourChanelCyclingAction(bundle.getString("RBG"), null, bundle.getString("RBG"), KeyEvent.VK_4));
         colorActions.add(new ColourChanelCyclingAction(bundle.getString("GRB"), null, bundle.getString("GRB"), KeyEvent.VK_5));
         colorActions.add(new ColourChanelCyclingAction(bundle.getString("BGR"), null, bundle.getString("BGR"), KeyEvent.VK_6));
+        //Color Inversion Action
         actions.add(new ColourInversionAction(bundle.getString("Invert Colors"), null, bundle.getString("Invert the colors of the image"), KeyEvent.VK_I));
+        //Brightness and Contrast Action
+        actions.add(new BrightnessAndContrastAction(bundle.getString("Brightness and Contrast"), null, bundle.getString("Adjust Brightness and Contrast"), KeyEvent.VK_C));
     }
 
     /**
@@ -275,7 +272,89 @@ public class ColourInversionAction extends ImageAction{
 Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
     }  
 }
-     
+public class BrightnessAndContrastAction extends ImageAction {
+    
+  
+    BrightnessAndContrastAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
+        super(name, icon, desc, mnemonic);
+    }
+
+@Override
+public void actionPerformed(ActionEvent e) {
+    if (!FileActions.getHasImage()) {
+        JOptionPane.showMessageDialog(
+            null,
+            "Oops, no image has been opened. Please open an image and try again.",
+            "Error",
+            JOptionPane.ERROR_MESSAGE
+        );
+        return;
+    }
+
+    // Panel to hold UI
+    JPanel panel = new JPanel(new GridLayout(4, 2, 5, 5));
+
+    // Brightness slider
+    JLabel brightnessLabel = new JLabel("Brightness: 0%");
+    JSlider brightnessSlider = new JSlider(-100, 100, 0);
+    brightnessSlider.setMajorTickSpacing(50);
+    brightnessSlider.setMinorTickSpacing(10);
+    brightnessSlider.setPaintTicks(true);
+    brightnessSlider.setPaintLabels(true);
+
+    // Contrast slider
+    JLabel contrastLabel = new JLabel("Contrast: 100%");
+    JSlider contrastSlider = new JSlider(0, 200, 100);
+    contrastSlider.setMajorTickSpacing(50);
+    contrastSlider.setMinorTickSpacing(10);
+    contrastSlider.setPaintTicks(true);
+    contrastSlider.setPaintLabels(true);
+
+    panel.add(new JLabel("Brightness (-100% to 100%):"));
+    panel.add(brightnessLabel);
+    panel.add(brightnessSlider);
+
+    panel.add(new JLabel("Contrast (0% to 200%):"));
+    panel.add(contrastLabel);
+    panel.add(contrastSlider);
+
+    // Update labels when sliders move
+    ChangeListener labelUpdater = evt -> {
+        brightnessLabel.setText("Brightness: " + brightnessSlider.getValue() + "%");
+        contrastLabel.setText("Contrast: " + contrastSlider.getValue() + "%");
+    };
+    brightnessSlider.addChangeListener(labelUpdater);
+    contrastSlider.addChangeListener(labelUpdater);
+
+    // Show dialog and apply changes only if OK is pressed
+    int result = JOptionPane.showConfirmDialog(
+        null, panel, "Adjust Brightness and Contrast",
+        JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE
+    );
+
+    if (result == JOptionPane.OK_OPTION) {
+    int brightness = brightnessSlider.getValue();
+    int contrast = contrastSlider.getValue();
+    
+
+    BrightnessAndContrast op = new BrightnessAndContrast(brightness, contrast);
+    
+    target.getImage().apply(op);  // Set the new image
+    target.repaint();  // Refresh the GUI
+    target.getParent().revalidate();
+    
+     /*Add to macro recording if active
+            if (Andie.isRecording && Andie.currentMacro != null) {
+                Andie.currentMacro.addAction(new BrightnessAndContrastMacroAction(brightness, contrast));
+            }
+
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);*/
+
+
+
+    }
+}
+}
 }
 
 
