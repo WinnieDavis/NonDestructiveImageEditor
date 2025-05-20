@@ -12,24 +12,29 @@ import java.util.Arrays;
 import java.util.Collections;
 
 /**
-     * the class makes a median filter for image processing. It is commonly used for noise reduction 
-     * 
-     * the filter replaces each pixel's value with the median value of the
-     * neighboring pixels - as defined within a square region controlled by the specified radius
-     *
-     * @author winnie
-     */
+ * the class makes a median filter for image processing. It is commonly used for
+ * noise reduction
+ *
+ * the filter replaces each pixel's value with the median value of the
+ * neighboring pixels - as defined within a square region controlled by the
+ * specified radius
+ *
+ * @author winnie
+ */
 public class MedianFilter implements ImageOperation, java.io.Serializable {
+
+    private static final ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
 
     private int radius;
     private float offset;
-    
-    public MedianFilter(){
+
+    public MedianFilter() {
         this.offset = 0;
         this.radius = 0;
     }
+
     public MedianFilter(float offset) {
-     this.offset = offset;
+        this.offset = offset;
     }
 
     /**
@@ -39,13 +44,11 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
         this.radius = radius;
     }
 
-   
-    
-     /**
-     * applies filter
-     * for each pixel in the image, the filter collects the surrounding pixel values
-     * in the kernel then finds the median value for each channel (A, R, G, B).
-     * result is a smooth image
+    /**
+     * applies filter for each pixel in the image, the filter collects the
+     * surrounding pixel values in the kernel then finds the median value for
+     * each channel (A, R, G, B). result is a smooth image
+     *
      * @param input buffered image
      * @return a new buffered image
      */
@@ -68,8 +71,7 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
 
                         int neighbouringWidthLocation = width + skipWidth;
                         int neighbouringHeightLocation = height + skipHeight;
-                        
-                        
+
                         //Extend Already implemented 
                         //make sure that a pixlel eg.far riiight wont go outside the image 
                         if ((neighbouringWidthLocation >= 0 && neighbouringWidthLocation < input.getWidth()) && (neighbouringHeightLocation >= 0 && neighbouringHeightLocation < input.getHeight())) {
@@ -102,11 +104,11 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
                 int medianR = redValues[medianIndex];
                 int medianG = greenValues[medianIndex];
                 int medianB = blueValues[medianIndex];
-                
-                int goodA =  Math.max(0, Math.min(255, (int) (medianA + offset)));
-                int goodR =  Math.max(0, Math.min(255, (int) (medianR + offset)));
-                int goodG =  Math.max(0, Math.min(255, (int) (medianG + offset)));
-                int goodB =  Math.max(0, Math.min(255, (int) (medianB + offset)));
+
+                int goodA = Math.max(0, Math.min(255, (int) (medianA + offset)));
+                int goodR = Math.max(0, Math.min(255, (int) (medianR + offset)));
+                int goodG = Math.max(0, Math.min(255, (int) (medianG + offset)));
+                int goodB = Math.max(0, Math.min(255, (int) (medianB + offset)));
 
                 int newPixel = (goodA << 24) | (goodR << 16) | (goodG << 8) | (goodB);
 
@@ -114,7 +116,7 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
 
             }
         }
-        System.out.println("Done median filter ajust!");
+        System.out.println(bundle.getString("Done median filter ajust!"));
         return output;
     }
 
