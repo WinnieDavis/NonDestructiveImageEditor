@@ -302,7 +302,7 @@ public class ColourActions {
         }
     }
 
-}
+
 public class BrightnessAndContrastAction extends ImageAction {
     
   
