@@ -78,9 +78,7 @@ public class MacroOrganiser {
 
             if (freshCopy != null) {
                 BufferedImage macroResult = macro.apply(freshCopy);
-                System.out.println("Macro: " + macro.getName() + 
-    " | W: " + macroResult.getWidth() + 
-    " | H: " + macroResult.getHeight());
+             
 
                 if (macroResult != null) {
                     int targetWidth = 100;
@@ -102,7 +100,6 @@ public class MacroOrganiser {
             }
         }
 
-        System.out.println("Generated " + previews.size() + " previews.");
         return previews;
     }
 

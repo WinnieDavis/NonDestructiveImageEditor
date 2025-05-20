@@ -324,7 +324,6 @@ class EditableImage {
      * </p>
      */
     public void undo() {
-         System.out.println("Operation Undo: " + ops.peek());
         redoOps.push(ops.pop());
         refresh();
         Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
@@ -337,7 +336,6 @@ class EditableImage {
      * </p>
      */
     public void redo() {
-        System.out.println("Operation Redo: " + redoOps.peek());
         apply(redoOps.pop());
     }
 

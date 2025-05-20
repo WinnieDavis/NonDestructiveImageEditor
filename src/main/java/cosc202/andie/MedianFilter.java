@@ -114,7 +114,7 @@ public class MedianFilter implements ImageOperation, java.io.Serializable {
 
             }
         }
-        System.out.println("Done median filter ajust!");
+
         return output;
     }
 

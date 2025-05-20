@@ -101,7 +101,7 @@ public class Macro implements Serializable, ImageOperation {
 
         try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(file))) {
             out.writeObject(this);
-            System.out.println("Macro saved to: " + file.getAbsolutePath());
+
         } catch (IOException e) {
             e.printStackTrace();
         }
