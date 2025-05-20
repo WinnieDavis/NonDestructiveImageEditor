@@ -6,6 +6,8 @@ import java.awt.event.ActionEvent;
 
 //animated!!
 public class LoadingScreen {
+    private static final ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
+
 
     private static JWindow popUpBox;
     public static int prog = 0;
@@ -29,7 +31,7 @@ public class LoadingScreen {
         panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
         //font
-        JLabel title = new JLabel("Loading ANDIE...");
+        JLabel title = new JLabel(bundle.getString("Loading ANDIE..."));
         title.setFont(new Font("SansSerif", Font.BOLD, 22));
 
         // progress bar make
