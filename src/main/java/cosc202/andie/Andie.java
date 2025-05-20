@@ -139,7 +139,7 @@ public class Andie {
 
     }
     /**Adds the andie icon at the top of the windo
-     * @throws java.io.IOExceptionw*/
+     * @throws java.io.IOException*/
     public static void addIcon() throws IOException {
         Image image = ImageIO.read(Andie.class.getClassLoader().getResource("icon.png")); // for icon
         frame.setIconImage(image); // puts icon in the jframe
