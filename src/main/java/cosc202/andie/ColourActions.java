@@ -1,11 +1,11 @@
 package cosc202.andie;
 
+import cosc202.andie.MacroActions.BrightnessAndContrastMacroAction;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.util.*;
 import java.awt.event.*;
-import java.awt.image.BufferedImage;
 import javax.swing.*;
 import javax.swing.event.ChangeListener;
 
@@ -279,15 +279,15 @@ public class BrightnessAndContrastAction extends ImageAction {
         super(name, icon, desc, mnemonic);
     }
 
-@Override
-public void actionPerformed(ActionEvent e) {
-    if (!FileActions.getHasImage()) {
-        JOptionPane.showMessageDialog(
-            null,
-            "Oops, no image has been opened. Please open an image and try again.",
-            "Error",
-            JOptionPane.ERROR_MESSAGE
-        );
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (!FileActions.getHasImage()) {
+            JOptionPane.showMessageDialog(
+                null,
+                "Oops, no image has been opened. Please open an image and try again.",
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+            );
         return;
     }
 
@@ -333,22 +333,22 @@ public void actionPerformed(ActionEvent e) {
     );
 
     if (result == JOptionPane.OK_OPTION) {
-    int brightness = brightnessSlider.getValue();
-    int contrast = contrastSlider.getValue();
+        int brightness = brightnessSlider.getValue();
+        int contrast = contrastSlider.getValue();
     
 
-    BrightnessAndContrast op = new BrightnessAndContrast(brightness, contrast);
+        BrightnessAndContrast op = new BrightnessAndContrast(brightness, contrast);
     
-    target.getImage().apply(op);  // Set the new image
-    target.repaint();  // Refresh the GUI
-    target.getParent().revalidate();
+        target.getImage().apply(op);  // Set the new image
+        target.repaint();  // Refresh the GUI
+        target.getParent().revalidate();
     
-     /*Add to macro recording if active
-            if (Andie.isRecording && Andie.currentMacro != null) {
-                Andie.currentMacro.addAction(new BrightnessAndContrastMacroAction(brightness, contrast));
-            }
+     //Add to macro recording if active
+        if (Andie.isRecording && Andie.currentMacro != null) {
+            Andie.currentMacro.addAction(new BrightnessAndContrastMacroAction(brightness, contrast));
+        }
 
-            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);*/
+        Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
 
 
 
