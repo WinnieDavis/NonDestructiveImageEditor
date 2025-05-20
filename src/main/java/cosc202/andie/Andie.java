@@ -134,14 +134,17 @@ public class Andie {
         }
 
     }
-
+    /**
+     Sets up data base to be used at a later dat
+     * @throws java.sql.SQLException*/
     public static void setUpDatabase() throws SQLException {
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
         //dtatabase setup
         DatabaseSetup.createDatabase();
 
     }
-
+    /**Adds the andie icon at the top of the windo
+     * @throws java.io.IOException*/
     public static void addIcon() throws IOException {
         Image image = ImageIO.read(Andie.class.getClassLoader().getResource("icon.png")); // for icon
         frame.setIconImage(image); // puts icon in the jframe
@@ -149,6 +152,7 @@ public class Andie {
         ImageAction.setTarget(imagePanel);  // target?
     }
 
+    /**Builds the  panel for the image to go onto*/
     public static void biuldPanelForMainImage() {
         //Create a new jpanel to put the image panel onto
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize(); // holds width and height
@@ -160,6 +164,7 @@ public class Andie {
         putImagePanelOn.setBorder(BorderFactory.createEmptyBorder());
     }
 
+    /**Sets up the menu bar at the top of the GUI, this has drop down actions to select from */
     public static void biuldMenuBar() {
 //Make the image resize as the menu side bar is pulled out and in
         // Add in menus for various types of action the user may perform.
@@ -195,8 +200,7 @@ public class Andie {
         frame.pack();
         frame.setExtendedState(frame.MAXIMIZED_BOTH);
         frame.setVisible(true);
-    }
-    
+    } 
 private static class ScrollListener implements ComponentListener {
     @Override
     public void componentResized(ComponentEvent e) {
@@ -212,6 +216,10 @@ private static class ScrollListener implements ComponentListener {
     @Override
     public void componentHidden(ComponentEvent e) {}
 }
+
+
+    /** Sets up the toolbar with quick actions that have icons to click on, and can be minimised. The panel also has presets on it that can be scrolled if they 
+     * become bigger than the size of the screen*/
 
     public static void biuldToolBar() {
         //-------------------------------------------ScrollBar Feature--------------------------------------------
@@ -386,6 +394,7 @@ scrollplaneMain.addComponentListener(cl);
         menuItem3.addMouseListener(new MouseAdapter() {
 
             @Override
+            /**sets boolean to see original image*/
             public void mousePressed(MouseEvent e) {
                 if (FileActions.getHasImage() == false) {
                     JOptionPane.showMessageDialog(
@@ -405,6 +414,9 @@ scrollplaneMain.addComponentListener(cl);
             }
 
             @Override
+            /**
+             * Sets boolean to un-see original image after click
+             */
             public void mouseReleased(MouseEvent e) {
 
                 imagePanel.isShowingOriginal = false;
@@ -426,6 +438,10 @@ scrollplaneMain.addComponentListener(cl);
         scrollMenuPanel.add(Box.createVerticalGlue());
     }
 
+    /** 
+     * refreshes the preset thumnails, is called after pretty much every edit is made. also handles resizing them 
+     * @param presetPanelMiniIms
+     */
     public static void refreshPresetThumbnails(JPanel presetPanelMiniIms) {
         presetPanelMiniIms.removeAll();
 
@@ -515,18 +531,7 @@ scrollplaneMain.addComponentListener(cl);
     }
 
     /**
-     * <p>
-     * Main entry point to the ANDIE program.
-     * </p>
-     *
-     * <p>
-     * Creates and launches the main GUI in a separate thread. As a result, this
-     * is essentially a wrapper around {@code createAndShowGUI()}. .
-     * </p>
-     *
-     * @param args Command line arguments, not currently used
-     * @throws Exception If something goes awry
-     * @see #createAndShowGUI()
+     * Main
      */
     public static void main(String[] args) throws Exception {
         try {
@@ -543,12 +548,20 @@ scrollplaneMain.addComponentListener(cl);
             }
         }
     }
-
+    
+     /**
+     * Sets the locale for mulilingual
+     * @param myLang
+     */
     public static void setLocale(String myLang) {
         Andie.choiceLocale = Locale.forLanguageTag(myLang);
 
     }
-
+    
+     /**
+     * gets the locale for multilingual
+     * @return 
+     */
     public static String getLocale() {
         return Andie.choiceLocale.getLanguage();
     }

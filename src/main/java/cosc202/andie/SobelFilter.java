@@ -4,24 +4,7 @@ import java.awt.image.*;
 import java.util.*;
 
 /**
- * <p>
- * ImageOperation to apply a Mean (simple blur) filter.
- * </p>
- * .
- * <p>
- * A Mean filter blurs an image by replacing each pixel by the average of the
- * pixels in a surrounding neighbourhood, and can be implemented by a
- * convolution.
- * </p>
- *
- * <p>
- * <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA
- * 4.0</a>
- * </p>
- *
- * @see java.awt.image.ConvolveOp
- * @author Steven Mills
- * @version 1.0
+ * Applies edge detection using Sobel, horizontal, vertical or Roberts filter
  */
 public class SobelFilter implements ImageOperation, java.io.Serializable {
 
@@ -31,10 +14,20 @@ public class SobelFilter implements ImageOperation, java.io.Serializable {
     public SobelFilter() {
     }
 
+    /**
+     * Constructor with filter type
+     *
+     * @param type the filter mode (sobel, verti, hori, rob)
+     */
     public SobelFilter(String type) {
         this.type = type;
     }
 
+    /**
+     * Gets kernel radius for the filter
+     *
+     * @return radius size if type is valid or null
+     */
     public Integer getRadius() {
         if (type.equals("sobel") || type.equals("verti") || type.equals("hori")) {
             return 1;
@@ -44,7 +37,10 @@ public class SobelFilter implements ImageOperation, java.io.Serializable {
     }
 
     /**
-     * .
+     * Applies the selected edge detection filter to the input image
+     *
+     * @param input image to process
+     * @return processed output image
      */
     @Override
     public BufferedImage apply(BufferedImage input) {

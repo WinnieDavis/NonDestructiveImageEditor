@@ -1,24 +1,20 @@
 package cosc202.andie;
 
-import static cosc202.andie.Andie.imagePanel;
-import cosc202.andie.Macro;
-import java.awt.Dimension;
+
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
-import java.awt.Toolkit;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.FilenameFilter;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 /**
- * Organises and handles loading, saving, and previewing macros.
+ * Organises and handles loading, saving, and previewing macros
  *
  * Handles saved preset macros (.ops) and generates thumbnails for the GUI
  * sidebar.
@@ -34,7 +30,8 @@ public class MacroOrganiser {
     }
 
     /**
-     * Load all macros from a folder, filtering for .ops files only.
+     * Load all macros from a folder, filtering for .ops files only
+     * @param folder
      */
     public void loadAllMacrosFromFolder(File folder) {
         savedPresets.clear(); // prevent duplicates on reloading
@@ -58,9 +55,9 @@ public class MacroOrganiser {
     }
 
     /**
-     * Create icon previews by applying macros to a given image and resizing.
-     *
+     * Create icon previews by applying macros to a given image and resizing
      * @param startImage
+     * @return 
      */
     public Map<String, ImageIcon> makePresetPreviews(BufferedImage startImage) {
         Map<String, ImageIcon> previews = new LinkedHashMap<>(); // need to keep the order
@@ -110,9 +107,7 @@ public class MacroOrganiser {
 
     /**
      * Return the list of currently loaded macro presets.
-     */
-    /**
-     * Return the list of currently loaded macro presets.
+     * @return 
      */
     public ArrayList<Macro> getMacroList() {
         return savedPresets;
@@ -120,6 +115,8 @@ public class MacroOrganiser {
 
     /**
      * Create a deep copy of an image.
+     * @param img
+     * @return 
      */
     public static BufferedImage copyImage(BufferedImage img) {
         if (img == null) {

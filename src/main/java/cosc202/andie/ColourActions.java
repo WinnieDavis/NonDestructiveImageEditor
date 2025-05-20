@@ -35,7 +35,7 @@ public class ColourActions {
      */
     protected ArrayList<Action> actions;
     protected ArrayList<Action> colorActions;
-      private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
+    private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
 
     /**
      * <p>
@@ -46,7 +46,7 @@ public class ColourActions {
         // The following are all Shift keyshortcuts
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
         actions = new ArrayList<>();
-        actions.add(new ConvertToGreyAction(bundle.getString("Greyscale"), null, bundle.getString("Convert to greyscale"), KeyEvent.VK_G)); 
+        actions.add(new ConvertToGreyAction(bundle.getString("Greyscale"), null, bundle.getString("Convert to greyscale"), KeyEvent.VK_G));
         //actions.add(new ColourChanelCyclingAction("ColourChanelCycilng", null, "Colour Chanel Cycle", KeyEvent.VK_D));
 
         colorActions = new ArrayList<>();
@@ -83,7 +83,7 @@ public class ColourActions {
             }
             fileMenu.add(menuItem);
         }
-        
+
         JMenu colourCycleMenu = new JMenu(bundle.getString("Colour Chanel Cycling"));
         for (Action action : colorActions) {
             JMenuItem menuItem = new JMenuItem(action);
@@ -97,7 +97,7 @@ public class ColourActions {
 
         return fileMenu;
     }
-    
+
     /**
      * <p>
      * Action to convert an image to greyscale.
@@ -136,7 +136,7 @@ public class ColourActions {
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         "Oops, no image has been opened. Please open an image and try again.",
@@ -149,21 +149,30 @@ public class ColourActions {
             target.getImage().apply(new ConvertToGrey());
             target.repaint();
             target.getParent().revalidate();//revalidate?
-            
+
             if (Andie.isRecording && Andie.currentMacro != null) {
                 Andie.currentMacro.addAction(new ConvertToGreyMacroAction());
             }
-
+            
             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
 
     }
 
-    public class ColourChanelCyclingAction extends ImageAction{
+    /**
+     * Action for applying a colour channel cycle
+     */
+    public class ColourChanelCyclingAction extends ImageAction {
 
         private String name;
 
         /**
+         * Constructor for the colour channel cycling action
+         *
+         * @param name the channel order name
+         * @param icon the icon to display
+         * @param desc the tooltip description
+         * @param mnemonic the keyboard shortcut key
          */
         ColourChanelCyclingAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
@@ -171,10 +180,13 @@ public class ColourActions {
         }
 
         /**
+         * Perform the colour channel cycling
+         *
+         * @param e the action event
          */
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         "Oops, no image has been opened. Please open an image and try again.",
@@ -184,7 +196,7 @@ public class ColourActions {
 
                 return;
             }
-  
+
             switch (name) {
                 case "BGR":
                     target.getImage().apply(new ColourChanelCycling("BGR"));
@@ -192,14 +204,15 @@ public class ColourActions {
                     target.getParent().revalidate();
                     if (Andie.isRecording && Andie.currentMacro != null) {
                         Andie.currentMacro.addAction(new ColourChanelCyclingMacroAction(name));
-                    }           break;
+                    }
+                    break;
                 case "GRB":
                     target.getImage().apply(new ColourChanelCycling("GRB"));
                     target.repaint();
                     target.getParent().revalidate();
                     if (Andie.isRecording && Andie.currentMacro != null) {
                         Andie.currentMacro.addAction(new ColourChanelCyclingMacroAction(name));
-                    }  
+                    }
                     break;
 
                 case "RBG":
@@ -208,15 +221,15 @@ public class ColourActions {
                     target.getParent().revalidate();
                     if (Andie.isRecording && Andie.currentMacro != null) {
                         Andie.currentMacro.addAction(new ColourChanelCyclingMacroAction(name));
-                    }  
+                    }
                     break;
-                                    case "GBR":// was BRG
+                case "GBR":// was BRG
                     target.getImage().apply(new ColourChanelCycling("BRG"));
                     target.repaint();
                     target.getParent().revalidate();
                     if (Andie.isRecording && Andie.currentMacro != null) {
                         Andie.currentMacro.addAction(new ColourChanelCyclingMacroAction(name));
-                    }  
+                    }
                     break;
                 case "BRG":// was GBR
                     target.getImage().apply(new ColourChanelCycling("GBR"));
@@ -224,32 +237,49 @@ public class ColourActions {
                     target.getParent().revalidate();
                     if (Andie.isRecording && Andie.currentMacro != null) {
                         Andie.currentMacro.addAction(new ColourChanelCyclingMacroAction(name));
-                    }  
+                    }
                     break;
                 case "RGB":
-                    target.getImage().apply(new ColourChanelCycling("RGB")); 
+                    target.getImage().apply(new ColourChanelCycling("RGB"));
                     target.repaint();
                     target.getParent().revalidate();
                     if (Andie.isRecording && Andie.currentMacro != null) {
                         Andie.currentMacro.addAction(new ColourChanelCyclingMacroAction(name));
-                    }  
+                    }
                     break;
                 default:
                     break;
             }
 
-Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+        }
     }
- }
-public class ColourInversionAction extends ImageAction{
-    public ColourInversionAction(String name, ImageIcon icon, String desc, Integer mnemonic){
+
+    /**
+     * Action for inverting image colours
+     */
+    public class ColourInversionAction extends ImageAction {
+
+        /**
+         * Constructor for the colour inversion action
+         *
+         * @param name the action name
+         * @param icon the action icon
+         * @param desc the tooltip description
+         * @param mnemonic the keyboard shortcut key
+         */
+        public ColourInversionAction(String name, ImageIcon icon, String desc, Integer mnemonic) {
             super(name, icon, desc, mnemonic);
-    }
+        }
 
-
+        /**
+         * Perform the colour inversion
+         *
+         * @param e the action event
+         */
         @Override
         public void actionPerformed(ActionEvent e) {
-                 if (FileActions.getHasImage() == false) {
+            if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
                         "Oops, no image has been opened. Please open an image and try again.",
@@ -263,14 +293,15 @@ public class ColourInversionAction extends ImageAction{
             target.getImage().apply(new Image_Inversion());
             target.repaint();
             target.getParent().revalidate();
-            
+
             if (Andie.isRecording && Andie.currentMacro != null) {
                 Andie.currentMacro.addAction(new ColourInversionMacroAction());
             }
- 
 
-Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
-    }  
+            Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
+        }
+    }
+
 }
 public class BrightnessAndContrastAction extends ImageAction {
     
