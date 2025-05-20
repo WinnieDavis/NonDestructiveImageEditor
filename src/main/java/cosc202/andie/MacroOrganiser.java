@@ -98,7 +98,7 @@ public class MacroOrganiser {
             }
         }
 
-        System.out.println(bundle.getString("Generated ") + previews.size() + bundle.getSting(" previews."));
+        System.out.println(bundle.getString("Generated ") + previews.size() + bundle.getString(" previews."));
         return previews;
     }
 
