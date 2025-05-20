@@ -38,6 +38,8 @@ import javax.swing.JOptionPane;
  */
 class EditableImage {
 
+    private static final ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
+
     /**
      * The original image. This should never be altered by ANDIE.
      */
@@ -146,20 +148,18 @@ class EditableImage {
      * @return A deep copy of the input.
      */
     public static BufferedImage deepCopy(BufferedImage bi) {
-     if (bi == null) return null;
+        if (bi == null) {
+            return null;
+        }
         ColorModel cm = bi.getColorModel();
         boolean isAlphaPremultiplied = cm.isAlphaPremultiplied();
         WritableRaster raster = bi.copyData(bi.getRaster().createCompatibleWritableRaster());
         return new BufferedImage(cm, raster, isAlphaPremultiplied, null);
     }
-    
+
     public BufferedImage getOriginalImage() {
-    return deepCopy(original);
-}
-
-    
-   
-
+        return deepCopy(original);
+    }
 
     /**
      * <p>
@@ -233,40 +233,37 @@ class EditableImage {
 //            objOut.writeObject(this.ops);
 //        }
 //    }
-    
     public void save() throws Exception {
-             if (FileActions.getHasImage() == false) {
-                JOptionPane.showMessageDialog(
-                        null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
-                        JOptionPane.ERROR_MESSAGE
-                );
+        if (FileActions.getHasImage() == false) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                    bundle.getString("Error"),
+                    JOptionPane.ERROR_MESSAGE
+            );
 
-                return;
+            return;
+        }
+        if (this.opsFilename == null) {
+            //get rid of extension
+            int dotIndex = imageFilename.lastIndexOf(".");
+            if (dotIndex != -1) { //has to be afetr something
+                this.opsFilename = imageFilename.substring(0, dotIndex) + ".ops";
+            } else {
+                this.opsFilename = imageFilename + ".ops"; // fallback 
             }
-    if (this.opsFilename == null) {
-        //get rid of extension
-        int dotIndex = imageFilename.lastIndexOf(".");
-        if (dotIndex != -1) { //has to be afetr something
-            this.opsFilename = imageFilename.substring(0, dotIndex) + ".ops";
-        } else {
-            this.opsFilename = imageFilename + ".ops"; // fallback 
+        }
+
+        // get extension actual one from file
+        String extension = imageFilename.substring(imageFilename.lastIndexOf('.') + 1).toLowerCase();
+
+        ImageIO.write(original, extension, new File(imageFilename)); //make the old one the enw one
+
+        // save operationsa s new file file too
+        try (FileOutputStream fileOut = new FileOutputStream(this.opsFilename); ObjectOutputStream objOut = new ObjectOutputStream(fileOut)) {
+            objOut.writeObject(this.ops);
         }
     }
-
-    // get extension actual one from file
-    String extension = imageFilename.substring(imageFilename.lastIndexOf('.') + 1).toLowerCase();
-
-       ImageIO.write(original, extension, new File(imageFilename)); //make the old one the enw one
-
-    // save operationsa s new file file too
-    try (FileOutputStream fileOut = new FileOutputStream(this.opsFilename);
-         ObjectOutputStream objOut = new ObjectOutputStream(fileOut)) {
-        objOut.writeObject(this.ops);
-    }
-}
-
 
     /**
      * <p>
@@ -284,16 +281,16 @@ class EditableImage {
      * @throws Exception If something goes wrong.
      */
     public void saveAs(String imageFilename) throws Exception {
-             if (FileActions.getHasImage() == false) {
-                JOptionPane.showMessageDialog(
-                        null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
-                        JOptionPane.ERROR_MESSAGE
-                );
+        if (FileActions.getHasImage() == false) {
+            JOptionPane.showMessageDialog(
+                    null,
+                    bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                    bundle.getString("Error"),
+                    JOptionPane.ERROR_MESSAGE
+            );
 
-                return;
-            }
+            return;
+        }
         this.imageFilename = imageFilename;
         this.opsFilename = imageFilename + ".ops";
         save();
@@ -362,9 +359,10 @@ class EditableImage {
             current = op.apply(current);
         }
     }
+
     public void resize(double scale) {
-       ResizeOperation resize = new ResizeOperation(scale);
-       apply(resize);
+        ResizeOperation resize = new ResizeOperation(scale);
+        apply(resize);
     }
 
     public void flip(boolean horizontal) {
@@ -378,6 +376,6 @@ class EditableImage {
     }
 
     public void setCurrentImage(BufferedImage image) {
-    this.current = image;
-}
+        this.current = image;
+    }
 }
