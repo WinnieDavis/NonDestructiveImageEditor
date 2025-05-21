@@ -101,8 +101,8 @@ Verifies that the program throws exceptions when:
 ---
 
 ## Known Bugs
-   ToolBar Menu translation
-   Duplication of preset button after language change
+   - ToolBar Menu translation
+   - Duplication of preset button after language change
 
 
 
