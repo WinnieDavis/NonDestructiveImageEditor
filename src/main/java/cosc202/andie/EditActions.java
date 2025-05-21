@@ -57,9 +57,9 @@ public class EditActions {
 
         actions.add(new CropAction(bundle.getString("Crop"), KeyEvent.VK_K)); //ctrl K
 
-        actions.add(new DrawAction(bundle.getString("Draw Rectangle"), bundle.getString("rectangle"), KeyEvent.VK_R)); // shift r
-        actions.add(new DrawAction(bundle.getString("Draw Oval"), bundle.getString("oval"), KeyEvent.VK_O)); // shift O
-        actions.add(new DrawAction(bundle.getString("Draw Line"), bundle.getString("line"), KeyEvent.VK_L)); // shift L
+        actions.add(new DrawAction(bundle.getString("Draw Rectangle"), "rectangle", KeyEvent.VK_R)); // shift r
+        actions.add(new DrawAction(bundle.getString("Draw Oval"), "oval", KeyEvent.VK_O)); // shift O
+        actions.add(new DrawAction(bundle.getString("Draw Line"), "line", KeyEvent.VK_L)); // shift L
         actions.add(new TextBoxAction(bundle.getString("Text Box"),KeyEvent.VK_T));
 
     }
