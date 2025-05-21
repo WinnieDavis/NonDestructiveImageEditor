@@ -63,7 +63,7 @@ Designed with accessibility and usability in mind, ANDIE supports multiple langu
 
 ### 🧰 Usability & UI
 - **Toolbar** for common operations (open, save, undo, filters)
-- **Keyboard Shortcuts** for faster access (e.g., Ctrl+Z to undo, Ctrl+O to open)
+- **Keyboard Shortcuts** for faster access 
 - **Dark Mode** theme
 - **Multilingual support**: English, Chinese, Korean
 
