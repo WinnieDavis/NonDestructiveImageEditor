@@ -74,7 +74,10 @@ Designed with accessibility and usability in mind, ANDIE supports multiple langu
 ---
 
 ## Error Handling
-
+- Missing Image Check
+- User Confirmation for Image Adjustments
+- Macro Recording Safety
+- Robust GUI Feedback
 
 
 ---
