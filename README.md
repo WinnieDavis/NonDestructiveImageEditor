@@ -60,17 +60,19 @@ Designed with accessibility and usability in mind, ANDIE supports multiple langu
 - **Mouse-based rectangular selection**
 - **Image cropping to selected region**
 - **Drawing operations** (rectangle, ellipse, line) with customizable colour and size
+- **Text box creation operation**
 
 ### 🧰 Usability & UI
 - **Toolbar** for common operations (open, save, undo, filters)
 - **Keyboard Shortcuts** for faster access 
 - **Dark Mode** theme
 - **Multilingual support**: English, Chinese, Korean
+- **Loading Bar on open**: with sound Notification**
 
 ### 🪄 Macros
 - **Macro Recording**: Capture and save a sequence of operations
 - **Macro Playback**: Replay macros to apply edits in bulk
-
+- **Load Macros**: Loads previously stored macros from folder
 ---
 
 ## Error Handling
@@ -83,8 +85,18 @@ Designed with accessibility and usability in mind, ANDIE supports multiple langu
 ---
 
 ## Testing
+- **A Zoom Functionality Test**  Tests that `ImagePanel` correctly sets and returns zoom levels.
 
+- **An Exception Handling Test**  
+Verifies that the program throws exceptions when:
+  - An invalid rotation angle is passed to `RotateOperation`.
+  - A macro file with an unsupported extension is loaded.
 
+- **Gaussian Blur and Sobel Filter**  
+  Ensures that filter classes store and return the correct parameters.
+
+- **(Optional GUI Test)**  
+  A GUI test exists but is disabled due to CI environment constraints (headless mode)
 
 ---
 
