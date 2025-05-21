@@ -2,64 +2,138 @@
 
 ## Team Information
 
-**Alaskan Klee Kais**: Andie Development Team
+**Team Name**: Alaskan Klee Kais  
+**Project**: ANDIE - A Non-Destructive Image Editor
 
 **Team Members**:
-1. Clay Byrne
-2. Dakyung Kim
-3. Griffin Lade
+1. Clay Byrne  
+2. Dakyung Kim  
+3. Griffin Lade  
 4. Winnie Davis
 
+---
 
 ## Overview
 
-Andie is an image manipulation tool. It allows users to choose different operations to apply to images. This repository contains the codebase designed by our team. 
+ANDIE (A Non-Destructive Image Editor) is a Java-based desktop application for image editing and manipulation. It allows users to perform common editing operations like filtering, transforming, color adjusting, cropping, drawing, and more — all while preserving the original image data.
 
-## How to use
-To use the application, simply open the program and load an image by selecting the "Open" option from the File menu. Once the image is loaded, you can apply various filters and transformations, such as sharpen, blur, or resize, from the Filters and Transformations menus. For colour adjustments, you can invert the image or swap colour channels through the Color menu. If you wish to rotate, flip, or resize the image, those options are also available in the Transformations menu. After making the desired changes, you can save or export the edited image by selecting the "Save As" or "Export" options under the File menu.
+Designed with accessibility and usability in mind, ANDIE supports multiple languages and offers a clean, dark-themed user interface with intuitive menus, toolbars, and shortcut support.
+
+---
+
+## How to Use
+
+1. **Launch the application**.
+2. **Open an image** via `File > Open`.
+3. Apply desired operations:
+   - Filters (e.g., Sharpen, Blur)
+   - Colour Adjustments (e.g., Invert, Brightness/Contrast)
+   - Transformations (e.g., Rotate, Resize, Flip)
+   - Cropping or Drawing on selected regions
+4. **Save or Export** your edited image through `File > Save As` or `File > Export`.
+
+---
+
+## Features
+
+### 🧪 Filters
+- **Sharpen**  
+- **Gaussian Blur**  
+- **Median Filter**  
+- **Emboss**  
+- **Edge Detection** Sobel + Robert Cross
+- **Block Averaging**  
+- **Random Scattering**  
+
+### 🎨 Colour Adjustments
+- **Invert Colours**  
+- **Cycle Colour Channels (RGB)**  
+- **Adjust Brightness**  
+- **Adjust Contrast**
+
+### ✂️ Transformations
+- **Resize by scale or dimensions**
+- **Rotate (90° increments)**
+- **Flip (Horizontal / Vertical)**
+
+### 🖱️ Region-Based Tools
+- **Mouse-based rectangular selection**
+- **Image cropping to selected region**
+- **Drawing operations** (rectangle, ellipse, line) with customizable colour and size
+- **Text box creation operation**
+
+### 🧰 Usability & UI
+- **Toolbar** for common operations (open, save, undo, filters)
+- **Keyboard Shortcuts** for faster access 
+- **Dark Mode** theme
+- **Multilingual support**: English, Chinese, Korean
+- **Loading Bar on open**: with sound Notification
+
+### 🪄 Macros
+- **Macro Recording**: Capture and save a sequence of operations
+- **Macro Playback**: Replay macros to apply edits in bulk
+- **Load Macros**: Loads previously stored macros from folder
+---
+
+## Error Handling
+- Missing Image Check
+- User Confirmation for Image Adjustments
+- Macro Recording Safety
+- Robust GUI Feedback
 
 
-# Features
+---
 
-## New Features Added
-
-## Filter Menu
-1. **Sharpen Filter**: The sharpen filter enhances the differences between neighbouring pixel values in an image, reversing the effect of a blur, and is implemented using convolution with a specific kernel.
-2. **Gaussian Blur Filter**: The Gaussian blur blurs an image using a 2D Gaussian function, with the blur strength determined by the kernel radius and σ value, approximating natural blurring effects like out-of-focus lenses.
-3. **Median Filter**: The median filter blurs an image by replacing each pixel's value with the median of the pixel values in its neighbourhood, sorting each colour channel (red, green, blue, alpha) separately.
-
-## Colour Menu
-
-4. **Image Inversion**: The Image Inversion operation changes the colour of the image by updating each pixel's red, green, and blue values to 255 minus their original values, effectively reversing the colours.
-5. **Colour channel cycling**:The Colour Channel Cycling operation allows users to swap the colour channels (red, green, and blue) in any possible configuration, enabling different colour arrangements for the image.
-
-## Edit Menu
-
-6. **Image resize**:The Resize operation allows you to change the size of an image by specifying a new height and width or using a scale factor (e.g., 50% or 150%).
-7. **Image rotations**: Rotates the image in 90-degree increments.
-8. **Image flip: Horizontal; Vertical**: The horizontal flip reverses the order of pixels along the x-axis, while the vertical flip reverses the order along the y-axis, both achieved by swapping pixel positions in place.
- 
-## Other
-
-9. **Image export**: The Export option allows users to save a copy of the edited image, distinguishing it from the "Save" function. It prompts the user for a filename and then saves the current edited image to that file. This can be implemented by looking at how the "Save As" option works.
-10. **Multilingual support**: The application supports English, Chinese, and Korean, allowing users to switch languages in the settings for a more accessible and inclusive experience.
-11. **Exception handling**: The error exception handling in the application ensures that the program doesn't crash when it fails to save or open a file. If the user attempts to open a non-image file or an unsupported file type, the application handles the error gracefully, displaying an informative message instead of crashing. Similarly, when saving files, the program prevents crashes by verifying file types and ensuring only valid image files are processed, maintaining a smooth user experience even when errors occur.
-
- 
 ## Testing
-The program was tested mainly through manual testing by running through typical user workflows, including opening images, applying filters, rotating, resizing, and saving images. Various image formats and sizes were used during these tests.
+- **A Zoom Functionality Test**  Tests that `ImagePanel` correctly sets and returns zoom levels.
 
+- **An Exception Handling Test**  
+Verifies that the program throws exceptions when:
+  - An invalid rotation angle is passed to `RotateOperation`.
+  - A macro file with an unsupported extension is loaded.
+
+- **Gaussian Blur and Sobel Filter**  
+  Ensures that filter classes store and return the correct parameters.
+
+- **(Optional GUI Test)**  
+  A GUI test exists but is disabled due to CI environment constraints (headless mode)
+
+---
 
 ## Known Bugs
-1. Changing languages changes the colour of the screen.
-2. "Menu" and "Toggle" labels don't translate when changing language.
-3. "Ctrl +" does not zoom.
-4. The RGB button does not work
+   - ToolBar Menu translation
+   - Duplication of preset button after language change
 
 
 
-## Refactoring 
-1. **Side Menu**: A side menu was added to allow for better usability of the program.
-2. **Dark Mode**: The GUI theme was changed to dark mode for a unique look.
-3. **Language button** A language button was added to toggle through the different supported languages 
+---
 
+## Refactoring and Enhancements
+
+
+
+---
+
+## Releases & Documentation
+
+🛠️ View the latest **release builds**, **ZIP file**, and **Javadoc** here:  
+🔗 [ANDIE Release Page](https://andie-cosc-202-group-a-5d6d2a.cspages.otago.ac.nz)
+
+---
+
+## Future Improvements (Ideas)
+- **Database Incorperation**  
+   - To store language, display preferences, and personalised login details
+
+
+---
+
+## License
+
+This project is developed as part of the COSC202 course at the University of Otago.  
+Licensed under [CC BY-NC-SA 4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+---
+
+## Disclamer
+Gen AI was used in the process of creating this document
