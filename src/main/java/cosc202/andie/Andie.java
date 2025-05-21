@@ -396,6 +396,7 @@ scrollplaneMain.addComponentListener(cl);
             @Override
             /**sets boolean to see original image*/
             public void mousePressed(MouseEvent e) {
+                System.out.println("clicked ");
                 if (FileActions.getHasImage() == false) {
                     JOptionPane.showMessageDialog(
                             null,
@@ -418,7 +419,7 @@ scrollplaneMain.addComponentListener(cl);
              * Sets boolean to un-see original image after click
              */
             public void mouseReleased(MouseEvent e) {
-
+                 System.out.println("released ");
                 imagePanel.isShowingOriginal = false;
                 imagePanel.repaint();
 
