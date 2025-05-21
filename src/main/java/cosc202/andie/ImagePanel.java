@@ -297,12 +297,12 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
             int imageY = (int) ((e.getY() - offsetY) / scale);
 
             image.apply(new TextBoxOperation(pendingText, imageX, imageY, textColor, textBoxColor, textSize));
-            
+
             repaint();
-             if (Andie.isRecording && Andie.currentMacro != null) {
-                        Andie.currentMacro.addAction(new DrawMacroAction(drawShape, imageX, imageY, null, null, textColor, null, null, textBoxColor,textSize, pendingText));
-             }
-             pendingText = null;
+            if (Andie.isRecording && Andie.currentMacro != null) {
+                Andie.currentMacro.addAction(new DrawMacroAction(drawShape, imageX, imageY, null, null, textColor, null, null, textBoxColor, textSize, pendingText));
+            }
+            pendingText = null;
         }
     }
 
@@ -393,7 +393,7 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
                 image.apply(new CropOperation(imageX, imageY, imageWidth, imageHeight));
                 target.setDimensions(target.getParent().getSize());
                 Integer widthAfterResize = target.getWidth();
-                Integer heightAfterResize = target.getHeight();    
+                Integer heightAfterResize = target.getHeight();
                 cancelSelection();
                 revalidate();
                 repaint();
@@ -482,7 +482,9 @@ public class ImagePanel extends JPanel implements MouseWheelListener, MouseListe
             int y = (panelHeight - imgHeight) / 2;
 
             g2.scale(scale, scale);
-            g2.drawImage(image.getCurrentImage(), null, (int) (x / scale), (int) (y / scale));
+
+            BufferedImage imgToDraw = isShowingOriginal ? image.getOriginalImage() : image.getCurrentImage();
+            g2.drawImage(imgToDraw, null, (int) (x / scale), (int) (y / scale));
 
             if (selecting && selectionStart != null && selectionEnd != null) {
                 Graphics2D g2Selection = (Graphics2D) g.create();
