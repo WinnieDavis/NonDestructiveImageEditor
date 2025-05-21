@@ -103,6 +103,7 @@ public class Andie {
             Andie.frame.dispose();
             Andie.loadFrame = new JFrame();
             Andie.putImagePanelOn = new JPanel();
+            Andie.presetPanelWrapper = new JPanel();
 
         }
 
