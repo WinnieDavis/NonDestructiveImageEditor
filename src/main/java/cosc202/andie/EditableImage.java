@@ -6,6 +6,7 @@ import java.io.*;
 import java.awt.image.*;
 import javax.imageio.*;
 import javax.swing.JOptionPane;
+import java.util.ResourceBundle;
 
 /**
  * <p>
@@ -37,6 +38,7 @@ import javax.swing.JOptionPane;
  * @version 1.0
  */
 class EditableImage {
+     private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
 
     /**
      * The original image. This should never be altered by ANDIE.
@@ -238,8 +240,8 @@ class EditableImage {
              if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -287,8 +289,8 @@ class EditableImage {
              if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 

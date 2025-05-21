@@ -58,10 +58,10 @@ public class FilterActions {
         sorbelFilters = new ArrayList<>();
 
         //All shift shortcuts
-        sorbelFilters.add(new SobelFilterAction("Combined Sobel filter", null, "Apply combined sobel filter", KeyEvent.VK_C, "sobel"));
-        sorbelFilters.add(new SobelFilterAction("Horizontal Sobel filter", null, "Apply horizontal sobel filter", KeyEvent.VK_H, "hori"));
-        sorbelFilters.add(new SobelFilterAction("Vertical Sobel filter", null, "Apply vertical sobel filter", KeyEvent.VK_V, "verti"));
-        sorbelFilters.add(new SobelFilterAction("Roberts Cross (Diagonal) Filter", null, "Apply a roberts cross sobel filter", KeyEvent.VK_X, "rob"));
+        sorbelFilters.add(new SobelFilterAction(bundle.getString("Combined Sobel filter"), null, bundle.getString("Apply combined sobel filter"), KeyEvent.VK_C, "sobel"));
+        sorbelFilters.add(new SobelFilterAction(bundle.getString("Horizontal Sobel filter"), null, bundle.getString("Apply horizontal sobel filter"), KeyEvent.VK_H, "hori"));
+        sorbelFilters.add(new SobelFilterAction(bundle.getString("Vertical Sobel filter"), null, bundle.getString("Apply vertical sobel filter"), KeyEvent.VK_V, "verti"));
+        sorbelFilters.add(new SobelFilterAction(bundle.getString("Roberts Cross (Diagonal) Filter"), null, bundle.getString("Apply a roberts cross sobel filter"), KeyEvent.VK_X, "rob"));
         embossDirectional = new ArrayList<>();
 
         //All alt key shortcuts
@@ -105,7 +105,7 @@ public class FilterActions {
             }
             fileMenu.add(menuItem);
         }
-        JMenu sorbelFiltersMenu = new JMenu(("Edge Detection Filters"));
+        JMenu sorbelFiltersMenu = new JMenu((bundle.getString("Edge Detection Filters")));
         for (Action action : sorbelFilters) {
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
@@ -116,7 +116,7 @@ public class FilterActions {
         }
         fileMenu.add(sorbelFiltersMenu);
 
-        JMenu EmbossFiltersMenu = new JMenu(("Directional Emboss Filters"));
+        JMenu EmbossFiltersMenu = new JMenu((bundle.getString("Directional Emboss Filters")));
         for (Action action : embossDirectional) {
             JMenuItem menuItem = new JMenuItem(action);
             Integer key = (Integer) action.getValue(Action.MNEMONIC_KEY); //getting the value of the key setup above
@@ -173,8 +173,8 @@ public class FilterActions {
             if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -251,8 +251,8 @@ public class FilterActions {
                  if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -298,8 +298,8 @@ public class FilterActions {
                  if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -349,8 +349,8 @@ public class FilterActions {
                  if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -390,8 +390,8 @@ public class FilterActions {
                  if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -430,8 +430,8 @@ public class FilterActions {
                  if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -476,8 +476,8 @@ public class FilterActions {
                 if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -487,13 +487,13 @@ public class FilterActions {
             JTextField widthField = new JTextField("5");
             JTextField heightField = new JTextField("5");
 
-            panel.add(new JLabel("Block Width:"));
+            panel.add(new JLabel(bundle.getString("Block Width:")));
             panel.add(widthField);
-            panel.add(new JLabel("Block Height:"));
+            panel.add(new JLabel(bundle.getString("Block Height:")));
             panel.add(heightField);
 
             int result = JOptionPane.showConfirmDialog(null, panel,
-                    "Enter block size", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+                    bundle.getString("Enter block size"), JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
 
             int width = 0;
             int height = 0;
@@ -508,10 +508,10 @@ public class FilterActions {
                         target.repaint();
                         target.getParent().revalidate();
                     } else {
-                        JOptionPane.showMessageDialog(null, "Block size must be greater than 0.");
+                        JOptionPane.showMessageDialog(null, bundle.getString("Block size must be greater than 0."));
                     }
                 } catch (NumberFormatException ex) {
-                    JOptionPane.showMessageDialog(null, "Please enter valid integers for width and height.");
+                    JOptionPane.showMessageDialog(null, bundle.getString("Please enter valid integers for width and height."));
                 }
             }
             if (Andie.isRecording && Andie.currentMacro != null) {
@@ -537,8 +537,8 @@ public class FilterActions {
              if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 

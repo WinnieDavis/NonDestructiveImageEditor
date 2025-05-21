@@ -1,6 +1,5 @@
 package cosc202.andie;
 
-
 import static cosc202.andie.Andie.imagePanel;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -32,6 +31,7 @@ public class MacroOrganiser {
 
     /**
      * Load all macros from a folder, filtering for .ops files only
+     *
      * @param folder
      */
     public void loadAllMacrosFromFolder(File folder) {
@@ -57,8 +57,9 @@ public class MacroOrganiser {
 
     /**
      * Create icon previews by applying macros to a given image and resizing
+     *
      * @param startImage
-     * @return 
+     * @return
      */
     public Map<String, ImageIcon> makePresetPreviews(BufferedImage startImage) {
         Map<String, ImageIcon> previews = new LinkedHashMap<>(); // need to keep the order
@@ -78,7 +79,6 @@ public class MacroOrganiser {
 
             if (freshCopy != null) {
                 BufferedImage macroResult = macro.apply(freshCopy);
-             
 
                 if (macroResult != null) {
                     int targetWidth = 100;
@@ -105,7 +105,8 @@ public class MacroOrganiser {
 
     /**
      * Return the list of currently loaded macro presets.
-     * @return 
+     *
+     * @return
      */
     public ArrayList<Macro> getMacroList() {
         return savedPresets;
@@ -113,8 +114,9 @@ public class MacroOrganiser {
 
     /**
      * Create a deep copy of an image.
+     *
      * @param img
-     * @return 
+     * @return
      */
     public static BufferedImage copyImage(BufferedImage img) {
         if (img == null) {
@@ -133,7 +135,7 @@ public class MacroOrganiser {
      * Resize a BufferedImage to given dimensions.
      */
     private BufferedImage resizeImage(BufferedImage originalImage, int width, int height) {
-       
+
         BufferedImage resized = null;
         try {
             Image tmp = originalImage.getScaledInstance(width, height, Image.SCALE_SMOOTH);
@@ -145,15 +147,14 @@ public class MacroOrganiser {
         } catch (IllegalArgumentException e) {
 
         }
-         if (width <= 0 || height <= 0) {
-                   EditableImage ed = imagePanel.getImage();
+        if (width <= 0 || height <= 0) {
+            EditableImage ed = imagePanel.getImage();
             ed.undo();
             JOptionPane.showMessageDialog(
                     null,
                     "Cannot Crop further using the dimensions of this preset\nYou can still use the crop tool if you wish to be more precise",
                     "Warning",
                     JOptionPane.WARNING_MESSAGE);
-     
 
             return null;
         }

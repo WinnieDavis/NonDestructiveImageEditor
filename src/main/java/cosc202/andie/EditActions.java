@@ -8,6 +8,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
 import javax.swing.*;
+import java.util.ResourceBundle;
 
 /**
  * <p>
@@ -155,8 +156,8 @@ public class EditActions {
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Hey, theres nothing more to undo!",
-                        "Error",
+                        bundle.getString("Hey, theres nothing more to undo!"),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
             }
@@ -210,8 +211,8 @@ public class EditActions {
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Hey, theres nothing more to redo!",
-                        "Error",
+                        bundle.getString("Hey, theres nothing more to redo!"),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
             }
@@ -245,8 +246,8 @@ public class EditActions {
             if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -293,8 +294,8 @@ public class EditActions {
             if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -338,8 +339,8 @@ public class EditActions {
             if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -370,8 +371,8 @@ public class EditActions {
             if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -413,8 +414,8 @@ public class EditActions {
             if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -457,8 +458,8 @@ public class EditActions {
               if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 

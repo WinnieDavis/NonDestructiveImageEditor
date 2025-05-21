@@ -169,8 +169,8 @@ public class FileActions {
             if (hasImageOpen == true) {
                 int result2 = JOptionPane.showConfirmDialog(
                         null,
-                        "Wait, You sure you want to open a new image? Any unsaved changes will be lost",
-                        "Warning",
+                        bundle.getString("Wait, You sure you want to open a new image? Any unsaved changes will be lost"),
+                        bundle.getString("Warning"),
                         JOptionPane.YES_NO_OPTION,
                         JOptionPane.WARNING_MESSAGE);
                 if (result2 == JOptionPane.NO_OPTION) {
@@ -264,8 +264,8 @@ public class FileActions {
             if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -275,7 +275,7 @@ public class FileActions {
                 target.getImage().save();
             } catch (Exception ex) {
                 JOptionPane.showMessageDialog(null, bundle.getString("Error saving file: ") + ex.getMessage(),
-                        "File Save Error", JOptionPane.ERROR_MESSAGE);
+                        bundle.getString("File Save Error"), JOptionPane.ERROR_MESSAGE);
             }
         }
 
@@ -322,8 +322,8 @@ public class FileActions {
             if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -386,8 +386,8 @@ public class FileActions {
             if (hasImageOpen == true) {
                 int result2 = JOptionPane.showConfirmDialog(
                         null,
-                        "Wait, You sure you want exit? Any unsaved changes will be lost",
-                        "Warning",
+                        bundle.getString("Wait, You sure you want exit? Any unsaved changes will be lost"),
+                        bundle.getString("Warning"),
                         JOptionPane.YES_NO_OPTION,
                         JOptionPane.WARNING_MESSAGE);
                 if (result2 == JOptionPane.NO_OPTION) {
@@ -428,8 +428,8 @@ public class FileActions {
             if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -462,8 +462,8 @@ public class FileActions {
                           
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oh no, Your export failed. Please try again",
-                        "Error",
+                        bundle.getString("Oh no, Your export failed. Please try again"),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 

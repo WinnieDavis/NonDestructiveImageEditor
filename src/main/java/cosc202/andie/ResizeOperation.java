@@ -9,6 +9,7 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.Serializable;
+import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 /**
@@ -20,7 +21,7 @@ public class ResizeOperation implements ImageOperation, Serializable {
 
     private double scale;
     private static BufferedImage original = null;
-
+    private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
     /**
      * Creates a ResizeOperation object
      *
@@ -49,8 +50,8 @@ public class ResizeOperation implements ImageOperation, Serializable {
             ed.undo();
             JOptionPane.showMessageDialog(
                     null,
-                    "Cannot Resize further or image size will be null",
-                    "Warning",
+                    bundle.getString("Cannot Resize further or image size will be null"),
+                    bundle.getString("Warning"),
                     JOptionPane.WARNING_MESSAGE);
      
 

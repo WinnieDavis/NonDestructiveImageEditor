@@ -5,6 +5,7 @@
 package cosc202.andie;
 
 import java.awt.image.BufferedImage;
+import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 /**
@@ -18,7 +19,7 @@ import javax.swing.JOptionPane;
 public class CropOperation implements ImageOperation {
 
     private int x, y, width, height;
-
+    private ResourceBundle bundle = ResourceBundle.getBundle("Bundle");
     /**
      * Construct a CropOperation.
      *
@@ -50,8 +51,8 @@ public class CropOperation implements ImageOperation {
         if(width <=0 || height <= 0){
             JOptionPane.showMessageDialog(
                     null,
-                    "Canceling crop, as this will make the image size null",
-                    "Warning",
+                    bundle.getString("Canceling crop, as this will make the image size null"),
+                    bundle.getString("Warning"),
                    JOptionPane.WARNING_MESSAGE);
             return null;
         }

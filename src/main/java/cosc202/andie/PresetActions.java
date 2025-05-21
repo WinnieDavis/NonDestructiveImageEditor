@@ -9,6 +9,7 @@ import java.awt.event.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import javax.swing.*;
+import java.util.ResourceBundle;
 
 /**
  * <p>
@@ -46,11 +47,11 @@ public class PresetActions {
         actions = new ArrayList<>();
         Locale.setDefault(Locale.forLanguageTag(Andie.getLocale()));
         //shift
-        actions.add(new ApplyMacroAction("Load Preset", null, "Loads a preset", KeyEvent.VK_L));
+        actions.add(new ApplyMacroAction(bundle.getString("Load Preset"), null, bundle.getString("Loads a preset"), KeyEvent.VK_L));
 
         //both of the following use alt
-        actions.add(new RecordMacroAction("Record Macro", null, "records a applied edits", KeyEvent.VK_R));
-        actions.add(new StopRecordMacroAction("End Macro Recording", null, "ends macro recording and saves", KeyEvent.VK_E));
+        actions.add(new RecordMacroAction(bundle.getString("Record Macro"), null, bundle.getString("records a applied edits"), KeyEvent.VK_R));
+        actions.add(new StopRecordMacroAction(bundle.getString("End Macro Recording"), null, bundle.getString("ends macro recording and saves"), KeyEvent.VK_E));
         //actions.add(new SaveMacroAction("Save current As Preset", null, "Saves the current edits as a preset", KeyEvent.VK_M, Andie.currentMacro));
 
     }
@@ -92,15 +93,15 @@ public class PresetActions {
             if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
                 return;
             }
             JFileChooser chooser = new JFileChooser(new File("src/main/resources/presets/"));
-            chooser.setDialogTitle("Load Preset");
+            chooser.setDialogTitle(bundle.getString("Load Preset"));
             chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Macro Presets (*.ops)", "ops"));
 
             int result = chooser.showOpenDialog(null);
@@ -119,12 +120,12 @@ public class PresetActions {
                     target.repaint();
                     target.getParent().revalidate();
                 } else {
-                    JOptionPane.showMessageDialog(null, "Failed to load macro.");
+                    JOptionPane.showMessageDialog(null, bundle.getString("Failed to load macro."));
                 }
             }
             Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
         }
-        
+
     }
 
     public class SaveMacroAction extends ImageAction {
@@ -141,8 +142,8 @@ public class PresetActions {
             if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -151,12 +152,12 @@ public class PresetActions {
             if (macroToSave == null) {
                 JOptionPane.showMessageDialog(null,
                         "There is no recorded macro to save.\nPlease record some edits first.",
-                        "Nothing to Save",
+                        bundle.getString("Nothing to Save"),
                         JOptionPane.WARNING_MESSAGE);
                 return;
             }
             JFileChooser chooser = new JFileChooser(new File("src/main/resources/presets/"));
-            chooser.setDialogTitle("Save Preset");
+            chooser.setDialogTitle(bundle.getString("Save Preset"));
             chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Macro Presets (*.ops)", "ops"));
 
             int result = chooser.showSaveDialog(null);
@@ -175,7 +176,7 @@ public class PresetActions {
 
                 macroToSave.saveToFile(presetFile);
 
-                JOptionPane.showMessageDialog(null, "Macro saved successfully!");
+                JOptionPane.showMessageDialog(null, bundle.getString("Macro saved successfully!"));
                 Andie.refreshPresetThumbnails(Andie.presetPanelMiniIms);
             }
         }
@@ -192,8 +193,8 @@ public class PresetActions {
             if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -202,7 +203,7 @@ public class PresetActions {
 
             Andie.currentMacro = new Macro();   // Start a new macro
             Andie.isRecording = true;
-            JOptionPane.showMessageDialog(null, "Macro recording started.");
+            JOptionPane.showMessageDialog(null, bundle.getString("Macro recording started."));
 
         }
     }
@@ -218,8 +219,8 @@ public class PresetActions {
             if (FileActions.getHasImage() == false) {
                 JOptionPane.showMessageDialog(
                         null,
-                        "Oops, no image has been opened. Please open an image and try again.",
-                        "Error",
+                        bundle.getString("Oops, no image has been opened. Please open an image and try again."),
+                        bundle.getString("Error"),
                         JOptionPane.ERROR_MESSAGE
                 );
 
@@ -227,13 +228,13 @@ public class PresetActions {
             }
 
             if (Andie.isRecording == false) {
-                JOptionPane.showMessageDialog(null, "Warning, you have not started recording yet", "Macro Save Error", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(null, bundle.getString("Warning, you have not started recording yet"), bundle.getString("Macro Save Error"), JOptionPane.WARNING_MESSAGE);
 
             } else {
                 Andie.isRecording = false;
 
                 JFileChooser chooser = new JFileChooser(new File("src/main/resources/presets/"));
-                chooser.setDialogTitle("Save Recorded Macro");
+                chooser.setDialogTitle(bundle.getString("Save Recorded Macro"));
                 chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Macro Presets (*.ops)", "ops"));
                 int result = chooser.showSaveDialog(null);
 
@@ -247,12 +248,12 @@ public class PresetActions {
                     if (Andie.currentMacro == null) {
                         JOptionPane.showMessageDialog(null,
                                 "There is no recorded macro to save.\nPlease record some edits first.",
-                                "Nothing to Save",
+                                bundle.getString("Nothing to Save"),
                                 JOptionPane.WARNING_MESSAGE);
 
                     } else {
                         Andie.currentMacro.saveToFile(presetFile);
-                        JOptionPane.showMessageDialog(null, "Macro saved!");
+                        JOptionPane.showMessageDialog(null, bundle.getString("Macro saved!"));
                     }
 
                 }
