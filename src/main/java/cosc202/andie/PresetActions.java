@@ -99,7 +99,7 @@ public class PresetActions {
 
                 return;
             }
-            JFileChooser chooser = new JFileChooser(new File("presets/"));
+            JFileChooser chooser = new JFileChooser(new File("src/main/resources/presets/"));
             chooser.setDialogTitle(bundle.getString("Load Preset"));
             chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Macro Presets (*.ops)", "ops"));
 
@@ -153,7 +153,7 @@ public class PresetActions {
                         JOptionPane.WARNING_MESSAGE);
                 return;
             }
-            JFileChooser chooser = new JFileChooser(new File("presets/"));
+            JFileChooser chooser = new JFileChooser(new File("src/main/resources/presets/"));
             chooser.setDialogTitle(bundle.getString("Save Preset"));
             chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Macro Presets (*.ops)", "ops"));
 
@@ -230,7 +230,7 @@ public class PresetActions {
             } else {
                 Andie.isRecording = false;
 
-                JFileChooser chooser = new JFileChooser(new File("presets/"));
+                JFileChooser chooser = new JFileChooser(new File("src/main/resources/presets/"));
                 chooser.setDialogTitle(bundle.getString("Save Recorded Macro"));
                 chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Macro Presets (*.ops)", "ops"));
                 int result = chooser.showSaveDialog(null);

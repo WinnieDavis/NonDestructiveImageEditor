@@ -80,7 +80,7 @@ public class MacroOrganiser {
         for (Macro macro : savedPresets) {
             BufferedImage freshCopy = EditableImage.deepCopy(startImage);
 
-            if (freshCopy != null || freshCopy == null) {
+            if (freshCopy != null) {
                 BufferedImage macroResult = macro.applyAll(freshCopy);
 
                 if (macroResult != null) {
