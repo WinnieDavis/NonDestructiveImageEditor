@@ -120,7 +120,8 @@ Verifies that the program throws exceptions when:
 ---
 
 ## Future Improvements (Ideas)
-
+- **Database Incorperation**  
+   - To store language, display preferences, and personalised login details
 
 
 ---
