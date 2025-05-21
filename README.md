@@ -41,7 +41,7 @@ Designed with accessibility and usability in mind, ANDIE supports multiple langu
 - **Gaussian Blur**  
 - **Median Filter**  
 - **Emboss**  
-- **Edge Detection**
+- **Edge Detection** Sobel + Robert Cross
 - **Block Averaging**  
 - **Random Scattering**  
 
@@ -67,7 +67,7 @@ Designed with accessibility and usability in mind, ANDIE supports multiple langu
 - **Keyboard Shortcuts** for faster access 
 - **Dark Mode** theme
 - **Multilingual support**: English, Chinese, Korean
-- **Loading Bar on open**: with sound Notification**
+- **Loading Bar on open**: with sound Notification
 
 ### 🪄 Macros
 - **Macro Recording**: Capture and save a sequence of operations
