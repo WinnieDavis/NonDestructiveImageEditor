@@ -1,6 +1,6 @@
-# ANDIE — A Non-Destructive Image Editor
+# A Non-Destructive Image Editor
 
-A Java desktop image editor built as a group project for **COSC202 (Software Development), University of Otago**. ANDIE supports filtering, colour adjustment, geometric transforms, region-based editing, and macro recording/playback — all without modifying the original image data.
+A Java desktop image editor built as a group project for **COSC202 (Software Development), University of Otago**. The Program supports filtering, colour adjustment, geometric transforms, region-based editing, and macro recording/playback - all without modifying the original image data.
 
 > This was originally developed on the department's internal Git hosting and is mirrored here for portfolio purposes.
 
@@ -11,8 +11,8 @@ A Java desktop image editor built as a group project for **COSC202 (Software Dev
 This was a 4-person team project (team "Alaskan Klee Kais"): **Clay Byrne, Dakyung Kim, Griffin Lade, and Winnie Davis (me)**. The base application framework (`ImageAction`, `ImageOperation`, `EditableImage`, `ImagePanel`, `FileActions`, `EditActions`, `ViewActions`, `FilterActions`, `PresetActions`, `ConvertToGrey`, `MeanFilter`) was provided by course staff (Steven Mills) as the assignment starting point.
 
 **My contributions:**
-- **Macro system, end to end** — recording, organising, and replaying a sequence of edits (`MacroOrganiser`, `RecordingMacros`, and all 13 action classes in `MacroActions/`)
-- **Filters** — Median Filter, Sharpen Filter, Gaussian Blur, Sobel Filter, Emboss filters
+- **Macro system, end to end** - recording, organising, and replaying a sequence of edits (`MacroOrganiser`, `RecordingMacros`, and all 13 action classes in `MacroActions/`)
+- **Filters** - Median Filter, Sharpen Filter, Gaussian Blur, Sobel Filter, Emboss filters
 - **Colour Channel Cycling**
 - **Database/login setup** (`DatabaseSetup`) - incompleted
 - **Display preference handling** (`DisplayPreferenceActions`)
@@ -21,10 +21,10 @@ This was a 4-person team project (team "Alaskan Klee Kais"): **Clay Byrne, Dakyu
 - **Unit tests** (`AndieBasicTests`)
 
 **Teammates' contributions:**
-- Clay Byrne — Brightness & Contrast, Colour Inversion, Block Averaging
-- Dakyung Kim — Resize, Flip, Rotate, Text Box operations
-- Griffin Lade — Crop, Drawing operations
-- Shared/integration — Colour Actions, application entry point
+- Clay Byrne - Brightness & Contrast, Colour Inversion, Block Averaging
+- Dakyung Kim - Resize, Flip, Rotate, Text Box operations
+- Griffin Lade - Crop, Drawing operations
+- Shared/integration - Colour Actions, application entry point
 
 ---
 
