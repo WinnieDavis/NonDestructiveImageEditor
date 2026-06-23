@@ -1,139 +1,86 @@
-# Andie Project
+# ANDIE — A Non-Destructive Image Editor
 
-## Team Information
+A Java desktop image editor built as a group project for **COSC202 (Software Development), University of Otago**. ANDIE supports filtering, colour adjustment, geometric transforms, region-based editing, and macro recording/playback — all without modifying the original image data.
 
-**Team Name**: Alaskan Klee Kais  
-**Project**: ANDIE - A Non-Destructive Image Editor
-
-**Team Members**:
-1. Clay Byrne  
-2. Dakyung Kim  
-3. Griffin Lade  
-4. Winnie Davis
+> This was originally developed on the department's internal Git hosting and is mirrored here for portfolio purposes.
 
 ---
 
-## Overview
+## Team & My Contributions
 
-ANDIE (A Non-Destructive Image Editor) is a Java-based desktop application for image editing and manipulation. It allows users to perform common editing operations like filtering, transforming, color adjusting, cropping, drawing, and more — all while preserving the original image data.
+This was a 4-person team project (team "Alaskan Klee Kais"): **Clay Byrne, Dakyung Kim, Griffin Lade, and Winnie Davis (me)**. The base application framework (`ImageAction`, `ImageOperation`, `EditableImage`, `ImagePanel`, `FileActions`, `EditActions`, `ViewActions`, `FilterActions`, `PresetActions`, `ConvertToGrey`, `MeanFilter`) was provided by course staff (Steven Mills) as the assignment starting point.
 
-Designed with accessibility and usability in mind, ANDIE supports multiple languages and offers a clean, dark-themed user interface with intuitive menus, toolbars, and shortcut support.
+**My contributions:**
+- **Macro system, end to end** — recording, organising, and replaying a sequence of edits (`MacroOrganiser`, `RecordingMacros`, and all 13 action classes in `MacroActions/`)
+- **Filters** — Median Filter, Sharpen Filter, Gaussian Blur, Sobel Filter, Emboss filters
+- **Colour Channel Cycling**
+- **Database/login setup** (`DatabaseSetup`) - incompleted
+- **Display preference handling** (`DisplayPreferenceActions`)
+- **Loading screen**
+- **Theme switching** (dark mode)
+- **Unit tests** (`AndieBasicTests`)
 
----
-
-## How to Use
-
-1. **Launch the application**.
-2. **Open an image** via `File > Open`.
-3. Apply desired operations:
-   - Filters (e.g., Sharpen, Blur)
-   - Colour Adjustments (e.g., Invert, Brightness/Contrast)
-   - Transformations (e.g., Rotate, Resize, Flip)
-   - Cropping or Drawing on selected regions
-4. **Save or Export** your edited image through `File > Save As` or `File > Export`.
+**Teammates' contributions:**
+- Clay Byrne — Brightness & Contrast, Colour Inversion, Block Averaging
+- Dakyung Kim — Resize, Flip, Rotate, Text Box operations
+- Griffin Lade — Crop, Drawing operations
+- Shared/integration — Colour Actions, application entry point
 
 ---
 
 ## Features
 
-### 🧪 Filters
-- **Sharpen**  
-- **Gaussian Blur**  
-- **Median Filter**  
-- **Emboss**  
-- **Edge Detection** Sobel + Robert Cross
-- **Block Averaging**  
-- **Random Scattering**  
+### Filters
+- Sharpen, Gaussian Blur, Median Filter, Emboss
+- Edge Detection (Sobel + Robert Cross)
+- Block Averaging, Random Scattering
 
-### 🎨 Colour Adjustments
-- **Invert Colours**  
-- **Cycle Colour Channels (RGB)**  
-- **Adjust Brightness**  
-- **Adjust Contrast**
+### Colour Adjustments
+- Invert Colours, Cycle Colour Channels (RGB)
+- Brightness / Contrast adjustment
 
-### ✂️ Transformations
-- **Resize by scale or dimensions**
-- **Rotate (90° increments)**
-- **Flip (Horizontal / Vertical)**
+### Transformations
+- Resize (by scale or dimensions)
+- Rotate (90° increments), Flip (horizontal/vertical)
 
-### 🖱️ Region-Based Tools
-- **Mouse-based rectangular selection**
-- **Image cropping to selected region**
-- **Drawing operations** (rectangle, ellipse, line) with customizable colour and size
-- **Text box creation operation**
+### Region-Based Tools
+- Mouse-based rectangular selection and cropping
+- Drawing operations (rectangle, ellipse, line) with custom colour/size
+- Text box creation
 
-### 🧰 Usability & UI
-- **Toolbar** for common operations (open, save, undo, filters)
-- **Keyboard Shortcuts** for faster access 
-- **Dark Mode** theme
-- **Multilingual support**: English, Chinese, Korean
-- **Loading Bar on open**: with sound Notification
+### Usability
+- Toolbar, keyboard shortcuts, dark mode
+- Multilingual support: English, Chinese, Korean
+- Loading screen with sound notification
 
-### 🪄 Macros
-- **Macro Recording**: Capture and save a sequence of operations
-- **Macro Playback**: Replay macros to apply edits in bulk
-- **Load Macros**: Loads previously stored macros from folder
+### Macros
+- Record a sequence of edits, save, and replay them
+- Load previously saved macros from a folder
+
 ---
 
-## Error Handling
-- Missing Image Check
-- User Confirmation for Image Adjustments
-- Macro Recording Safety
-- Robust GUI Feedback
-
+## How to Use
+1. Launch the application.
+2. Open an image via `File > Open`.
+3. Apply filters, colour adjustments, transforms, crops, or drawing operations.
+4. Save or export via `File > Save As` / `File > Export`.
 
 ---
 
 ## Testing
-- **A Zoom Functionality Test**  Tests that `ImagePanel` correctly sets and returns zoom levels.
+- Zoom functionality test (`ImagePanel` zoom get/set)
+- Exception handling tests (invalid rotation angle, unsupported macro file extension)
+- Filter parameter tests (Gaussian Blur, Sobel)
+- A GUI test exists but is disabled for CI (headless environment)
 
-- **An Exception Handling Test**  
-Verifies that the program throws exceptions when:
-  - An invalid rotation angle is passed to `RotateOperation`.
-  - A macro file with an unsupported extension is loaded.
-
-- **Gaussian Blur and Sobel Filter**  
-  Ensures that filter classes store and return the correct parameters.
-
-- **(Optional GUI Test)**  
-  A GUI test exists but is disabled due to CI environment constraints (headless mode)
+## Known Issues
+- Toolbar menu translation has some gaps
+- Preset button can duplicate after a language change
 
 ---
 
-## Known Bugs
-   - ToolBar Menu translation
-   - Duplication of preset button after language change
-
-
-
----
-
-## Refactoring and Enhancements
-
-
-
----
-
-## Releases & Documentation
-
-🛠️ View the latest **release builds**, **ZIP file**, and **Javadoc** here:  
-🔗 [ANDIE Release Page](https://andie-cosc-202-group-a-5d6d2a.cspages.otago.ac.nz)
-
----
-
-## Future Improvements (Ideas)
-- **Database Incorperation**  
-   - To store language, display preferences, and personalised login details
-
-
----
+## Tech Stack
+Java, Swing, Gradle, SQLite (for the login/preferences database)
 
 ## License
-
-This project is developed as part of the COSC202 course at the University of Otago.  
-Licensed under [CC BY-NC-SA 4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/)
-
----
-
-## Disclamer
-Gen AI was used in the process of creating this document
+CC BY-NC-SA 4.0, as per the original coursework license.
